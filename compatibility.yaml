@@ -1,4 +1,21 @@
 schema_version: 1
+windows_global_selector_2026_11_23:
+  os: Windows 11 build 26200
+  client: Clash Verge 1.7.2
+  windows_core: Mihomo 1.19.31
+  browser: Chrome 157.0.8103.80
+  original_mode: rule
+  verified_mode: global
+  verified_tun: true
+  global_members: [Wayvia]
+  published_profiles_checked: 5
+  selected_provider_route: sg
+  windows_ipv4_country: SG
+  google_terms_windows: Singapore
+  google_terms_across_clients: [Singapore, China]
+  ai_studio: welcome_and_sign_in_observed_no_signed_in_account_test
+  software_tests: 648
+  evidence: docs/validation/windows-global-2026-11-23/README.md
 provider_legacy_subscriptions_2026_11_23:
   base_release: 2ef217b
   client_core: Mihomo Meta 1.19.32

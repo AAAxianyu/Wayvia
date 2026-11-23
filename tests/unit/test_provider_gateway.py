@@ -120,6 +120,9 @@ def test_multi_route_client_and_gateway_use_matching_private_credentials(config)
     text = renderer.render(device, "phone-secret", "mihomo")
     assert route["node"] not in text and NODE["password"] not in text
     profile = yaml.safe_load(text)
+    assert profile["proxy-groups"][1:] == [
+        {"name": "GLOBAL", "type": "select", "proxies": ["Wayvia"]}
+    ]
     names = [n["name"] for n in profile["proxies"]]
     assert (
         names == profile["proxy-groups"][0]["proxies"] == ["Wayvia · 主线路", "Wayvia · 一云梯东京"]

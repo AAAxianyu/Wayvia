@@ -177,6 +177,11 @@ class ProfileRenderer:
                         node["transport"] = {"type": "ws", "path": ws.path}
         if format == "mihomo" and self.config.provider is None:
             extend_profile(rendered, device["id"], password)
+        if format == "mihomo" and len(rendered["proxies"]) > 1:
+            # Override Mihomo's built-in GLOBAL selector, which otherwise starts with DIRECT.
+            rendered["proxy-groups"].append(
+                {"name": "GLOBAL", "type": "select", "proxies": [GROUP]}
+            )
         # The renderer never copies device/config dictionaries into the document.
         # Each protocol field is explicitly selected; server refs and carrier remain private.
         return (

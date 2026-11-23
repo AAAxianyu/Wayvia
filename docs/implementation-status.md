@@ -1,5 +1,9 @@
 # Wayvia 实现与验收状态
 
+## 2026-11-23 LTY 电脑全局模式实测
+
+五个多线路订阅均已绑定 GLOBAL 到 Wayvia。LTY 的运行模式已从规则改为全局，重载后保留 TUN 和新加坡节点。Windows Chrome 中的国内外 IPv4 回显及官方一云梯直接测试都返回 103.54.154.11，Google 页面之间仍可出现地区差异。AI Studio 的欢迎页及登录入口已验证。[Windows 实测和验收范围](validation/windows-global-2026-11-23/README.md)
+
 ## 2026-11-23 原订阅原址升级多线路
 
 LTY 手机、LTY 电脑和 JXY 已通过原 Mihomo 订阅取得三条线路。实测三个账户共九次切线都获得预期出口，规则模式下开着 TUN 可直连刷新旧链接。全局、直连和设备凭据隔离通过实测。七条原订阅的设备归属、token 摘要、格式、期限和撤销状态已逐项比对。实体手机及校园网现场未参与本次验证。[三份旧订阅的公网记录](validation/provider-selector-2026-11-23/legacy-subscriptions.json)

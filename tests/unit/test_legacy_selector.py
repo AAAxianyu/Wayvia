@@ -30,6 +30,7 @@ def test_enrolled_legacy_profile_keeps_primary_and_scopes_access_per_route(tmp_p
     old = profile()
     monkeypatch.setenv("WAYVIA_LEGACY_SELECTOR", str(path))
     new = profile()
+    assert new["proxy-groups"][1:] == [{"name": "GLOBAL", "type": "select", "proxies": ["Wayvia"]}]
     assert profile("other") == old
     assert inspect(new, new)["status"] == "compatible"
     assert new["proxies"][0] == old["proxies"][0]
