@@ -49,8 +49,8 @@ def inspect(profile, reference=None):
         proxies, groups, rules = (profile.get(k) for k in ("proxies", "proxy-groups", "rules"))
         if (
             not isinstance(proxies, list)
-            or len(proxies) != 1
-            or not isinstance(proxies[0], dict)
+            or not 1 <= len(proxies) <= 32
+            or not all(isinstance(p, dict) for p in proxies)
             or not isinstance(groups, list)
             or len(groups) > 64
             or not all(isinstance(g, dict) for g in groups)
@@ -60,6 +60,11 @@ def inspect(profile, reference=None):
         ):
             raise ValueError()
         proxy = proxies[0]
+        names = [p.get("name") for p in proxies]
+
+        def entry_fields(node):
+            return {k: v for k, v in node.items() if k not in {"name", "password"}}
+
         group = next((g for g in groups if g.get("name") == GROUP), {})
         checks = {
             "CLIENT_UNREVIEWED_EXTENSIONS": not any(
@@ -73,13 +78,19 @@ def inspect(profile, reference=None):
                     "script",
                 )
             ),
-            "CLIENT_NODE_IDENTITY": proxy.get("name") == NODE and proxy.get("type") == "trojan",
+            "CLIENT_NODE_IDENTITY": names[0] == NODE
+            and proxy.get("type") == "trojan"
+            and len(set(names)) == len(names)
+            and all(isinstance(n, str) and n.startswith("Wayvia · ") for n in names)
+            and all(entry_fields(p) == entry_fields(proxy) for p in proxies[1:]),
             "CLIENT_TLS_VERIFICATION": proxy.get("skip-cert-verify") is False
             and bool(proxy.get("sni")),
-            "CLIENT_PROXY_CREDENTIAL": isinstance(proxy.get("password"), str)
-            and bool(proxy["password"]),
+            "CLIENT_PROXY_CREDENTIAL": all(
+                isinstance(p.get("password"), str) and p["password"] for p in proxies
+            )
+            and len({p["password"] for p in proxies}) == len(proxies),
             "CLIENT_GROUP_POLICY": group.get("type") == "select"
-            and group.get("proxies") == [NODE]
+            and group.get("proxies") == names
             and group.get("empty-fallback") == "REJECT"
             and not group.get("use")
             and not group.get("include-all")
@@ -182,10 +193,11 @@ def stage(candidate, destination, reference, *, selected=None):
         raise WayviaError(
             "CLIENT_UPDATE_STORAGE", "Profile persistence is unconfirmed; inspect private storage"
         ) from None
-    preserved = selected in {NODE, "Wayvia-entry", None}
+    choices = {p["name"] for p in candidate["proxies"]}
+    preserved = selected in choices or selected in {"Wayvia-entry", None}
     return {
         "status": "staged",
-        "selection": NODE,
+        "selection": selected if selected in choices else NODE,
         "selection_preserved": preserved,
         "legacy_identity_migrated": selected == "Wayvia-entry",
         "client_reloaded": False,

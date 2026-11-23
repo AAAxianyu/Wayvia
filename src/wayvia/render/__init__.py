@@ -12,6 +12,7 @@ from wayvia.client import GROUP, NODE, TEST_URL
 from wayvia.config import Resolver, WayviaConfig, split_endpoint
 from wayvia.errors import WayviaError
 from wayvia.policy import PolicyCompiler
+from wayvia.provider.feed import route_password
 
 supported_formats = ("sing-box", "mihomo")
 SECRET_ROOT = "/etc/wayvia/secrets"
@@ -135,6 +136,36 @@ class ProfileRenderer:
         if device.get("status") in {"revoked", "disabled"}:
             raise WayviaError("device_revoked", "A revoked device cannot receive a profile")
         rendered = self._sing_box(password) if format == "sing-box" else self._mihomo(password)
+        if self.config.provider and self.config.provider.routes:
+            routes = self.config.provider.routes
+            if format == "mihomo":
+                primary = rendered["proxies"][0]
+                for route in routes:
+                    rendered["proxies"].append(
+                        dict(
+                            primary,
+                            name="Wayvia · " + route.label,
+                            password=route_password(password, route.id),
+                        )
+                    )
+                rendered["proxy-groups"][0]["proxies"] = [n["name"] for n in rendered["proxies"]]
+            else:
+                primary, *direct = rendered["outbounds"]
+                choices = [dict(primary, tag=NODE)]
+                for route in routes:
+                    choices.append(
+                        dict(
+                            primary,
+                            tag="Wayvia · " + route.label,
+                            password=route_password(password, route.id),
+                        )
+                    )
+                selector = {
+                    "type": "selector",
+                    "tag": "proxy",
+                    "outbounds": [n["tag"] for n in choices],
+                }
+                rendered["outbounds"] = [selector, *choices, *direct]
         # The renderer never copies device/config dictionaries into the document.
         # Each protocol field is explicitly selected; server refs and carrier remain private.
         return (

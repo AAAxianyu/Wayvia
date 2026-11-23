@@ -282,11 +282,35 @@ class Shaping(StrictModel):
         return self
 
 
-class Provider(StrictModel):
-    subscription_ref: SecretRef
+class ProviderNode(StrictModel):
     node: Annotated[str, Field(min_length=1, max_length=256)]
-    probe_url: Annotated[str, Field(max_length=2048)]
     expected_exit_ip: str
+
+    @field_validator("expected_exit_ip")
+    @classmethod
+    def ipv4_exit(cls, value):
+        return str(ipaddress.IPv4Address(value))
+
+
+class ProviderRoute(ProviderNode):
+    id: SecretRef
+    label: Annotated[str, Field(min_length=1, max_length=64)]
+    subscription_ref: SecretRef | None = None
+
+    @field_validator("label")
+    @classmethod
+    def display_label(cls, value):
+        if value.strip() != value or not value.isprintable() or value == "主线路":
+            raise ValueError("invalid_provider_route_label")
+        return value
+
+
+class Provider(ProviderNode):
+    subscription_ref: SecretRef
+    probe_url: Annotated[str, Field(max_length=2048)]
+    routes: list[ProviderRoute] = Field(
+        default_factory=list, max_length=31, exclude_if=lambda v: not v
+    )
     refresh_seconds: Annotated[int, Field(ge=60, le=604800)] = 3600
     client_mtu: Annotated[int, Field(ge=1200, le=1500)] = 1400
 
@@ -304,10 +328,19 @@ class Provider(StrictModel):
             raise ValueError("provider_probe_requires_https")
         return value
 
-    @field_validator("expected_exit_ip")
-    @classmethod
-    def ipv4_exit(cls, value):
-        return str(ipaddress.IPv4Address(value))
+    @model_validator(mode="after")
+    def distinct_routes(self):
+        for values in (
+            [r.id for r in self.routes],
+            [r.label for r in self.routes],
+            [
+                (self.subscription_ref, self.node),
+                *((r.subscription_ref or self.subscription_ref, r.node) for r in self.routes),
+            ],
+        ):
+            if len(values) != len(set(values)):
+                raise ValueError("duplicate_provider_route")
+        return self
 
 
 class WayviaConfig(StrictModel):
@@ -374,7 +407,11 @@ class WayviaConfig(StrictModel):
                 raise ValueError("provider_requires_ipv4_listener")
             if self.carrier or self.vpn or self.shaping:
                 raise ValueError("provider_conflicts_with_self_hosted_exit")
-            if self.provider.subscription_ref in {"admin-token", self.entry.tls_certificate_ref}:
+            refs = {
+                self.provider.subscription_ref,
+                *(r.subscription_ref for r in self.provider.routes),
+            }
+            if refs & {"admin-token", self.entry.tls_certificate_ref}:
                 raise ValueError("credential_roles_must_use_distinct_references")
         else:
             if not self.carrier or not self.vpn:

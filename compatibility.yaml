@@ -1,4 +1,15 @@
 schema_version: 1
+provider_selector_2026_11_23:
+  base_release: 6edee33
+  installed_wheel_sha256: 6e02e868f7cfaaab8e94eb918ec1c6615382968eb96296f944ed4340c1c88174
+  checked_gateway_subscription_paths: 20
+  software_tests: 645
+  ingress_installation: isolated_venv_only
+  ingress_python: 3.12.3
+  core: Mihomo Meta 1.19.32
+  isolated_selection: three_synthetic_exits_with_tun_rule_global_direct
+  provider_account_and_live_path: pending_verified_provider_origin
+  evidence: docs/validation/provider-selector-2026-11-23/README.md
 domestic_provider_branch:
   base: 610b159
   branch: codex/domestic-provider

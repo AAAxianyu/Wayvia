@@ -1,4 +1,4 @@
-"""Unprivileged single-host data plane. Only the selected outbound is cached."""
+"""Unprivileged single-host data plane. Only validated outbounds are cached."""
 
 import contextlib
 import hashlib
@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from wayvia.adapters.linux import atomic_write
@@ -20,7 +21,14 @@ from wayvia.agent.http_probe import observe_http
 from wayvia.agent.probe_runtime import PROBE_USER, RelayOptions, trojan_relay
 from wayvia.agent.server import serve_socket
 from wayvia.errors import ExitCode, WayviaError
-from wayvia.provider.feed import core_config, fetch, select_node, validate_node
+from wayvia.provider.feed import (
+    core_config,
+    fetch,
+    named_node,
+    parse_nodes,
+    route_password,
+    validate_node,
+)
 from wayvia.secrets import SecretStore
 from wayvia.storage import Database
 
@@ -48,7 +56,7 @@ class ProviderRuntime:
         self.db = Database(self.root / "metadata.db")
         self.config = config
         self.revision = config.revision
-        self.process = self.document = self.node = self.generation = None
+        self.process = self.document = self.nodes = self.generation = None
         self.probe_password = secrets.token_urlsafe(32)
         self.next_refresh = self.next_retry = 0
         self.device_revision = -1
@@ -68,12 +76,12 @@ class ProviderRuntime:
         users.append({"username": PROBE_USER, "password": self.probe_password})
         return users, revision
 
-    def document_for(self, node):
+    def document_for(self, nodes):
         users, revision = self.credentials()
         ref = self.config.entry.tls_certificate_ref
         return core_config(
             self.config,
-            node,
+            nodes,
             users,
             self.store.root / (ref + ".crt"),
             self.store.root / (ref + ".key"),
@@ -113,13 +121,14 @@ class ProviderRuntime:
                 stop(process)
                 raise
 
-    def probe(self, document):
+    def probe_route(self, document, route):
         listener = document["listeners"][0]
         address = listener["listen"] if listener["listen"] != "0.0.0.0" else "127.0.0.1"
         # Reuse the actual TLS/Trojan relay used by the two-host ingress probe.
+        password = route_password(self.probe_password, getattr(route, "id", None))
         inbound = {
             "type": "trojan",
-            "users": [{"name": PROBE_USER, "password": self.probe_password}],
+            "users": [{"name": PROBE_USER, "password": password}],
             "tls": {"certificate_path": listener["certificate"]},
         }
         payload = {
@@ -128,7 +137,7 @@ class ProviderRuntime:
             "port": listener["port"],
             "timeout": 8,
             "url": self.config.provider.probe_url,
-            "expected": self.config.provider.expected_exit_ip,
+            "expected": route.expected_exit_ip,
         }
         manifest = {"role": "ingress", "entry_server_name": self.config.entry.server_name}
 
@@ -140,35 +149,66 @@ class ProviderRuntime:
             ) as port:
                 yield RelayOptions(port, observation)
 
-        result = observe_http(payload, connect=connect)
-        self.probe_error = result.get("error")
-        return result["healthy"]
+        return observe_http(payload, connect=connect)
 
-    def activate(self, node):
-        document, revision = self.document_for(node)
+    def probe(self, document):
+        provider = self.config.provider
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = pool.map(
+                lambda route: self.probe_route(document, route), [provider, *provider.routes]
+            )
+            failure = next((r for r in results if not r["healthy"]), None)
+        self.probe_error = failure.get("error") if failure else None
+        return failure is None
+
+    def activate(self, nodes):
+        document, revision = self.document_for(nodes)
         stop(self.process)
         self.process = self.document = None
         self.process = self.spawn(document)
-        self.document, self.node = document, node
+        self.document, self.nodes = document, nodes
         self.device_revision, self.generation = revision, uuid.uuid4().hex
 
     def refresh(self):
-        url = self.store.read(self.config.provider.subscription_ref).strip()
-        binding = hashlib.sha256((self.revision + url).encode()).hexdigest()
-        if self.node is None and self.cache.exists():
+        provider = self.config.provider
+        routes = [provider, *provider.routes]
+        refs = [r.subscription_ref or provider.subscription_ref for r in routes]
+        sources = {ref: self.store.read(ref).strip() for ref in dict.fromkeys(refs)}
+        # Preserve the binding of deployed single-node caches.
+        source_key = (
+            next(iter(sources.values()))
+            if len(sources) == 1
+            else json.dumps(sources, sort_keys=True)
+        )
+        binding = hashlib.sha256((self.revision + source_key).encode()).hexdigest()
+        if self.nodes is None and self.cache.exists():
             try:
                 saved = json.loads(self.cache.read_text())
-                cached = (
-                    validate_node(saved.get("node"))
+                raw = (
+                    saved.get("nodes", [saved.get("node")])
                     if isinstance(saved, dict) and saved.get("binding") == binding
-                    else None
+                    else []
+                )
+                cached = (
+                    [validate_node(n) for n in raw]
+                    if isinstance(raw, list) and len(raw) == len(routes)
+                    else []
                 )
             except (ValueError, WayviaError):
-                cached = None
+                cached = []
             if cached:
                 self.activate(cached)
-        candidate = select_node(fetch(url), self.config.provider.node)
-        if candidate != self.node or self.process is None or self.process.poll() is not None:
+
+        def load_source(source):
+            # A private proxies object can carry a registered Wayvia device's single node.
+            return parse_nodes(source.encode() if source.startswith("{") else fetch(source))
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            feeds = dict(zip(sources, pool.map(load_source, sources.values()), strict=True))
+        candidate = [
+            named_node(feeds[ref], route.node) for ref, route in zip(refs, routes, strict=True)
+        ]
+        if candidate != self.nodes or self.process is None or self.process.poll() is not None:
             document, _ = self.document_for(candidate)
             listener = document["listeners"][0]
             with socket.socket() as sock:
@@ -185,15 +225,15 @@ class ProviderRuntime:
                     )
             finally:
                 stop(process)
-            old = self.node
+            old = self.nodes
             try:
                 self.activate(candidate)
                 if not self.probe(self.document):
                     raise failed("provider_ingress_probe_failed")
-                atomic_write(self.cache, json.dumps({"binding": binding, "node": candidate}))
+                atomic_write(self.cache, json.dumps({"binding": binding, "nodes": candidate}))
             except Exception:
                 stop(self.process)
-                self.process = self.document = self.node = None
+                self.process = self.document = self.nodes = None
                 if old is not None:
                     self.activate(old)
                 raise
@@ -213,7 +253,7 @@ class ProviderRuntime:
             if now >= self.next_refresh:
                 self.next_refresh = now + self.config.provider.refresh_seconds
                 self.refresh()
-            if self.node:
+            if self.nodes:
                 with self.db.connect() as conn:
                     revision = conn.execute(
                         "SELECT coalesce(max(revision), 0) FROM devices"
@@ -223,7 +263,7 @@ class ProviderRuntime:
                     or self.process.poll() is not None
                     or revision != self.device_revision
                 ):
-                    self.activate(self.node)
+                    self.activate(self.nodes)
         except (OSError, ValueError, subprocess.SubprocessError, WayviaError) as exc:
             self.last_error = getattr(exc, "code", "provider_unavailable")
             self.next_refresh = min(self.next_refresh, now + 60)
@@ -241,7 +281,7 @@ class ProviderRuntime:
         if op == "sync_devices" and set(request) == {"operation", "revision", "devices"}:
             # Read the committed desired credentials, including pending revocations.
             try:
-                if self.node is None:
+                if self.nodes is None:
                     self.refresh()
                 if (
                     not self.process
@@ -249,7 +289,7 @@ class ProviderRuntime:
                     or self.device_revision != request["revision"]
                     or self.blocked.exists()
                 ):
-                    self.activate(self.node)
+                    self.activate(self.nodes)
                 if self.device_revision != request["revision"]:
                     raise failed("provider_credential_revision_mismatch")
                 self.blocked.unlink(missing_ok=True)

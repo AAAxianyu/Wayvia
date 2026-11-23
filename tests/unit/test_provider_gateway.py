@@ -80,7 +80,7 @@ def test_provider_and_self_hosted_require_their_own_fields(config):
 
 def test_gateway_uses_one_upstream_and_requires_udp_support(config):
     node = selected(NODE)
-    doc = core_config(config, node, [], "/cert", "/key")
+    doc = core_config(config, [node], [], "/cert", "/key")
     assert doc["proxies"] == [node]
     assert doc["rules"] == [
         "IP-CIDR6,::/0,REJECT,no-resolve",
@@ -89,7 +89,7 @@ def test_gateway_uses_one_upstream_and_requires_udp_support(config):
     ]
     cfg = config.model_copy(update={"policy": config.policy.model_copy(update={"udp": "allow"})})
     with pytest.raises(WayviaError, match="UDP"):
-        core_config(cfg, node, [], "/cert", "/key")
+        core_config(cfg, [node], [], "/cert", "/key")
 
 
 @pytest.mark.parametrize("format", ["sing-box", "mihomo"])
@@ -101,3 +101,53 @@ def test_device_subscription_only_contains_its_entry(config, format):
     assert nodes[0]["server"] == "entry.wayvia.example"
     assert nodes[0]["password"] == "device-only"
     assert not any(value in text for value in ("provider-url", "Japan 01", "probe.wayvia.example"))
+
+
+def test_multi_route_client_and_gateway_use_matching_private_credentials(config):
+    from wayvia.client.profiles import inspect
+
+    data = config.model_dump()
+    route = {
+        "id": "tokyo",
+        "label": "一云梯东京",
+        "node": "Private Tokyo",
+        "expected_exit_ip": "192.0.2.42",
+    }
+    data["provider"]["routes"] = [route]
+    config = WayviaConfig.model_validate(data)
+    renderer = ProfileRenderer(config)
+    device = {"id": "phone"}
+    text = renderer.render(device, "phone-secret", "mihomo")
+    assert route["node"] not in text and NODE["password"] not in text
+    profile = yaml.safe_load(text)
+    names = [n["name"] for n in profile["proxies"]]
+    assert (
+        names == profile["proxy-groups"][0]["proxies"] == ["Wayvia · 主线路", "Wayvia · 一云梯东京"]
+    )
+    assert inspect(profile, profile)["status"] == "compatible"
+    server = core_config(
+        config,
+        [selected(NODE)] * 2,
+        [{"username": "phone", "password": "phone-secret"}],
+        "/cert",
+        "/key",
+    )
+    assert [n["password"] for n in profile["proxies"]] == [
+        u["password"] for u in server["listeners"][0]["users"]
+    ]
+    assert server["rules"][-3:] == [
+        "IN-USER,phone,provider-exit",
+        "IN-USER,phone.tokyo,route-tokyo",
+        "MATCH,REJECT",
+    ]
+    box = json.loads(renderer.render(device, "phone-secret", "sing-box"))
+    assert box["outbounds"][0] == {"type": "selector", "tag": "proxy", "outbounds": names}
+    assert [n["password"] for n in box["outbounds"] if n["type"] == "trojan"] == [
+        n["password"] for n in profile["proxies"]
+    ]
+    changed = yaml.safe_load(text)
+    changed["proxies"][1]["server"] = "elsewhere.example"
+    assert inspect(changed)["status"] == "rejected"
+    data["provider"]["routes"].append(dict(route, label="次选"))
+    with pytest.raises(ValidationError, match="duplicate_provider_route"):
+        WayviaConfig.model_validate(data)

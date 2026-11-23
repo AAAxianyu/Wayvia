@@ -1,6 +1,6 @@
 # 国内单机版
 
-运营者维护一台国内 Linux 服务器，手机、电脑使用 Wayvia 签发的设备订阅。终端负责校内及国内直连，受保护请求经过国内入口，再由指定的第三方节点访问网站。服务器只将服务商配置中的一个节点交给 Mihomo。手机和电脑更新订阅时只访问国内入口。
+运营者维护一台国内 Linux 服务器，手机、电脑使用 Wayvia 签发的设备订阅。终端负责校内及国内直连，受保护请求经过国内入口，再由终端选定的上游访问网站。服务器只导入管理员点名并已验证的节点。手机和电脑更新订阅时只访问国内入口。
 
 `codex/domestic-provider` 从 `main@610b159` 分出。此分支的 `wayvia init` 默认创建单机配置。`main` 的设计与部署文档描述运营者自管阿里云、日本两端的版本。已有双机配置可以用原路径加载，双机安装器显式使用 `init --self-hosted`。
 
@@ -70,6 +70,37 @@ location ^~ /subscriptions/ {
 ```
 
 ## 签发、选节点和恢复
+
+### 在一份订阅中同时提供 Wayvia 和服务商节点
+
+主线路可以使用现有 Wayvia 日本线。在双机版中注册一个专供新网关使用的设备，将其 Mihomo 导出配置中 `proxies` 的单个 Trojan 节点保存为紧凑 JSON，形如 `{"proxies":[…]}`。将该文件按上述密钥权限放入新网关的 `secrets/legacy-node`。该节点连接原有入口端口。新网关监听另一个端口，两端可以在同一台阿里云主机上。将商业服务商的 HTTPS Clash 订阅另存为 `secrets/provider-url`。
+
+在新网关的配置中按下面的结构命名线路。应将示例中的订阅节点名称和出口 IP 换成真实值。
+
+```yaml
+provider:
+  subscription_ref: legacy-node
+  node: Wayvia · 主线路
+  expected_exit_ip: 203.0.113.10
+  probe_url: https://echo.example.org/ip
+  routes:
+    - id: jp-tokyo
+      label: 一云梯东京
+      subscription_ref: provider-url
+      node: Japan Tokyo 01
+      expected_exit_ip: 203.0.113.20
+    - id: sg
+      label: 一云梯新加坡
+      subscription_ref: provider-url
+      node: Singapore 01
+      expected_exit_ip: 203.0.113.30
+```
+
+只使用商业订阅时，可以将其中一条设为主线路，其他线路省略 `subscription_ref` 即可共用主订阅。每次刷新只读取每个引用一次。同一入口支持主线路和最多 31 条附加线路。新配置或凭据切换时，网关对每条线路分别通过 Trojan 入口核对出口 IP。任何候选线路失败都会保留上次验证的整组配置。设备撤销或轮换会同时更新该设备的所有线路。
+
+Mihomo 订阅默认启用 TUN 和规则模式。在手机或电脑的 `Wayvia` 策略组点选一条线路，国内、校内流量继续按规则直连。使用全局模式时，将 `GLOBAL` 的选项设为 `Wayvia` 即可沿用组内选择。直连模式使用终端自身网络。TUN 接管需客户端获得系统 VPN 权限。一个设备的选择不会切换其他设备的出口。
+
+### 签发设备订阅
 
 ```sh
 wv config publish

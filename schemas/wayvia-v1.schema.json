@@ -266,15 +266,19 @@
     "Provider": {
       "additionalProperties": false,
       "properties": {
-        "subscription_ref": {
-          "pattern": "^[a-z][a-z0-9-]{0,63}$",
-          "title": "Subscription Ref",
-          "type": "string"
-        },
         "node": {
           "maxLength": 256,
           "minLength": 1,
           "title": "Node",
+          "type": "string"
+        },
+        "expected_exit_ip": {
+          "title": "Expected Exit Ip",
+          "type": "string"
+        },
+        "subscription_ref": {
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "title": "Subscription Ref",
           "type": "string"
         },
         "probe_url": {
@@ -282,9 +286,13 @@
           "title": "Probe Url",
           "type": "string"
         },
-        "expected_exit_ip": {
-          "title": "Expected Exit Ip",
-          "type": "string"
+        "routes": {
+          "items": {
+            "$ref": "#/$defs/ProviderRoute"
+          },
+          "maxItems": 31,
+          "title": "Routes",
+          "type": "array"
         },
         "refresh_seconds": {
           "default": 3600,
@@ -302,12 +310,59 @@
         }
       },
       "required": [
-        "subscription_ref",
         "node",
-        "probe_url",
-        "expected_exit_ip"
+        "expected_exit_ip",
+        "subscription_ref",
+        "probe_url"
       ],
       "title": "Provider",
+      "type": "object"
+    },
+    "ProviderRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Node",
+          "type": "string"
+        },
+        "expected_exit_ip": {
+          "title": "Expected Exit Ip",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "subscription_ref": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscription Ref"
+        }
+      },
+      "required": [
+        "node",
+        "expected_exit_ip",
+        "id",
+        "label"
+      ],
+      "title": "ProviderRoute",
       "type": "object"
     },
     "Resolver": {

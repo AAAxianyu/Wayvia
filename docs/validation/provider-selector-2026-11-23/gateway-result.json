@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "scope": "disposable Linux, offline TLS feed and source-address echo, client mixed port",
+  "architecture": "aarch64",
+  "uid": 65534,
+  "interfaces": [
+    "lo"
+  ],
+  "effective_capabilities": "0000000000000000",
+  "upstream": "sing-box 1.14.3 Shadowsocks AEAD",
+  "gateway_and_client": "Mihomo 1.19.32",
+  "checks": [
+    "https_subscription",
+    "cli_default_init_and_device_add",
+    "private_http_subscription_delivery",
+    "provider_only_publication",
+    "private_device_profile",
+    "authenticated_egress_ip",
+    "domestic_direct",
+    "foreign_dns_udp_from_provider",
+    "protected_ipv6_blocked",
+    "unreachable_update_rollback",
+    "upstream_outage_blocks_protected_traffic",
+    "domestic_during_outage",
+    "outage_refuses_publication",
+    "upstream_recovery",
+    "validated_node_rotation",
+    "last_good_cache_after_restart",
+    "revoked_device_blocked",
+    "revocation_survives_restart",
+    "published_selector_switches_verified_egress",
+    "revocation_removes_alternate_route"
+  ]
+}

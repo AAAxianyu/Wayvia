@@ -162,12 +162,40 @@ def main(root, stack):
     upstream_process = subprocess.Popen(["sing-box", "run", "-c", str(path)], **quiet)
     stack.callback(stop, upstream_process)
     wait_for(lambda: open_port(node["port"]))
+    alternate = dict(
+        node, name="Existing private node", port=19841, password=secrets.token_urlsafe(32)
+    )
+    alt_in = dict(
+        upstream["inbounds"][0], listen_port=alternate["port"], password=alternate["password"]
+    )
+    alternate_path = root / "extra.json"
+    alternate_path.write_text(
+        json.dumps(
+            {
+                "inbounds": [alt_in],
+                "outbounds": [{"type": "direct", "inet4_bind_address": "127.0.0.9"}],
+            }
+        )
+    )
+    alternate_process = subprocess.Popen(["sing-box", "run", "-c", str(alternate_path)], **quiet)
+    stack.callback(stop, alternate_process)
+    wait_for(lambda: open_port(alternate["port"]))
+    store.write("private-node", json.dumps({"proxies": [alternate]}))
     data = example_config(provider=True)
     data["entry"].update(endpoint="127.0.0.1:18443", listen="127.0.0.1", server_name="127.0.0.1")
     data["provider"].update(
         node=node["name"], probe_url="https://127.0.0.2:19880/ip", expected_exit_ip="127.0.0.8"
     )
     data["policy"].update(domestic_domain_rules_ref=None, udp="allow")
+    data["provider"]["routes"] = [
+        {
+            "id": "alternate",
+            "label": "备用",
+            "subscription_ref": "private-node",
+            "node": alternate["name"],
+            "expected_exit_ip": "127.0.0.9",
+        }
+    ]
     data["dns"]["resolvers"]["exit-dns"] = {
         "protocol": "udp",
         "address": "127.0.0.2",
@@ -211,9 +239,13 @@ def main(root, stack):
     assert delivered.text == exported
     assert all(secret not in exported for secret in (node["password"], provider_path, node["name"]))
     profile = yaml.safe_load(exported)
-    assert len(profile["proxies"]) == 1 and profile["proxies"][0]["server"] == "127.0.0.1"
+    assert len(profile["proxies"]) == 2 and all(
+        p["server"] == "127.0.0.1" for p in profile["proxies"]
+    )
+    assert alternate["name"] not in exported and alternate["password"] not in exported
     # Exercise the exported rules and entry credentials using a real client mixed port.
     profile.update({"mixed-port": 19889, "log-level": "silent"})
+    profile["external-controller"] = "127.0.0.1:19890"
     profile["tun"]["enable"] = False
     client_dir = root / "client"
     client_dir.mkdir()
@@ -241,6 +273,16 @@ def main(root, stack):
             text=True,
         )
 
+    def choose(index):
+        with httpx.Client(trust_env=False) as controller:
+            controller.put(
+                "http://127.0.0.1:19890/proxies/Wayvia",
+                json={"name": profile["proxies"][index]["name"]},
+            ).raise_for_status()
+
+    choose(1)
+    assert request("127.0.0.2").stdout == "127.0.0.9", "second route selected by the device"
+    choose(0)
     assert query(1053, "foreign.test") == "198.51.100.1"
     assert dns.queries == ["foreign.test"] and dns_peers == ["127.0.0.8"], "protected DNS/UDP"
     direct6 = subprocess.run(
@@ -305,6 +347,8 @@ def main(root, stack):
     assert rpc.request({"operation": "status"})["status"] == "healthy"
     before = len(peers)
     assert request("127.0.0.2").returncode and len(peers) == before, "revocation after restart"
+    choose(1)
+    assert request("127.0.0.2").returncode and len(peers) == before, "revoked alternate credential"
     return {
         "status": "passed",
         "scope": "disposable Linux, offline TLS feed and source-address echo, client mixed port",
@@ -333,6 +377,8 @@ def main(root, stack):
             "last_good_cache_after_restart",
             "revoked_device_blocked",
             "revocation_survives_restart",
+            "published_selector_switches_verified_egress",
+            "revocation_removes_alternate_route",
         ],
     }
 

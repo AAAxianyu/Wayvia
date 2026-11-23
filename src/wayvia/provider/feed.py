@@ -1,6 +1,7 @@
-"""Read one named outbound from a bounded HTTPS Clash subscription."""
+"""Import explicitly selected outbounds and bind them to domestic device credentials."""
 
 import gzip
+import hmac
 import io
 import ipaddress
 import json
@@ -116,7 +117,7 @@ def validate_node(raw):
         raise WayviaError("provider_node_invalid", "Unsupported or invalid selected node") from None
 
 
-def select_node(body, name):
+def parse_nodes(body):
     try:
         if len(body) > LIMIT:
             raise ValueError
@@ -135,25 +136,51 @@ def select_node(body, name):
         nodes = document["proxies"]
         if not isinstance(nodes, list):
             raise ValueError
-        matches = [node for node in nodes if isinstance(node, dict) and node.get("name") == name]
-        if len(matches) != 1:
-            raise WayviaError("provider_selection_failed", "Expected exactly one matching node")
-        return validate_node(matches[0])
+        return nodes
     except (KeyError, ValueError, TypeError, yaml.YAMLError, RecursionError):
         raise WayviaError("provider_format_invalid", "Expected a Clash YAML proxies list") from None
 
 
-def core_config(config, node, users, certificate, key):
+def named_node(nodes, name):
+    matches = [node for node in nodes if isinstance(node, dict) and node.get("name") == name]
+    if len(matches) != 1:
+        raise WayviaError("provider_selection_failed", "Expected exactly one matching node")
+    return validate_node(matches[0])
+
+
+def select_node(body, name):
+    return named_node(parse_nodes(body), name)
+
+
+def route_password(password, route_id):
+    if route_id is None:
+        return password
+    return hmac.digest(password.encode(), b"wayvia-route-v1\0" + route_id.encode(), "sha256").hex()
+
+
+def core_config(config, nodes, users, certificate, key):
     from wayvia.config import split_endpoint
 
-    if config.policy.udp == "allow" and not node.get("udp", False):
+    if config.policy.udp == "allow" and not all(node.get("udp", False) for node in nodes):
         raise WayviaError(
             "provider_udp_unavailable", "Selected node must enable UDP for this policy"
         )
     rules = ["IP-CIDR6,::/0,REJECT,no-resolve"]
-    if config.policy.udp == "block" or not node.get("udp", False):
+    if config.policy.udp == "block":
         rules.append("NETWORK,udp,REJECT")
-    rules.append("MATCH,provider-exit")
+    route_ids = [None, *(r.id for r in config.provider.routes)]
+    credentials, proxies = [], []
+    for route_id, node in zip(route_ids, nodes, strict=True):
+        tag = "provider-exit" if route_id is None else "route-" + route_id
+        proxies.append(dict(node, name=tag))
+        for user in users:
+            username = user["username"] if route_id is None else user["username"] + "." + route_id
+            credentials.append(
+                {"username": username, "password": route_password(user["password"], route_id)}
+            )
+            if len(nodes) > 1:
+                rules.append(f"IN-USER,{username},{tag}")
+    rules.append("MATCH,REJECT" if len(nodes) > 1 else "MATCH,provider-exit")
     return {
         "mode": "rule",
         "log-level": "silent",
@@ -165,11 +192,11 @@ def core_config(config, node, users, certificate, key):
                 "type": "trojan",
                 "listen": config.entry.listen,
                 "port": split_endpoint(config.entry.endpoint)[1],
-                "users": users,
+                "users": credentials,
                 "certificate": str(certificate),
                 "private-key": str(key),
             }
         ],
-        "proxies": [node],
+        "proxies": proxies,
         "rules": rules,
     }

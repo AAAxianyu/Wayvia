@@ -1,0 +1,50 @@
+{
+  "observations": [
+    {
+      "target": "198.51.100.2",
+      "observed_source": "127.0.0.20",
+      "curl_exit": 0
+    },
+    {
+      "target": "198.51.100.3",
+      "observed_source": "10.73.1.2",
+      "curl_exit": 0
+    },
+    {
+      "target": "198.51.100.2",
+      "observed_source": "127.0.0.21",
+      "curl_exit": 0
+    },
+    {
+      "target": "198.51.100.3",
+      "observed_source": "10.73.1.2",
+      "curl_exit": 0
+    },
+    {
+      "target": "198.51.100.2",
+      "observed_source": "127.0.0.22",
+      "curl_exit": 0
+    },
+    {
+      "target": "198.51.100.3",
+      "observed_source": "10.73.1.2",
+      "curl_exit": 0
+    },
+    {
+      "target": "198.51.100.3",
+      "observed_source": "127.0.0.22",
+      "curl_exit": 0
+    },
+    {
+      "target": "198.51.100.2",
+      "observed_source": "10.73.1.2",
+      "curl_exit": 0
+    }
+  ],
+  "core": "Mihomo 1.19.32",
+  "node_selection": "three observed exits",
+  "rule": "passed",
+  "global_mode": "passed",
+  "direct_mode": "passed",
+  "scope": "installed release wheel renderers, one domestic entry, three synthetic exits, separate terminal namespace with real TUN and transparent requests"
+}
