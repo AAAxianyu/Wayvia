@@ -151,3 +151,35 @@ def test_multi_route_client_and_gateway_use_matching_private_credentials(config)
     data["provider"]["routes"].append(dict(route, label="次选"))
     with pytest.raises(ValidationError, match="duplicate_provider_route"):
         WayviaConfig.model_validate(data)
+
+
+def test_loopback_websocket_uses_public_tls_endpoint_in_profiles(config):
+    cfg = config.model_dump()
+    ws = {"listen_port": 28845, "probe_port": 28844, "path": "/wayvia-connect"}
+    cfg["provider"]["websocket"] = ws
+    cfg["entry"].update(endpoint="entry.example:9443", listen="127.0.0.1")
+    model = WayviaConfig.model_validate(cfg)
+    raw, backend = core_config(model, [selected(NODE)], [], "/cert", "/key")["listeners"]
+    assert (raw["listen"], raw["port"]) == ("127.0.0.1", 28844)
+    assert (backend["listen"], backend["port"], backend["ws-path"]) == (
+        "127.0.0.1",
+        28845,
+        ws["path"],
+    )
+    renderer = ProfileRenderer(model)
+    node = yaml.safe_load(renderer.render({"id": "phone"}, "credential", "mihomo"))["proxies"][0]
+    assert (
+        node["port"] == 9443
+        and node["ws-opts"]["path"] == ws["path"]
+        and not node["skip-cert-verify"]
+    )
+    outbound = json.loads(renderer.render({"id": "phone"}, "credential", "sing-box"))["outbounds"][
+        0
+    ]
+    assert outbound["server_port"] == 9443 and outbound["transport"] == {
+        "type": "ws",
+        "path": ws["path"],
+    }
+    cfg["entry"]["listen"] = "0.0.0.0"
+    with pytest.raises(ValidationError, match="loopback"):
+        WayviaConfig.model_validate(cfg)

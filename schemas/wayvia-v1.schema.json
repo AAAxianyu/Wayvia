@@ -286,6 +286,17 @@
           "title": "Probe Url",
           "type": "string"
         },
+        "websocket": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProviderWebSocket"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "routes": {
           "items": {
             "$ref": "#/$defs/ProviderRoute"
@@ -363,6 +374,35 @@
         "label"
       ],
       "title": "ProviderRoute",
+      "type": "object"
+    },
+    "ProviderWebSocket": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^/[A-Za-z0-9_-][A-Za-z0-9/_-]{0,126}$",
+          "title": "Path",
+          "type": "string"
+        },
+        "listen_port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Listen Port",
+          "type": "integer"
+        },
+        "probe_port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Probe Port",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "listen_port",
+        "probe_port"
+      ],
+      "title": "ProviderWebSocket",
       "type": "object"
     },
     "Resolver": {

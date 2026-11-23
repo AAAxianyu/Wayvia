@@ -1,0 +1,53 @@
+{
+  "scope": "external disposable Linux TUN, real public HTTPS subscriptions and real egress",
+  "core": "Mihomo 1.19.32",
+  "different_device_credentials": true,
+  "devices": {
+    "phone": {
+      "status": "passed",
+      "rule_routes": [
+        {
+          "line": "Wayvia · 主线路",
+          "ip": "206.119.182.131",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯日本 01",
+          "ip": "154.64.226.176",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯新加坡 01",
+          "ip": "103.54.154.11",
+          "region": "SG"
+        }
+      ],
+      "domestic_direct": true,
+      "global": true,
+      "direct": true
+    },
+    "computer": {
+      "status": "passed",
+      "rule_routes": [
+        {
+          "line": "Wayvia · 主线路",
+          "ip": "206.119.182.131",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯日本 01",
+          "ip": "154.64.226.176",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯新加坡 01",
+          "ip": "103.54.154.11",
+          "region": "SG"
+        }
+      ],
+      "domestic_direct": true,
+      "global": true,
+      "direct": true
+    }
+  }
+}

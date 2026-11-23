@@ -88,12 +88,12 @@ class ProviderRuntime:
         ), revision
 
     def spawn(self, document, *, candidate=False):
-        listener = document["listeners"][0]
-        address = listener["listen"] if listener["listen"] != "0.0.0.0" else "127.0.0.1"
+        endpoints = [(item["listen"], item["port"]) for item in document["listeners"]]
         # Mihomo can stay alive after a bind failure. Refuse an already occupied listener.
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as test:
-            test.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            test.bind((listener["listen"], listener["port"]))
+        for endpoint in endpoints:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as test:
+                test.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                test.bind(endpoint)
         with tempfile.NamedTemporaryFile(dir=self.state, suffix=".json") as file:
             file.write(json.dumps(document).encode())
             file.flush()
@@ -112,8 +112,11 @@ class ProviderRuntime:
                 until = time.monotonic() + 5
                 while process.poll() is None and time.monotonic() < until:
                     try:
-                        with socket.create_connection((address, listener["port"]), timeout=0.15):
-                            return process
+                        for address, port in endpoints:
+                            host = "127.0.0.1" if address == "0.0.0.0" else address
+                            with socket.create_connection((host, port), timeout=0.15):
+                                pass
+                        return process
                     except OSError:
                         time.sleep(0.05)
                 raise failed("provider_listener_failed")
@@ -211,6 +214,8 @@ class ProviderRuntime:
         if candidate != self.nodes or self.process is None or self.process.poll() is not None:
             document, _ = self.document_for(candidate)
             listener = document["listeners"][0]
+            # Candidate probes only need the raw TLS endpoint. The active WS port stays live.
+            document["listeners"] = [listener]
             with socket.socket() as sock:
                 sock.bind(("127.0.0.1", 0))
                 listener.update(listen="127.0.0.1", port=sock.getsockname()[1])

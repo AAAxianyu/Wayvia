@@ -181,22 +181,36 @@ def core_config(config, nodes, users, certificate, key):
             if len(nodes) > 1:
                 rules.append(f"IN-USER,{username},{tag}")
     rules.append("MATCH,REJECT" if len(nodes) > 1 else "MATCH,provider-exit")
+    ws = config.provider.websocket
+    raw_listener = {
+        "name": "wayvia-entry",
+        "type": "trojan",
+        "listen": config.entry.listen,
+        "port": ws.probe_port if ws else split_endpoint(config.entry.endpoint)[1],
+        "users": credentials,
+        "certificate": str(certificate),
+        "private-key": str(key),
+    }
+    listeners = [raw_listener]
+    if ws:
+        listeners.append(
+            {
+                "name": "wayvia-websocket",
+                "type": "trojan",
+                "listen": "127.0.0.1",
+                "port": ws.listen_port,
+                "users": credentials,
+                "ws-path": ws.path,
+                # TLS terminates at the same host's HTTPS reverse proxy.
+                "allow-insecure": True,
+            }
+        )
     return {
         "mode": "rule",
         "log-level": "silent",
         "allow-lan": False,
         "ipv6": False,
-        "listeners": [
-            {
-                "name": "wayvia-entry",
-                "type": "trojan",
-                "listen": config.entry.listen,
-                "port": split_endpoint(config.entry.endpoint)[1],
-                "users": credentials,
-                "certificate": str(certificate),
-                "private-key": str(key),
-            }
-        ],
+        "listeners": listeners,
         "proxies": proxies,
         "rules": rules,
     }

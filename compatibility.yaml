@@ -1,4 +1,18 @@
 schema_version: 1
+provider_live_2026_11_23:
+  base_release: ab0fe58
+  wheel_sha256: 3144fcf81035a369ccc0f5ebbc584d06325e391935a7557c9db94660cb8eb0db
+  official_router_package: 7.3.1-r1794570950
+  openwrt_rootfs: 24.10.0 x86_64
+  official_openwrt_zip_sha256: eb2578cec5478a02e3e7ff9c99e4dc48f1a656305a3cf56fd58d042fff555d88
+  client_core: Mihomo Meta 1.19.32
+  gateway: existing_public_https_with_loopback_websocket
+  verified_device_profiles: 2
+  verified_egresses: 3
+  software_tests: 646
+  provider_session_after_restart: manual_login_and_exit_check
+  physical_campus_mobile: pending
+  evidence: docs/validation/provider-selector-2026-11-23/live-client.json
 provider_selector_2026_11_23:
   base_release: 6edee33
   installed_wheel_sha256: 6e02e868f7cfaaab8e94eb918ec1c6615382968eb96296f944ed4340c1c88174

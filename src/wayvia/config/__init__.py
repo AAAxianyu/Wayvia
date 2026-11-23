@@ -305,9 +305,16 @@ class ProviderRoute(ProviderNode):
         return value
 
 
+class ProviderWebSocket(StrictModel):
+    path: Annotated[str, Field(pattern=r"^/[A-Za-z0-9_-][A-Za-z0-9/_-]{0,126}$")]
+    listen_port: Port
+    probe_port: Port
+
+
 class Provider(ProviderNode):
     subscription_ref: SecretRef
     probe_url: Annotated[str, Field(max_length=2048)]
+    websocket: ProviderWebSocket | None = Field(default=None, exclude_if=lambda v: v is None)
     routes: list[ProviderRoute] = Field(
         default_factory=list, max_length=31, exclude_if=lambda v: not v
     )
@@ -403,6 +410,9 @@ class WayviaConfig(StrictModel):
         except ValueError as exc:
             raise ValueError("bootstrap_dns_requires_ip_address") from exc
         if self.provider:
+            ws = self.provider.websocket
+            if ws and (self.entry.listen != "127.0.0.1" or ws.listen_port == ws.probe_port):
+                raise ValueError("websocket_requires_distinct_loopback_listeners")
             if ipaddress.ip_address(self.entry.listen).version != 4:
                 raise ValueError("provider_requires_ipv4_listener")
             if self.carrier or self.vpn or self.shaping:

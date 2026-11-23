@@ -166,6 +166,14 @@ class ProfileRenderer:
                     "outbounds": [n["tag"] for n in choices],
                 }
                 rendered["outbounds"] = [selector, *choices, *direct]
+        if self.config.provider and (ws := self.config.provider.websocket):
+            if format == "mihomo":
+                for node in rendered["proxies"]:
+                    node.update({"network": "ws", "ws-opts": {"path": ws.path}})
+            else:
+                for node in rendered["outbounds"]:
+                    if node["type"] == "trojan":
+                        node["transport"] = {"type": "ws", "path": ws.path}
         # The renderer never copies device/config dictionaries into the document.
         # Each protocol field is explicitly selected; server refs and carrier remain private.
         return (

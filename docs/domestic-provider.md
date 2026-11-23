@@ -100,6 +100,24 @@ provider:
 
 Mihomo 订阅默认启用 TUN 和规则模式。在手机或电脑的 `Wayvia` 策略组点选一条线路，国内、校内流量继续按规则直连。使用全局模式时，将 `GLOBAL` 的选项设为 `Wayvia` 即可沿用组内选择。直连模式使用终端自身网络。TUN 接管需客户端获得系统 VPN 权限。一个设备的选择不会切换其他设备的出口。
 
+### 复用现有 HTTPS 端口
+
+已有 HTTPS 站点可以同时承载订阅和 Trojan WebSocket。将 `entry.endpoint` 指向公网证书覆盖的站点和端口，将 `entry.listen` 设为 `127.0.0.1`。在 `provider.websocket` 中填写 `path`、`listen_port`、`probe_port`。两个本机端口必须不同。前者用于反向代理转发，后者保留给内部 TLS 探测。内部证书的 SAN 需匹配 `entry.server_name`。手机与电脑验证 Nginx 提供的公网 TLS 证书。
+
+```nginx
+location = /wayvia-provider-connect {
+    proxy_pass http://127.0.0.1:28845;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_read_timeout 1h;
+    proxy_buffering off;
+}
+```
+
+对应示例为 `websocket: {path: /wayvia-provider-connect, listen_port: 28845, probe_port: 28844}`。两套订阅服务共用站点时，使用不同的 URL 前缀，将新前缀转发到单机服务的 `/subscriptions/` 路径。公网验收要通过实际下发的订阅访问回显站并观察每条线路的出口。
+
 ### 签发设备订阅
 
 ```sh
