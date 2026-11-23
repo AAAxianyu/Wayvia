@@ -15,10 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def fetch(arch: str, output: Path) -> None:
+def fetch(arch: str, output: Path, *, only: str | None = None) -> None:
     lock = json.loads((ROOT / "deploy/lab/components.lock.json").read_text())
     output.mkdir(parents=True, exist_ok=True)
     for name, component in lock["components"].items():
+        if only and name != only:
+            continue
         asset = component["assets"][arch]
         archive = output / asset["name"]
         if not archive.exists():
@@ -54,5 +56,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--arch", choices=["arm64", "amd64"], required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--only", choices=["mihomo"], help="Fetch just the domestic gateway core")
     args = parser.parse_args()
-    fetch(args.arch, args.output)
+    fetch(args.arch, args.output, only=args.only)

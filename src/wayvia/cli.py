@@ -23,6 +23,8 @@ policy_app = typer.Typer(no_args_is_help=True)
 profile_app = typer.Typer(no_args_is_help=True)
 secret_app = typer.Typer(no_args_is_help=True)
 rules_app = typer.Typer(no_args_is_help=True)
+provider_app = typer.Typer(no_args_is_help=True)
+app.add_typer(provider_app, name="provider")
 config_app = typer.Typer(no_args_is_help=True)
 app.add_typer(device_app, name="device")
 app.add_typer(subscription_app, name="subscription")
@@ -153,10 +155,10 @@ def configuration(ctx):
 @config_app.command("publish")
 @guarded
 def publish_configuration(
-    ctx: typer.Context, exit_status: Path = typer.Option(..., "--exit-status")
+    ctx: typer.Context, exit_status: Path | None = typer.Option(None, "--exit-status")
 ):
-    """Publish after both roles confirm; import exit status via a trusted admin channel."""
-    output(service(ctx).publish(json.loads(exit_status.read_text())))
+    """Publish after a verified provider path or both self-hosted roles confirm."""
+    output(service(ctx).publish(json.loads(exit_status.read_text()) if exit_status else None))
 
 
 @config_app.command("publication")
@@ -169,13 +171,39 @@ def service(ctx):
     from wayvia.services.control import AgentDataplane, ControlService, SimulatedDataplane
 
     mode = ctx.obj["mode"]
-    dataplane = SimulatedDataplane() if mode == "demo" else AgentDataplane(ctx.obj["socket"])
-    return ControlService(ctx.obj["root"], configuration(ctx), mode=mode, dataplane=dataplane)
+    config = configuration(ctx)
+    socket_path = ctx.obj["root"] / "provider.sock" if config.provider else ctx.obj["socket"]
+    dataplane = SimulatedDataplane() if mode == "demo" else AgentDataplane(socket_path)
+    return ControlService(ctx.obj["root"], config, mode=mode, dataplane=dataplane)
+
+
+@provider_app.command("run")
+@guarded
+def run_provider(ctx: typer.Context):
+    """Serve the single-gateway data plane on its private control socket."""
+    from wayvia.provider.runtime import run
+
+    run(ctx.obj["root"], configuration(ctx))
+
+
+@provider_app.command("refresh")
+@guarded
+def refresh_provider(ctx: typer.Context):
+    """Fetch the configured feed and check the selected exit before switching."""
+    from wayvia.agent.client import AgentClient
+
+    output(
+        AgentClient(ctx.obj["root"] / "provider.sock").request({"operation": "provider_refresh"})
+    )
 
 
 @app.command()
 @guarded
-def init(ctx: typer.Context, directory: Path | None = None):
+def init(
+    ctx: typer.Context,
+    directory: Path | None = None,
+    provider: bool = typer.Option(True, "--provider/--self-hosted"),
+):
     from wayvia.config import example_config
     from wayvia.secrets import SecretStore
     from wayvia.storage import Database
@@ -185,7 +213,9 @@ def init(ctx: typer.Context, directory: Path | None = None):
     path = root / "config.yaml"
     if path.exists():
         raise WayviaError("already_initialized", "Configuration already exists")
-    path.write_text(yaml.safe_dump(example_config(), sort_keys=False, allow_unicode=True))
+    path.write_text(
+        yaml.safe_dump(example_config(provider=provider), sort_keys=False, allow_unicode=True)
+    )
     path.chmod(0o600)
     store = SecretStore(root / "secrets")
     store.write("admin-token", secrets.token_urlsafe(48))
@@ -484,6 +514,8 @@ def artifacts(ctx, config, role):
     from wayvia.storage import Database
 
     model = load_config(config)
+    if model.provider:
+        raise WayviaError("provider_runtime_required", "Use provider run for a single gateway")
     store = SecretStore(ctx.obj["root"] / "secrets")
     secret_values = {
         path.name: store.read(path.name)
@@ -596,9 +628,12 @@ def rollback(ctx: typer.Context, transaction: str):
 @app.command()
 @guarded
 def status(ctx: typer.Context, json_output: bool = typer.Option(False, "--json")):
-    result = {"version": __version__, "mode": ctx.obj["mode"], "devices": service(ctx).devices()}
+    control = service(ctx)
+    result = {"version": __version__, "mode": ctx.obj["mode"], "devices": control.devices()}
     try:
-        result["agent"] = agent_call(ctx, "status")
+        result["agent"] = (
+            control.dataplane.status() if control.config.provider else agent_call(ctx, "status")
+        )
     except (OSError, WayviaError):
         result["agent"] = {"status": "unknown", "code": "agent_unavailable"}
     output(result)
@@ -609,6 +644,15 @@ def status(ctx: typer.Context, json_output: bool = typer.Option(False, "--json")
 def doctor(ctx: typer.Context):
     from wayvia.services.diagnostics import diagnose
 
+    if ctx.obj["config"].is_file() and configuration(ctx).provider:
+        control = service(ctx)
+        if control.dataplane.simulated:
+            raise WayviaError("fake_forbidden", "Provider diagnostics require a real gateway")
+        result = control.dataplane.status()
+        output(result)
+        if result.get("status") != "healthy":
+            raise typer.Exit(ExitCode.RUNTIME)
+        return
     result = diagnose(socket_path=ctx.obj["socket"])
     output(result)
     if not result["healthy"]:

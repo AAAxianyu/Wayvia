@@ -76,13 +76,17 @@ def serve_agent(
     executor.require_environment()
     manager = TransactionManager(executor, journal_dir)
     manager.recover()  # Reboot rebuild is handled by the independent systemd unit.
+    serve_socket(socket_path, allowed_uid, lambda request: dispatch(manager, request))
+
+
+def serve_socket(socket_path, allowed_uid, handle, *, maintain=None):
     path = Path(socket_path)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o750)
     if path.is_symlink():
         raise AdapterError("UNSAFE_PATH", "Agent socket path cannot be a symlink")
     if path.exists():
         existing = path.lstat()
-        if not stat.S_ISSOCK(existing.st_mode) or existing.st_uid != 0:
+        if not stat.S_ISSOCK(existing.st_mode) or existing.st_uid != os.geteuid():
             raise AdapterError("SOCKET_CONFLICT", "An unowned resource occupies the socket path")
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
             try:
@@ -95,9 +99,16 @@ def serve_agent(
         listener.bind(str(path))
         os.chmod(path, 0o660)
         listener.listen(16)
+        if maintain:
+            listener.settimeout(1)
         try:
             while True:
-                connection, _ = listener.accept()
+                if maintain:
+                    maintain()
+                try:
+                    connection, _ = listener.accept()
+                except TimeoutError:
+                    continue
                 with connection:
                     connection.settimeout(5)
                     try:
@@ -116,7 +127,7 @@ def serve_agent(
                         request = json.loads(data)
                         if not isinstance(request, dict):
                             raise AdapterError("REQUEST_INVALID", "Agent request must be an object")
-                        result = {"ok": True, "result": dispatch(manager, request)}
+                        result = {"ok": True, "result": handle(request)}
                     except WayviaError as exc:
                         result = {"ok": False, "error": exc.as_dict()}
                     except (ValueError, ValidationError):
@@ -137,6 +148,9 @@ def serve_agent(
                                 "details": {},
                             },
                         }
-                    connection.sendall(json.dumps(result).encode() + b"\n")
+                    try:
+                        connection.sendall(json.dumps(result).encode() + b"\n")
+                    except (BrokenPipeError, ConnectionResetError):
+                        pass
         finally:
             path.unlink(missing_ok=True)

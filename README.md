@@ -1,6 +1,6 @@
 # Wayvia 途序
 
-智能分流代理网关。国内服务直连，海外服务按需代理，手机、电脑与支持的路由器共用自有出口。
+本分支为国内单机版。终端对校内和国内资源直连，受保护流量经国内服务器转给选定的第三方节点。安装、选节点和签发设备订阅见[单机版操作指南](docs/domestic-provider.md)。
 
 ## 文档
 
@@ -13,7 +13,7 @@
 | [工程技能配置](docs/agents/issue-tracker.md) | 本地 Markdown issue tracker 约定；领域文档规则见 [domain.md](docs/agents/domain.md) |
 | [实现与验收状态](docs/implementation-status.md) | 当前代码、门禁结果与验收边界；本次 nft baseline 修复记录见 [验证摘要](docs/validation/baseline-counter-fix-2026-10-14/summary.md) |
 
-## 连接路径
+## 主版本的双机路径
 
 - 国内与本地资源：通过终端当前网络直连。
 - 海外服务：通过阿里云入口接入，经代理承载的 OpenVPN 链路连接自有日本出口。

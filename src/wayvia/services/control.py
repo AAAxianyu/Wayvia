@@ -82,7 +82,9 @@ class ControlService:
         self.db = Database(self.root / "metadata.db")
         self.secrets = SecretStore(self.root / "secrets")
         self.mode = mode
-        self.dataplane = dataplane or AgentDataplane(Path("/run/wayvia/agent.sock"))
+        self.dataplane = dataplane or AgentDataplane(
+            self.root / "provider.sock" if config.provider else Path("/run/wayvia/agent.sock")
+        )
         if mode not in {"production", "demo", "test"}:
             raise WayviaError("invalid_mode", "Unknown execution mode")
         if mode == "production" and self.dataplane.simulated:
@@ -221,7 +223,7 @@ class ControlService:
             )
         return receipt
 
-    def publish(self, exit_status):
+    def publish(self, exit_status=None):
         """Explicit operator publication after independent exit/ingress confirmation.
 
         The remote receipt is imported by the authenticated administrator over
@@ -232,14 +234,34 @@ class ControlService:
             raise WayviaError("fake_forbidden", "Publication requires real agent evidence")
         with self.db.change_lock():
             revision = self.config.revision
-            receipts = {
-                "exit": self._confirmation(exit_status, "exit", revision),
-                "ingress": self._confirmation(self.dataplane.status(), "ingress", revision),
-            }
+            if self.config.provider:
+                if exit_status is not None:
+                    raise WayviaError(
+                        "provider_exit_receipt", "Provider mode uses the local gateway probe"
+                    )
+                receipt = self.dataplane.status()
+                if not (
+                    isinstance(receipt, dict)
+                    and receipt.get("role") == "provider"
+                    and receipt.get("revision") == revision
+                    and receipt.get("status") == "healthy"
+                    and receipt.get("check") == "authenticated_ingress_exit_ip"
+                    and receipt.get("id")
+                    and receipt["id"] == receipt.get("generation")
+                    and isinstance(receipt.get("observed_at"), (int, float))
+                    and 0 <= time.time() - receipt["observed_at"] <= 90
+                ):
+                    raise WayviaError("configuration_unconfirmed", "Provider path is not confirmed")
+                receipts = {"provider": receipt}
+            else:
+                receipts = {
+                    "exit": self._confirmation(exit_status, "exit", revision),
+                    "ingress": self._confirmation(self.dataplane.status(), "ingress", revision),
+                }
             config_json = self.config.model_dump_json()
-            # Do not let validation/serialization consume the evidence lifetime.
-            for role, receipt in receipts.items():
-                self._confirmation([receipt], role, revision)
+            if not self.config.provider:
+                for role, receipt in receipts.items():
+                    self._confirmation([receipt], role, revision)
             with self.db.connect() as connection:
                 connection.execute(
                     "INSERT INTO config_publications VALUES(?,?,?,?) "

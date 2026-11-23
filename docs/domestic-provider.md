@@ -1,0 +1,92 @@
+# 国内单机版
+
+运营者维护一台国内 Linux 服务器，手机、电脑使用 Wayvia 签发的设备订阅。终端负责校内及国内直连，受保护请求经过国内入口，再由指定的第三方节点访问网站。服务器只将服务商配置中的一个节点交给 Mihomo。手机和电脑更新订阅时只访问国内入口。
+
+`codex/domestic-provider` 从 `main@610b159` 分出。此分支的 `wayvia init` 默认创建单机配置。`main` 的设计与部署文档描述运营者自管阿里云、日本两端的版本。已有双机配置可以用原路径加载，双机安装器显式使用 `init --self-hosted`。
+
+## 准备国内服务器
+
+以下步骤用于一台新 Linux 主机。需要系统 Python 3.12、uv 0.9.7、curl、系统受信任 CA、可公网访问的入口 TLS 证书及 HTTPS 订阅域名。上游服务商需要允许服务器中转，提供 Clash/Mihomo YAML 订阅并支持从这台主机连接指定节点。选定节点的出口 IPv4 应已知且相对稳定。
+
+如果在已有双机版的国内主机上并行试用，请给单机版选择空闲的接入端口和独立的订阅 HTTPS 虚拟主机。单机服务使用自己的账户和状态目录。
+
+将本分支检出到 `/opt/wayvia-provider`。在该目录执行安装命令。示例使用 x86_64，Linux ARM64 使用 `--arch arm64`。仓库锁文件提供两种架构的官方核心归档及 SHA-256。
+
+```sh
+uv sync --locked --no-dev --python /usr/bin/python3.12
+python3 scripts/fetch_components.py --arch amd64 --only mihomo --output .cache/provider-bin
+sudo install -m 0755 .cache/provider-bin/mihomo /usr/local/bin/mihomo
+sudo useradd --system --user-group --home-dir /var/lib/wayvia-provider --shell /usr/sbin/nologin wayvia-provider
+sudo install -d -m 0700 -o wayvia-provider -g wayvia-provider /var/lib/wayvia-provider
+```
+
+下文的 `wv` 是在同一服务身份和数据目录调用 CLI 的 shell 函数。在仓库根目录初始化。
+
+```sh
+wv() { sudo -u wayvia-provider /opt/wayvia-provider/.venv/bin/wayvia --data-dir /var/lib/wayvia-provider "$@"; }
+wv init
+```
+
+编辑 `/var/lib/wayvia-provider/config.yaml`，保留初始化生成的国内规则和 DNS 配置，按实际情况填写校内域名、网段及解析器。下面是需要替换的示例字段。
+
+```yaml
+entry:
+  endpoint: entry.example.org:8443
+  protocol: trojan
+  tls_certificate_ref: entry-tls
+  server_name: entry.example.org
+  listen: 0.0.0.0
+provider:
+  subscription_ref: provider-url
+  node: Japan 01
+  probe_url: https://echo.example.org/ip
+  expected_exit_ip: 203.0.113.10
+  refresh_seconds: 3600
+  client_mtu: 1400
+```
+
+`node` 按完整名称选择，重名或找不到会报错。`probe_url` 使用可信 HTTPS 回显服务，响应为 HTTP 200、纯文本客户端 IPv4。建议入口使用高于 1023 的 TCP 端口，随附 unit 以无特权账户运行。入口域名或 IP 应与证书匹配。将 TLS 全链与私钥复制到对应位置，订阅 URL 从权限受限的文件导入。
+
+```sh
+sudo install -m 0600 -o wayvia-provider -g wayvia-provider /secure/fullchain.pem /var/lib/wayvia-provider/secrets/entry-tls.crt
+sudo install -m 0600 -o wayvia-provider -g wayvia-provider /secure/privkey.pem /var/lib/wayvia-provider/secrets/entry-tls.key
+sudo install -m 0600 -o wayvia-provider -g wayvia-provider /secure/provider-url.txt /var/lib/wayvia-provider/secrets/provider-url
+wv validate /var/lib/wayvia-provider/config.yaml
+sudo install -m 0644 deploy/provider/*.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now wayvia-provider.service wayvia-provider-subscriptions.service
+wv doctor
+```
+
+在已经终止 TLS 的 Nginx 虚拟主机中，把以下位置交给仅监听本机的订阅服务。公网接入端口和 HTTPS 端口应可从终端访问。
+
+```nginx
+location ^~ /subscriptions/ {
+    access_log off;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_pass http://127.0.0.1:8788;
+}
+```
+
+## 签发、选节点和恢复
+
+```sh
+wv config publish
+wv device add phone --platform android
+wv device add laptop --platform desktop
+wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example.org
+```
+
+将各设备自己的私有 URL 导入客户端并启用规则模式和系统 TUN 权限。也支持 `--format sing-box`，将返回的设备路径拼在国内 HTTPS 站点之后。客户端订阅包含入口、设备凭据、路由与 DNS。服务商 URL、节点地址与认证信息保存在服务器私有目录。
+
+- 刷新当前配置可运行 `wv provider refresh`。服务每隔 `refresh_seconds` 自动刷新。订阅需要直接返回含 `proxies` 数组的 YAML，支持 identity/gzip，压缩前后均限制为 2 MiB。按 HTTPS 校验证书，遇重定向返回错误。可选节点为 AEAD Shadowsocks、Trojan TLS、TLS VLESS 或 TLS VMess，接受代码列出的 TCP、WS 和 gRPC 字段。URI/base64 列表、插件字段及跳过证书校验的节点会被拒绝。
+- 新节点先在临时本地入口验证真实出口，再切换正式入口。下载或候选探测失败保留原节点。节点离线时，受保护流量会失败，国内直连继续。凭据或核心切换会关闭现有代理会话。模板默认阻断受保护 UDP；要启用，需将 `policy.udp` 改为 `allow` 且节点声明 `udp: true`。受保护 IPv6 按项目策略阻断。
+- 要换地区，编辑 `provider.node`、`expected_exit_ip`，重启两个单机服务，执行 `wv doctor` 和 `wv config publish`。正式订阅链接和设备身份可以沿用。修改配置前保留旧文件；新配置不能确认时可恢复旧文件并重启。更新入口 TLS 证书后也需重启网关，使核心读取新证书。
+- `wv device revoke DEVICE_ID` 撤销入口凭据，`wv subscription revoke SUBSCRIPTION_ID` 撤销下载链接。网关重启时从数据库读取最新设备状态，私有节点缓存只保存出站。凭据同步失败会停止入口，纠正原因后执行 `wv device reconcile`。运行状态用 `wv status`；`wv doctor` 和发布都通过真实入口发起校验。原 sing-box 设备用量采集器仅用于双机版。
+
+## 验收范围
+
+校园网络上，客户端被接管的代理连接以国内服务器为对端。连接地址、端口、流量大小和时序仍然可见，国内与校内直连按原路径可见。未接管的应用、系统退出客户端后的行为、校方流量分类与实际服务商可达性需要各自验证。
+
+一次性 Linux 网络实验及实际部署状态见[验证记录](validation/domestic-provider/README.md)。

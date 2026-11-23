@@ -1,0 +1,23 @@
+[Unit]
+Description=Wayvia domestic provider gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=wayvia-provider
+Group=wayvia-provider
+StateDirectory=wayvia-provider
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/wayvia-provider/.venv/bin/wayvia --data-dir /var/lib/wayvia-provider provider run
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

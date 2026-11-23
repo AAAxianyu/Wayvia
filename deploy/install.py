@@ -706,7 +706,7 @@ def system_install(args) -> dict:
     install_runtime(args.uv, installed_manifest["wheel"])
     control = Path("/var/lib/wayvia/control")
     if not (control / "config.yaml").exists():
-        run(["/opt/wayvia/.venv/bin/wayvia", "--data-dir", str(control), "init"])
+        run(["/opt/wayvia/.venv/bin/wayvia", "--data-dir", str(control), "init", "--self-hosted"])
     for path in (control, *control.rglob("*")):
         if path.is_symlink():
             raise InstallError("symlink_refused", "Control state contains a symlink")

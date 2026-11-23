@@ -1,4 +1,15 @@
 schema_version: 1
+domestic_provider_branch:
+  base: 610b159
+  branch: codex/domestic-provider
+  gateway_core: mihomo 1.19.32
+  tested_upstream: sing-box 1.14.3 Shadowsocks AEAD
+  feed_format: HTTPS Clash YAML proxies list
+  software: {python: 3.12.12, uv: 0.9.7, pytest: 8.4.2, tests_passed: 644}
+  isolated_path: linux_arm64_unprivileged_no_external_network
+  tested_client: mihomo 1.19.32 mixed port
+  production_acceptance: pending
+  evidence: docs/validation/domestic-provider/path.json
 production_deployment_2026_11_03:
   status: deployed_both_roles_active
   branch: main

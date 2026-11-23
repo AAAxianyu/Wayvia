@@ -203,7 +203,7 @@ class ProfileRenderer:
                     "tag": "wayvia-tun",
                     "interface_name": "wayvia-tun",
                     "address": ["172.28.0.1/30", "fd77:7761:7976::1/126"],
-                    "mtu": config.vpn.mtu,
+                    "mtu": config.client_mtu,
                     "auto_route": True,
                     "strict_route": True,
                     "stack": "mixed",
@@ -302,7 +302,7 @@ class ProfileRenderer:
                 "auto-detect-interface": True,
                 "strict-route": True,
                 "dns-hijack": ["any:53", "tcp://any:53"],
-                "mtu": config.vpn.mtu,
+                "mtu": config.client_mtu,
             },
             "dns": {
                 "enable": True,
@@ -356,6 +356,8 @@ class ServerRenderer:
         if role not in {"ingress", "exit"}:
             raise WayviaError("invalid_role", "Role must be ingress or exit")
         config = self.config
+        if config.provider:
+            raise WayviaError("provider_runtime_required", "Use provider run for a single gateway")
         carrier_password = secrets.get(config.carrier.credential_ref)
         if not isinstance(carrier_password, str) or not carrier_password:
             raise WayviaError("missing_carrier_credential", "Carrier credential is required")

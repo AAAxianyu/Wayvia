@@ -10,6 +10,7 @@ from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
 from typing import Annotated, Literal
+from urllib.parse import urlsplit
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
@@ -281,12 +282,64 @@ class Shaping(StrictModel):
         return self
 
 
+class Provider(StrictModel):
+    subscription_ref: SecretRef
+    node: Annotated[str, Field(min_length=1, max_length=256)]
+    probe_url: Annotated[str, Field(max_length=2048)]
+    expected_exit_ip: str
+    refresh_seconds: Annotated[int, Field(ge=60, le=604800)] = 3600
+    client_mtu: Annotated[int, Field(ge=1200, le=1500)] = 1400
+
+    @field_validator("probe_url")
+    @classmethod
+    def https_probe(cls, value):
+        url = urlsplit(value)
+        if (
+            url.scheme != "https"
+            or not url.hostname
+            or url.username
+            or url.password
+            or url.fragment
+        ):
+            raise ValueError("provider_probe_requires_https")
+        return value
+
+    @field_validator("expected_exit_ip")
+    @classmethod
+    def ipv4_exit(cls, value):
+        return str(ipaddress.IPv4Address(value))
+
+
 class WayviaConfig(StrictModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "oneOf": [
+                {
+                    "required": ["carrier", "vpn"],
+                    "properties": {
+                        "carrier": {"type": "object"},
+                        "vpn": {"type": "object"},
+                        "provider": {"type": "null"},
+                    },
+                },
+                {
+                    "required": ["provider"],
+                    "properties": {
+                        "provider": {"type": "object"},
+                        "carrier": {"type": "null"},
+                        "vpn": {"type": "null"},
+                        "shaping": {"type": "null"},
+                    },
+                },
+            ]
+        }
+    )
     schema_version: Literal[1]
     deployment: Deployment
     entry: Entry
-    carrier: Carrier
-    vpn: VPN
+    carrier: Carrier | None = None
+    vpn: VPN | None = None
+    provider: Provider | None = Field(default=None, exclude_if=lambda value: value is None)
     policy: Policy
     dns: DNS
     rulesets: dict[SecretRef, RuleSet]
@@ -316,18 +369,28 @@ class WayviaConfig(StrictModel):
             ipaddress.ip_address(bootstrap.address)
         except ValueError as exc:
             raise ValueError("bootstrap_dns_requires_ip_address") from exc
-        refs = [
-            self.entry.tls_certificate_ref,
-            self.carrier.credential_ref,
-            self.carrier.tls_certificate_ref,
-            self.vpn.client_certificate_ref,
-            self.vpn.server_certificate_ref,
-            self.vpn.ca_ref,
-        ]
-        if len(set(refs)) != len(refs):
-            raise ValueError("credential_roles_must_use_distinct_references")
-        if self.entry.endpoint == self.carrier.endpoint:
-            raise ValueError("entry_and_carrier_endpoints_must_differ")
+        if self.provider:
+            if ipaddress.ip_address(self.entry.listen).version != 4:
+                raise ValueError("provider_requires_ipv4_listener")
+            if self.carrier or self.vpn or self.shaping:
+                raise ValueError("provider_conflicts_with_self_hosted_exit")
+            if self.provider.subscription_ref in {"admin-token", self.entry.tls_certificate_ref}:
+                raise ValueError("credential_roles_must_use_distinct_references")
+        else:
+            if not self.carrier or not self.vpn:
+                raise ValueError("self_hosted_requires_carrier_and_vpn")
+            refs = [
+                self.entry.tls_certificate_ref,
+                self.carrier.credential_ref,
+                self.carrier.tls_certificate_ref,
+                self.vpn.client_certificate_ref,
+                self.vpn.server_certificate_ref,
+                self.vpn.ca_ref,
+            ]
+            if len(set(refs)) != len(refs):
+                raise ValueError("credential_roles_must_use_distinct_references")
+            if self.entry.endpoint == self.carrier.endpoint:
+                raise ValueError("entry_and_carrier_endpoints_must_differ")
         explicit = {rule.domain for rule in self.policy.explicit_rules if rule.domain}
         if explicit & set(self.policy.proxy_domains):
             raise ValueError("proxy_domain_conflicts_with_explicit_rule")
@@ -383,14 +446,19 @@ class WayviaConfig(StrictModel):
         return self
 
     @property
+    def client_mtu(self):
+        return self.provider.client_mtu if self.provider else self.vpn.mtu
+
+    @property
     def revision(self) -> str:
         value = self.model_dump(mode="json")
         # Optional tuning added after deployment must not re-key existing revisions.
         if value["shaping"] is None:
             del value["shaping"]
-        for key in ("tcp_queue_limit", "socket_buffer"):
-            if value["vpn"][key] is None:
-                del value["vpn"][key]
+        if self.provider is None:
+            for key in ("tcp_queue_limit", "socket_buffer"):
+                if value["vpn"][key] is None:
+                    del value["vpn"][key]
         if not value["policy"]["proxy_domains"]:
             del value["policy"]["proxy_domains"]
         body = json.dumps(value, sort_keys=True, separators=(",", ":"))
@@ -443,13 +511,13 @@ class ConfigLoader:
     load = staticmethod(load_config)
 
 
-def example_config() -> dict:
+def example_config(*, provider=False) -> dict:
     """A safe template: example addresses, no real credentials, explicit rule provenance."""
     domestic = json.loads(files(__package__).joinpath("data/cn-apnic.json").read_text())
     domestic_domains = json.loads(
         files(__package__).joinpath("data/domestic-domains.json").read_text()
     )
-    return {
+    data = {
         "schema_version": 1,
         "deployment": {"id": "wayvia", "mode": "production"},
         "entry": {
@@ -516,6 +584,18 @@ def example_config() -> dict:
             },
         },
     }
+
+    if provider:
+        del data["carrier"], data["vpn"]
+        data["entry"]["endpoint"] = "entry.wayvia.example:8443"
+        data["policy"]["udp"] = "block"
+        data["provider"] = {
+            "subscription_ref": "provider-url",
+            "node": "Japan 01",
+            "probe_url": "https://probe.wayvia.example/ip",
+            "expected_exit_ip": "203.0.113.10",
+        }
+    return data
 
 
 class RuleSetImporter:

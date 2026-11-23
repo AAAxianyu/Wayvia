@@ -1,0 +1,21 @@
+[Unit]
+Description=Wayvia domestic gateway subscription delivery
+After=network.target wayvia-provider.service
+
+[Service]
+User=wayvia-provider
+Group=wayvia-provider
+StateDirectory=wayvia-provider
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/wayvia-provider/.venv/bin/wayvia --data-dir /var/lib/wayvia-provider serve --subscriptions-only --port 8788
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

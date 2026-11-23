@@ -30,7 +30,7 @@ class SubscriptionInput(BaseModel):
 
 class PublicationInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    exit_status: list[dict] | dict
+    exit_status: list[dict] | dict | None = None
 
 
 def create_app(

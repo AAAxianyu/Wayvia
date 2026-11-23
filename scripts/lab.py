@@ -175,6 +175,47 @@ def main():
                 result = subprocess.run(command).returncode
                 if result:
                     return result
+            # The transaction image includes the locked CLI/API dependencies.
+            components = ROOT / ".cache/components" / arch
+            provider_cmd = [
+                "docker",
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "--user",
+                "65534:65534",
+                "--cap-drop",
+                "ALL",
+                "--security-opt",
+                "no-new-privileges",
+                "--label",
+                "org.wayvia.disposable=provider",
+                "-e",
+                "WAYVIA_LAB_DISPOSABLE=1",
+                "-e",
+                "PYTHONPATH=/workspace/src",
+                "-v",
+                str(ROOT / "src") + ":/workspace/src:ro",
+                "-v",
+                str(ROOT / "tests/lab") + ":/workspace/tests/lab:ro",
+                "-v",
+                str(components / "mihomo") + ":/usr/local/bin/mihomo:ro",
+                "-v",
+                str(components / "sing-box") + ":/usr/local/bin/sing-box:ro",
+                "--entrypoint",
+                "/opt/wayvia-cache-warm/bin/python",
+                "wayvia-transaction:locked",
+                "/workspace/tests/lab/provider_probe.py",
+            ]
+            result = subprocess.run(provider_cmd, stdout=subprocess.PIPE, text=True)
+            if result.returncode:
+                return result.returncode
+            report = json.loads(result.stdout)
+            print(json.dumps(report))
+            (ROOT / "docs/validation/domestic-provider/path.json").write_text(
+                json.dumps(report, indent=2) + "\n"
+            )
             return 0
     except (subprocess.CalledProcessError, FileNotFoundError) as error:
         print("LAB ENVIRONMENT UNAVAILABLE: " + str(error), file=sys.stderr)

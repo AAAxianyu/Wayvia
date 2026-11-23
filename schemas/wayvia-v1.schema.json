@@ -246,6 +246,14 @@
           },
           "title": "Explicit Rules",
           "type": "array"
+        },
+        "proxy_domains": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Proxy Domains",
+          "type": "array"
         }
       },
       "required": [
@@ -253,6 +261,53 @@
         "local_rules_ref"
       ],
       "title": "Policy",
+      "type": "object"
+    },
+    "Provider": {
+      "additionalProperties": false,
+      "properties": {
+        "subscription_ref": {
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "title": "Subscription Ref",
+          "type": "string"
+        },
+        "node": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Node",
+          "type": "string"
+        },
+        "probe_url": {
+          "maxLength": 2048,
+          "title": "Probe Url",
+          "type": "string"
+        },
+        "expected_exit_ip": {
+          "title": "Expected Exit Ip",
+          "type": "string"
+        },
+        "refresh_seconds": {
+          "default": 3600,
+          "maximum": 604800,
+          "minimum": 60,
+          "title": "Refresh Seconds",
+          "type": "integer"
+        },
+        "client_mtu": {
+          "default": 1400,
+          "maximum": 1500,
+          "minimum": 1200,
+          "title": "Client Mtu",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "subscription_ref",
+        "node",
+        "probe_url",
+        "expected_exit_ip"
+      ],
+      "title": "Provider",
       "type": "object"
     },
     "Resolver": {
@@ -367,6 +422,58 @@
       "title": "RuleSet",
       "type": "object"
     },
+    "Shaping": {
+      "additionalProperties": false,
+      "description": "Exit outbound shaping just below the provider limit; see ADR 014.",
+      "properties": {
+        "egress_kbit": {
+          "maximum": 10000000,
+          "minimum": 256,
+          "title": "Egress Kbit",
+          "type": "integer"
+        },
+        "carrier_kbit": {
+          "maximum": 10000000,
+          "minimum": 128,
+          "title": "Carrier Kbit",
+          "type": "integer"
+        },
+        "notsent_lowat": {
+          "anyOf": [
+            {
+              "maximum": 4194304,
+              "minimum": 16384,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 131072,
+          "title": "Notsent Lowat"
+        },
+        "tunnel_kbit": {
+          "anyOf": [
+            {
+              "maximum": 10000000,
+              "minimum": 128,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tunnel Kbit"
+        }
+      },
+      "required": [
+        "egress_kbit",
+        "carrier_kbit"
+      ],
+      "title": "Shaping",
+      "type": "object"
+    },
     "VPN": {
       "additionalProperties": false,
       "properties": {
@@ -445,6 +552,34 @@
           ],
           "default": null,
           "title": "Expected Exit Ip"
+        },
+        "tcp_queue_limit": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 16,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tcp Queue Limit"
+        },
+        "socket_buffer": {
+          "anyOf": [
+            {
+              "maximum": 4194304,
+              "minimum": 16384,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Socket Buffer"
         }
       },
       "required": [
@@ -456,6 +591,44 @@
     }
   },
   "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "carrier": {
+          "type": "object"
+        },
+        "vpn": {
+          "type": "object"
+        },
+        "provider": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "carrier",
+        "vpn"
+      ]
+    },
+    {
+      "properties": {
+        "provider": {
+          "type": "object"
+        },
+        "carrier": {
+          "type": "null"
+        },
+        "vpn": {
+          "type": "null"
+        },
+        "shaping": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "provider"
+      ]
+    }
+  ],
   "properties": {
     "schema_version": {
       "const": 1,
@@ -469,10 +642,37 @@
       "$ref": "#/$defs/Entry"
     },
     "carrier": {
-      "$ref": "#/$defs/Carrier"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Carrier"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "vpn": {
-      "$ref": "#/$defs/VPN"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VPN"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "provider": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provider"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "policy": {
       "$ref": "#/$defs/Policy"
@@ -488,14 +688,23 @@
       },
       "title": "Rulesets",
       "type": "object"
+    },
+    "shaping": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Shaping"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [
     "schema_version",
     "deployment",
     "entry",
-    "carrier",
-    "vpn",
     "policy",
     "dns",
     "rulesets"

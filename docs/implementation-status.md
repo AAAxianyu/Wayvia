@@ -1,5 +1,9 @@
 # Wayvia 实现与验收状态
 
+## 2026-11-22 国内单机第三方出口分支
+
+`codex/domestic-provider` 从 `610b159` 分出。默认单机配置接受服务器私有第三方订阅，通过真实入口校验选定节点的出口后发布设备配置。软件 644 项测试、模拟演示、11 项真实配置检查均通过。隔离环境验证真实节点切换、DNS/UDP、IPv6 阻断、上游断线、凭据撤销与重启。真实服务商和校园终端待验收。见[分支操作指南](domestic-provider.md)及[验证记录](validation/domestic-provider/README.md)。
+
 ## 2026-11-03 合并到 main 并部署 8047ffd
 
 按用户要求，`main` 快进到 `8047ffd` 并推送，本地与远端只保留 `main`。两台服务器按 exit → ingress 用 `deploy/upgrade.py` 保留数据升级：日本 02:14:48–02:15:42 UTC、阿里云 02:16:34–02:17:21 UTC，均 deployed/ACTIVE、schema 4、原数据保留并有备份。阿里云 monitor 七层健康，设备与订阅记录与 10-26 一致，同机 miaoban 业务未受影响。ADR 014 的判定、退避和日志降噪随软件生效。02:22 UTC 用户确认后在日本出口启用整形（总 1800、承载 1600、隧道 1450 kbit），确认后 tun0 公平队列由 monitor 自愈恢复；出口重启期间入口只记 1 次 `health_congested`、未降级。出口配置 revision 因此与入口不同，下次 `config publish` 前需在入口配置加入同样的 `shaping` 段并重新应用。固定代理域名、journald 上限、日志平台未启用。详见[部署记录](validation/deployment-8047ffd-2026-11-03/README.md)。
