@@ -21,6 +21,7 @@ from wayvia.agent.http_probe import observe_http
 from wayvia.agent.probe_runtime import PROBE_USER, RelayOptions, trojan_relay
 from wayvia.agent.server import serve_socket
 from wayvia.errors import ExitCode, WayviaError
+from wayvia.legacy_selector import read_users
 from wayvia.provider.feed import (
     core_config,
     fetch,
@@ -60,6 +61,9 @@ class ProviderRuntime:
         self.probe_password = secrets.token_urlsafe(32)
         self.next_refresh = self.next_retry = 0
         self.device_revision = -1
+        self.legacy_socket = os.environ.get("WAYVIA_LEGACY_USERS_SOCKET")
+        self.legacy_users = self.applied_legacy_users = []
+        self.legacy_available = None
         self.last_error = self.probe_error = None
         self.blocked = self.state / "blocked"
         self.cache = self.state / "node.json"
@@ -74,7 +78,7 @@ class ProviderRuntime:
             if row["status"] != "revoked" and row["desired_action"] != "revoke"
         ]
         users.append({"username": PROBE_USER, "password": self.probe_password})
-        return users, revision
+        return users + self.legacy_users, revision
 
     def document_for(self, nodes):
         users, revision = self.credentials()
@@ -171,6 +175,7 @@ class ProviderRuntime:
         self.process = self.spawn(document)
         self.document, self.nodes = document, nodes
         self.device_revision, self.generation = revision, uuid.uuid4().hex
+        self.applied_legacy_users = self.legacy_users
 
     def refresh(self):
         provider = self.config.provider
@@ -254,7 +259,16 @@ class ProviderRuntime:
         if now < self.next_retry:
             return
         self.next_retry = now + 2
+        if self.legacy_socket:
+            try:
+                self.legacy_users = read_users(self.legacy_socket)
+                self.legacy_available = True
+            except (OSError, ValueError):
+                self.legacy_users = []
+                self.legacy_available = False
         try:
+            if self.nodes and self.applied_legacy_users != self.legacy_users:
+                self.activate(self.nodes)
             if now >= self.next_refresh:
                 self.next_refresh = now + self.config.provider.refresh_seconds
                 self.refresh()
@@ -277,7 +291,7 @@ class ProviderRuntime:
                 latest = conn.execute("SELECT coalesce(max(revision), 0) FROM devices").fetchone()[
                     0
                 ]
-            if latest != self.device_revision:
+            if latest != self.device_revision or self.applied_legacy_users != self.legacy_users:
                 stop(self.process)
                 self.process = None
 
@@ -324,6 +338,7 @@ class ProviderRuntime:
                 "check": "authenticated_ingress_exit_ip",
                 "observed_at": time.time(),
                 "last_refresh_error": self.last_error,
+                "legacy_credentials_available": self.legacy_available,
             }
         raise failed("provider_operation_unavailable")
 

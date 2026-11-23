@@ -1,0 +1,100 @@
+{
+  "scope": "external disposable Linux TUN, real public HTTPS subscriptions and real egress",
+  "core": "Mihomo 1.19.32",
+  "http_refresh_without_redirect": {
+    "old_links": 3,
+    "existing_provider_links": 2
+  },
+  "legacy_metadata": {
+    "total": 7,
+    "active": 3,
+    "revoked": 4,
+    "token_hashes_ids_devices_formats_expirations_revocations_unchanged": true
+  },
+  "revoked_http_checks": {
+    "android-primary": 401,
+    "DYH": 401
+  },
+  "old_profile_comparison": {
+    "original_primary_unchanged": true,
+    "additional_nodes": 2,
+    "additional_direct_rules": 1,
+    "all_other_fields_unchanged": true
+  },
+  "different_device_credentials": true,
+  "devices": {
+    "original-jxy": {
+      "status": "passed",
+      "rule_routes": [
+        {
+          "line": "Wayvia · 主线路",
+          "ip": "206.119.182.131",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯日本 01",
+          "ip": "154.64.226.176",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯新加坡 01",
+          "ip": "103.54.154.11",
+          "region": "SG"
+        }
+      ],
+      "domestic_subscription_endpoint_direct": true,
+      "in_tun_subscription_refresh": true,
+      "global": true,
+      "direct": true
+    },
+    "original-lty-computer": {
+      "status": "passed",
+      "rule_routes": [
+        {
+          "line": "Wayvia · 主线路",
+          "ip": "206.119.182.131",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯日本 01",
+          "ip": "154.64.226.176",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯新加坡 01",
+          "ip": "103.54.154.11",
+          "region": "SG"
+        }
+      ],
+      "domestic_subscription_endpoint_direct": true,
+      "in_tun_subscription_refresh": true,
+      "global": true,
+      "direct": true
+    },
+    "original-lty-phone": {
+      "status": "passed",
+      "rule_routes": [
+        {
+          "line": "Wayvia · 主线路",
+          "ip": "206.119.182.131",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯日本 01",
+          "ip": "154.64.226.176",
+          "region": "JP"
+        },
+        {
+          "line": "Wayvia · 一云梯新加坡 01",
+          "ip": "103.54.154.11",
+          "region": "SG"
+        }
+      ],
+      "domestic_subscription_endpoint_direct": true,
+      "in_tun_subscription_refresh": true,
+      "global": true,
+      "direct": true
+    }
+  },
+  "physical_mobile_and_campus": "not tested in this migration"
+}

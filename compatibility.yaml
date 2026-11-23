@@ -1,4 +1,21 @@
 schema_version: 1
+provider_legacy_subscriptions_2026_11_23:
+  base_release: 2ef217b
+  client_core: Mihomo Meta 1.19.32
+  gateway_python: 3.12.3
+  original_links_migrated: 3
+  software_tests: 648
+  core_configs_validated: 11
+  isolated_lab: passed
+  existing_provider_links_refreshed: 2
+  unchanged_legacy_subscription_records: 7
+  revoked_links_in_database: 4
+  revoked_device_receipts_returning_http_401: 2
+  verified_route_selections: 9
+  tun_modes: [rule, global, direct]
+  rule_mode_refresh_over_domestic_entry: verified_for_all_three
+  physical_campus_mobile: pending
+  evidence: docs/validation/provider-selector-2026-11-23/legacy-subscriptions.json
 provider_live_2026_11_23:
   base_release: ab0fe58
   wheel_sha256: 3144fcf81035a369ccc0f5ebbc584d06325e391935a7557c9db94660cb8eb0db

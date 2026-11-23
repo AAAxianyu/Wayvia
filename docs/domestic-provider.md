@@ -52,7 +52,7 @@ sudo install -m 0600 -o wayvia-provider -g wayvia-provider /secure/fullchain.pem
 sudo install -m 0600 -o wayvia-provider -g wayvia-provider /secure/privkey.pem /var/lib/wayvia-provider/secrets/entry-tls.key
 sudo install -m 0600 -o wayvia-provider -g wayvia-provider /secure/provider-url.txt /var/lib/wayvia-provider/secrets/provider-url
 wv validate /var/lib/wayvia-provider/config.yaml
-sudo install -m 0644 deploy/provider/*.service /etc/systemd/system/
+sudo install -m 0644 deploy/provider/wayvia-provider*.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now wayvia-provider.service wayvia-provider-subscriptions.service
 wv doctor
@@ -139,3 +139,22 @@ wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example
 校园网络上，客户端被接管的代理连接以国内服务器为对端。连接地址、端口、流量大小和时序仍然可见，国内与校内直连按原路径可见。未接管的应用、系统退出客户端后的行为、校方流量分类与实际服务商可达性需要各自验证。
 
 一次性 Linux 网络实验及实际部署状态见[验证记录](validation/domestic-provider/README.md)。
+
+## 已有双机版 Mihomo 订阅接入同一网关
+
+同一台国内主机同时运行双机版和多线路网关时，可以为指定旧设备追加线路。旧 API 继续验证原 token、订阅期限、撤销和设备状态。主线路继续通过原 Trojan 端口接入，保留 UDP 设置。新增节点连接同一主机的 WebSocket 端口，使用网关已注册的线路 ID。订阅配置会为这个入口地址和端口增加精确的直连规则，方便开着 TUN 刷新。
+
+两个服务环境均需安装含此功能的版本。若旧 API 固定在历史版本，可在其 Mihomo 渲染完成、序列化前调用 `wayvia.legacy_selector.extend_profile(rendered, device["id"], password)`，并安装同版本的 `legacy_selector.py`。旧 API 的 systemd 环境变量 `WAYVIA_LEGACY_SELECTOR` 指向管理员维护的 JSON 文件。示例中的设备 ID 来自旧控制库，端口、路径、线路 ID 和显示名与多线路网关的已发布配置一致。
+
+```json
+{
+  "devices": ["<旧设备 ID>"],
+  "port": 9443,
+  "path": "/wayvia-provider-connect",
+  "routes": {"jp": "一云梯日本 01", "sg": "一云梯新加坡 01"}
+}
+```
+
+将文件安装到 `/etc/wayvia-legacy-selector.json`，由 root 管理。安装 `deploy/provider/wayvia-legacy-selector.socket` 和同名 `.service`，在 `wayvia-provider.service` 的环境中设置 `WAYVIA_LEGACY_USERS_SOCKET=/run/wayvia-legacy-selector.sock`。重载 systemd、启用并启动 socket，重启多线路网关并确认线路可用后，再重启旧 API 发布。旧服务升级时保留渲染调用和服务环境变量。
+
+凭据服务以原 API 的用户身份只读查询设备，向仅供本机网关使用的 Unix socket 返回已选线路的派生口令。设备轮换或撤销后，网关在下一轮凭据检查时替换或移除该设备的线路。凭据服务连接失败时，网关移除旧设备的附加线路授权。原订阅撤销仍由旧 API 在每次下载时判定。

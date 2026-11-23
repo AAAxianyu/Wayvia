@@ -1,5 +1,6 @@
 """Bounded effective-profile inspection and private offline staging; no core control."""
 
+import re
 from pathlib import Path
 
 import yaml
@@ -65,6 +66,31 @@ def inspect(profile, reference=None):
         def entry_fields(node):
             return {k: v for k, v in node.items() if k not in {"name", "password"}}
 
+        primary_entry = entry_fields(proxy)
+        alternate = entry_fields(proxies[-1])
+        entries = [entry_fields(p) for p in proxies[1:]]
+        same_entry = all(entry == primary_entry for entry in entries)
+        # A dual-host primary can retain its raw TLS listener while the same
+        # verified domestic endpoint publishes additional routes over WebSocket.
+        ws = alternate.get("ws-opts")
+        mixed_entry = (
+            "network" not in primary_entry
+            and isinstance(ws, dict)
+            and set(ws) == {"path"}
+            and isinstance(ws["path"], str)
+            and re.fullmatch(r"/[A-Za-z0-9/_-]+", ws["path"])
+            and type(alternate.get("port")) is int
+            and 1 <= alternate["port"] <= 65535
+            and alternate
+            == {
+                **primary_entry,
+                "port": alternate["port"],
+                "network": "ws",
+                "ws-opts": ws,
+                "udp": False,
+            }
+            and all(entry == alternate for entry in entries)
+        )
         group = next((g for g in groups if g.get("name") == GROUP), {})
         checks = {
             "CLIENT_UNREVIEWED_EXTENSIONS": not any(
@@ -82,7 +108,7 @@ def inspect(profile, reference=None):
             and proxy.get("type") == "trojan"
             and len(set(names)) == len(names)
             and all(isinstance(n, str) and n.startswith("Wayvia · ") for n in names)
-            and all(entry_fields(p) == entry_fields(proxy) for p in proxies[1:]),
+            and (same_entry or mixed_entry),
             "CLIENT_TLS_VERIFICATION": proxy.get("skip-cert-verify") is False
             and bool(proxy.get("sni")),
             "CLIENT_PROXY_CREDENTIAL": all(

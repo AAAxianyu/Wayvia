@@ -1,0 +1,17 @@
+[Unit]
+Description=Wayvia read-only legacy route credential service
+Requires=wayvia-legacy-selector.socket
+After=wayvia-legacy-selector.socket
+
+[Service]
+User=wayvia
+Group=wayvia
+Environment=WAYVIA_LEGACY_SELECTOR=/etc/wayvia-legacy-selector.json
+ExecStart=/opt/wayvia/.venv/bin/python -m wayvia.legacy_selector
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+UMask=0077

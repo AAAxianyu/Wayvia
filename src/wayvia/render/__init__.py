@@ -11,6 +11,7 @@ import yaml
 from wayvia.client import GROUP, NODE, TEST_URL
 from wayvia.config import Resolver, WayviaConfig, split_endpoint
 from wayvia.errors import WayviaError
+from wayvia.legacy_selector import extend_profile
 from wayvia.policy import PolicyCompiler
 from wayvia.provider.feed import route_password
 
@@ -174,6 +175,8 @@ class ProfileRenderer:
                 for node in rendered["outbounds"]:
                     if node["type"] == "trojan":
                         node["transport"] = {"type": "ws", "path": ws.path}
+        if format == "mihomo" and self.config.provider is None:
+            extend_profile(rendered, device["id"], password)
         # The renderer never copies device/config dictionaries into the document.
         # Each protocol field is explicitly selected; server refs and carrier remain private.
         return (

@@ -174,10 +174,12 @@ def core_config(config, nodes, users, certificate, key):
         tag = "provider-exit" if route_id is None else "route-" + route_id
         proxies.append(dict(node, name=tag))
         for user in users:
+            scoped = "route_id" in user
+            if scoped and user["route_id"] != route_id:
+                continue
+            password = user["password"] if scoped else route_password(user["password"], route_id)
             username = user["username"] if route_id is None else user["username"] + "." + route_id
-            credentials.append(
-                {"username": username, "password": route_password(user["password"], route_id)}
-            )
+            credentials.append({"username": username, "password": password})
             if len(nodes) > 1:
                 rules.append(f"IN-USER,{username},{tag}")
     rules.append("MATCH,REJECT" if len(nodes) > 1 else "MATCH,provider-exit")
