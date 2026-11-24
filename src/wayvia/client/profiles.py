@@ -7,7 +7,7 @@ import yaml
 
 from wayvia.adapters.linux import atomic_write
 from wayvia.client import GROUP, NODE, TEST_URL
-from wayvia.config import _UniqueLoader, split_endpoint
+from wayvia.config import MAX_PROVIDER_NODES, _UniqueLoader, split_endpoint
 from wayvia.errors import WayviaError
 from wayvia.observation_run import ObservationError, private
 
@@ -50,7 +50,7 @@ def inspect(profile, reference=None):
         proxies, groups, rules = (profile.get(k) for k in ("proxies", "proxy-groups", "rules"))
         if (
             not isinstance(proxies, list)
-            or not 1 <= len(proxies) <= 32
+            or not 1 <= len(proxies) <= MAX_PROVIDER_NODES
             or not all(isinstance(p, dict) for p in proxies)
             or not isinstance(groups, list)
             or len(groups) > 64

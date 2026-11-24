@@ -5,6 +5,7 @@ import hmac
 import io
 import ipaddress
 import json
+import re
 import ssl
 import time
 import zlib
@@ -21,6 +22,7 @@ COMMON = {"name", "type", "server", "port", "udp"}
 TLS = {"sni", "servername", "skip-cert-verify", "alpn", "client-fingerprint"}
 TRANSPORT = {"network", "ws-opts", "grpc-opts"}
 FIELDS = {
+    "socks5": {"username", "password"},
     "ss": {"cipher", "password"},
     "trojan": TLS | TRANSPORT | {"password"},
     "vless": TLS | TRANSPORT | {"uuid", "tls", "flow", "reality-opts"},
@@ -81,8 +83,15 @@ def validate_node(raw):
         except ValueError:
             if not isinstance(host, str) or normalize_domain(host) != host.lower():
                 raise ValueError from None
-        credential = node["password" if kind in {"trojan", "ss"} else "uuid"]
+        credential = node["password" if kind in {"trojan", "ss", "socks5"} else "uuid"]
         if not isinstance(credential, str) or not credential:
+            raise ValueError
+        if kind == "socks5" and (
+            host != "127.0.0.1"
+            or len(credential.encode()) > 255
+            or node.get("udp", False)
+            or not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", node.get("username", ""))
+        ):
             raise ValueError
         if kind == "ss" and node.get("cipher") not in {
             "aes-128-gcm",

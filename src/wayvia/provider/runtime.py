@@ -38,6 +38,22 @@ def failed(code):
     return WayviaError(code, "Provider gateway operation failed", exit_code=ExitCode.RUNTIME)
 
 
+def pool_accepts(node):
+    # Authenticate without issuing CONNECT: no slot is borrowed from a live user.
+    credentials = [node[k].encode() for k in ("username", "password")]
+    packet = b"\x01" + b"".join(bytes([len(v)]) + v for v in credentials)
+    try:
+        with socket.create_connection((node["server"], node["port"]), timeout=1) as sock:
+            with sock.makefile("rb") as stream:
+                sock.sendall(b"\x05\x01\x02")
+                if stream.read(2) != b"\x05\x02":
+                    return False
+                sock.sendall(packet)
+                return stream.read(2) == b"\x01\x00"
+    except OSError:
+        return False
+
+
 def stop(process):
     if process and process.poll() is None:
         process.terminate()
@@ -81,6 +97,9 @@ class ProviderRuntime:
         return users + self.legacy_users, revision
 
     def document_for(self, nodes):
+        for route, node in zip(self.config.provider.routes, nodes[1:], strict=True):
+            if route.on_demand and (node["type"] != "socks5" or node["username"] != route.id):
+                raise failed("provider_pool_binding_invalid")
         users, revision = self.credentials()
         ref = self.config.entry.tls_certificate_ref
         return core_config(
@@ -160,10 +179,15 @@ class ProviderRuntime:
 
     def probe(self, document):
         provider = self.config.provider
+        # The local pool verifies both the official selector and the exit when it
+        # leases a slot. Bulk background probes must not occupy user-owned slots.
+        for route, node in zip(provider.routes, document["proxies"][1:], strict=True):
+            if route.on_demand and not pool_accepts(node):
+                self.probe_error = "official_pool_unavailable"
+                return False
+        eager = [provider, *(r for r in provider.routes if not r.on_demand)]
         with ThreadPoolExecutor(max_workers=8) as pool:
-            results = pool.map(
-                lambda route: self.probe_route(document, route), [provider, *provider.routes]
-            )
+            results = pool.map(lambda route: self.probe_route(document, route), eager)
             failure = next((r for r in results if not r["healthy"]), None)
         self.probe_error = failure.get("error") if failure else None
         return failure is None
@@ -216,6 +240,11 @@ class ProviderRuntime:
         candidate = [
             named_node(feeds[ref], route.node) for ref, route in zip(refs, routes, strict=True)
         ]
+        for node, route, ref in zip(candidate, routes, refs, strict=True):
+            if node["type"] == "socks5" and (
+                not getattr(route, "on_demand", False) or not sources[ref].startswith("{")
+            ):
+                raise failed("provider_pool_requires_local_binding")
         if candidate != self.nodes or self.process is None or self.process.poll() is not None:
             document, _ = self.document_for(candidate)
             listener = document["listeners"][0]

@@ -1,0 +1,22 @@
+[Unit]
+Description=Wayvia on-demand official upstream routes
+After=network.target
+
+[Service]
+User=wayvia-provider
+Group=wayvia-provider
+ExecStart=/opt/wayvia-provider/.venv/bin/python -m wayvia.provider.route_pool /var/lib/wayvia-provider/secrets/official-route-pool.json
+Restart=on-failure
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryHigh=64M
+MemoryMax=96M
+TasksMax=36
+OOMScoreAdjust=500
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

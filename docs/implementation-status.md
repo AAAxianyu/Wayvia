@@ -1,5 +1,9 @@
 # Wayvia 实现与验收状态
 
+## 2026-11-23 一云梯全目录
+
+五个已有 Mihomo 链接已原址发布 77 条线路。74 个新增节点在官方客户端逐个获得出口 IPv4，云外 TUN 全局实际确认 54 条。验收期间阿里云入口失联，其余线路与恢复状态待核。[上线与验收记录](validation/official-catalog-2026-11-23/README.md)
+
 ## 2026-11-23 LTY 电脑全局模式实测
 
 五个多线路订阅均已绑定 GLOBAL 到 Wayvia。LTY 的运行模式已从规则改为全局，重载后保留 TUN 和新加坡节点。Windows Chrome 中的国内外 IPv4 回显及官方一云梯直接测试都返回 103.54.154.11，Google 页面之间仍可出现地区差异。AI Studio 的欢迎页及登录入口已验证。[Windows 实测和验收范围](validation/windows-global-2026-11-23/README.md)

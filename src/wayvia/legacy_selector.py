@@ -84,7 +84,7 @@ def read_users(path):
         client.settimeout(1.5)
         client.connect(path)
         with client.makefile("rb") as stream:
-            line = stream.readline(65536)
+            line = stream.readline(1024 * 1024)
     if not line.endswith(b"\n"):
         raise ValueError("Incomplete legacy credential snapshot")
     users = json.loads(line)

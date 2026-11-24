@@ -158,3 +158,19 @@ wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example
 将文件安装到 `/etc/wayvia-legacy-selector.json`，由 root 管理。安装 `deploy/provider/wayvia-legacy-selector.socket` 和同名 `.service`，在 `wayvia-provider.service` 的环境中设置 `WAYVIA_LEGACY_USERS_SOCKET=/run/wayvia-legacy-selector.sock`。重载 systemd、启用并启动 socket，重启多线路网关并确认线路可用后，再重启旧 API 发布。旧服务升级时保留渲染调用和服务环境变量。
 
 凭据服务以原 API 的用户身份只读查询设备，向仅供本机网关使用的 Unix socket 返回已选线路的派生口令。设备轮换或撤销后，网关在下一轮凭据检查时替换或移除该设备的线路。凭据服务连接失败时，网关移除旧设备的附加线路授权。原订阅撤销仍由旧 API 在每次下载时判定。
+
+### 通过一云梯官方客户端选择全部线路
+
+旧版固定客户端各自承载日本 01 和新加坡 01。新增线路共用一个仅监听回环的 SOCKS5 服务。网关用各线路独立的本机凭据连接服务，再由服务向官方客户端发起连接。每个活跃客户端在同一时间只承载一个选中的出口，同一出口可以复用。首次选线时核对官方 GLOBAL 选项，并在该客户端内发起受信任的 HTTPS 出口探测。选项不匹配、出口 IPv4 变化、登录失效均会阻断该连接。所有客户端均忙时，新的不同选线最多等候 12 秒。
+
+服务配置位于网关服务用户私有的 `secrets/official-route-pool.json`。其中 `slots` 为当前分配的客户端编号，`socket_dir` 指向系统的 Unix socket 目录，`routes` 按线路 ID 保存官方节点名、预期出口 IPv4 和本机独立随机口令。`probe_url` 可以按线路指定。Wayvia 对应的 `provider.routes` 条目使用相同的 ID、固定的 `expected_exit_ip` 和 `on_demand: true`。仅本地私有的 proxies 配置可以引用带认证的回环 SOCKS5 适配器。面向终端的旧版订阅仍从原设备口令派生各线路凭据。
+
+官方客户端的登录状态位于内存。服务器重启后，管理员须恢复固定线路和按需客户端的会话。先按实际容量选定槽位，以下以两个槽位为例。在有已验证官方镜像的国内服务器，以 root 身份在仓库目录执行：
+
+```sh
+for slot in 1 2; do sh deploy/provider/official-slot.sh "$slot"; done
+/opt/wayvia-provider/.venv/bin/python deploy/provider/login-official-slots.py 1 2
+systemctl start wayvia-route-pool
+```
+
+固定适配器恢复脚本生成三条原线路配置时，需同时保留既有的所有 `on_demand` 条目与其原先的私有 `subscription_ref`。新目录发布前后比对现有订阅的设备归属、令牌摘要、有效期与撤销状态。生产实例和测试终端的实际验收范围见[目录上线记录](validation/official-catalog-2026-11-23/README.md)。

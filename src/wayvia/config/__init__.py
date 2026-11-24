@@ -19,6 +19,7 @@ from wayvia.errors import WayviaError
 
 SecretRef = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]{0,63}$")]
 Port = Annotated[int, Field(ge=1, le=65535)]
+MAX_PROVIDER_NODES = 128
 
 
 def normalize_domain(value: str) -> str:
@@ -293,6 +294,7 @@ class ProviderNode(StrictModel):
 
 
 class ProviderRoute(ProviderNode):
+    on_demand: bool = Field(default=False, exclude_if=lambda value: not value)
     id: SecretRef
     label: Annotated[str, Field(min_length=1, max_length=64)]
     subscription_ref: SecretRef | None = None
@@ -316,7 +318,7 @@ class Provider(ProviderNode):
     probe_url: Annotated[str, Field(max_length=2048)]
     websocket: ProviderWebSocket | None = Field(default=None, exclude_if=lambda v: v is None)
     routes: list[ProviderRoute] = Field(
-        default_factory=list, max_length=31, exclude_if=lambda v: not v
+        default_factory=list, max_length=MAX_PROVIDER_NODES - 1, exclude_if=lambda v: not v
     )
     refresh_seconds: Annotated[int, Field(ge=60, le=604800)] = 3600
     client_mtu: Annotated[int, Field(ge=1200, le=1500)] = 1400
