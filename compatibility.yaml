@@ -16,6 +16,7 @@ official_catalog_2026_11_23:
   live_acceptance: all_catalog_ipv4_exits_verified_over_external_global_tun
   evidence: docs/validation/official-catalog-2026-11-23/results.json
   reboot_evidence: docs/validation/official-catalog-2026-11-23/reboot-tun.json
+  incident_evidence: docs/validation/official-catalog-2026-11-23/incident.md
 windows_global_selector_2026_11_23:
   os: Windows 11 build 26200
   client: Clash Verge 1.7.2
