@@ -1,0 +1,132 @@
+{
+  "date_pacific": "2026-11-23",
+  "prior_verified": 54,
+  "previously_pending": 23,
+  "verified_this_batch": 23,
+  "cumulative_verified": 77,
+  "scope": "Public IPv4 over HTTPS, outside the gateway, over live ingress and production official upstreams.",
+  "client": {
+    "version": "Mihomo 1.19.32",
+    "subscription": "original-lty-computer",
+    "environment": "disposable Linux network namespace",
+    "mode": "global",
+    "tun": true,
+    "global_selected": "Wayvia",
+    "selected_node_read_back_each_time": true,
+    "explicit_http_or_socks_proxy": false,
+    "tun_bytes_measurement": "Change in kernel TUN RX + TX byte counters over each test, including retries."
+  },
+  "provider": {
+    "official_client": "7.3.1",
+    "active_dynamic_slots": 2,
+    "fixed_commercial_slots": 2
+  },
+  "profiles": [
+    {
+      "subscription": "original-lty-phone",
+      "http": 200,
+      "routes": 77,
+      "global_follows_wayvia": true,
+      "primary_port": 8443
+    },
+    {
+      "subscription": "original-lty-computer",
+      "http": 200,
+      "routes": 77,
+      "global_follows_wayvia": true,
+      "primary_port": 8443
+    },
+    {
+      "subscription": "original-jxy",
+      "http": 200,
+      "routes": 77,
+      "global_follows_wayvia": true,
+      "primary_port": 8443
+    },
+    {
+      "subscription": "personal-phone",
+      "http": 200,
+      "routes": 77,
+      "global_follows_wayvia": true,
+      "primary_port": 9443
+    },
+    {
+      "subscription": "personal-computer",
+      "http": 200,
+      "routes": 77,
+      "global_follows_wayvia": true,
+      "primary_port": 9443
+    }
+  ],
+  "subscription_metadata_digest_comparison": {
+    "legacy_records": 7,
+    "provider_records": 2,
+    "unchanged": true
+  },
+  "fixed_route_smoke": [
+    {
+      "name": "Wayvia · 主线路",
+      "device": "original-lty-phone",
+      "expected": "206.119.182.131",
+      "observed": "206.119.182.131",
+      "probe": "https://8.136.0.78:9443/wayvia-probe"
+    },
+    {
+      "name": "Wayvia · 一云梯日本 01",
+      "device": "original-lty-phone",
+      "expected": "154.64.226.176",
+      "observed": "154.64.226.176",
+      "probe": "https://8.136.0.78:9443/wayvia-probe"
+    },
+    {
+      "name": "Wayvia · 一云梯新加坡 01",
+      "device": "original-lty-phone",
+      "expected": "103.54.154.11",
+      "observed": "103.54.154.11",
+      "probe": "https://8.136.0.78:9443/wayvia-probe"
+    }
+  ],
+  "windows": {
+    "device": "LTY Windows 11 build 26200.9974",
+    "profile": "original-lty-computer",
+    "existing_subscription_identity_checked": true,
+    "clash_verge": "1.7.2",
+    "mihomo": "1.19.31",
+    "choices": 77,
+    "mode": "global",
+    "tun": true,
+    "tun_adapter": "Mihomo",
+    "adapter_status": "Up",
+    "global_selected": "Wayvia",
+    "system_http_client": "Windows .NET HttpWebRequest with Proxy=null and KeepAlive=false",
+    "tun_bytes_measurement": "Change in received + sent byte counters on the Windows Mihomo adapter over each route check.",
+    "verified": 23,
+    "restored_node": "Wayvia · 一云梯新加坡 01",
+    "restored_public_ipv4": "103.54.154.11"
+  },
+  "lines": [
+    {"index": 11, "name": "Wayvia · 一云梯香港 09", "expected": "155.117.84.99", "observed": "155.117.84.99", "tun_bytes": 10954, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "155.117.84.99", "windows_tun_bytes": 9685, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 18, "name": "Wayvia · 一云梯香港 16", "expected": "155.117.84.46", "observed": "155.117.84.46", "tun_bytes": 11570, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "155.117.84.46", "windows_tun_bytes": 68516, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 20, "name": "Wayvia · 一云梯香港 18", "expected": "155.117.84.48", "observed": "155.117.84.48", "tun_bytes": 11164, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "155.117.84.48", "windows_tun_bytes": 64576, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 22, "name": "Wayvia · 一云梯香港 20", "expected": "155.117.84.50", "observed": "155.117.84.50", "tun_bytes": 11372, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "155.117.84.50", "windows_tun_bytes": 3744, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 24, "name": "Wayvia · 一云梯台湾 02", "expected": "169.128.55.202", "observed": "169.128.55.202", "tun_bytes": 11386, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "169.128.55.202", "windows_tun_bytes": 5155, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 25, "name": "Wayvia · 一云梯台湾 03", "expected": "169.128.55.203", "observed": "169.128.55.203", "tun_bytes": 11504, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "169.128.55.203", "windows_tun_bytes": 3577, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 27, "name": "Wayvia · 一云梯台湾 05", "expected": "169.128.55.205", "observed": "169.128.55.205", "tun_bytes": 10970, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "169.128.55.205", "windows_tun_bytes": 5123, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 28, "name": "Wayvia · 一云梯台湾 06", "expected": "169.128.55.206", "observed": "169.128.55.206", "tun_bytes": 11382, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "169.128.55.206", "windows_tun_bytes": 4948, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 29, "name": "Wayvia · 一云梯台湾 07", "expected": "169.128.55.207", "observed": "169.128.55.207", "tun_bytes": 11174, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "169.128.55.207", "windows_tun_bytes": 3482, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 30, "name": "Wayvia · 一云梯台湾 08", "expected": "169.128.55.208", "observed": "169.128.55.208", "tun_bytes": 13168, "probe": "https://1.0.0.1/cdn-cgi/trace", "windows_observed": "169.128.55.208", "windows_tun_bytes": 89564, "windows_probe": "https://1.0.0.1/cdn-cgi/trace"},
+    {"index": 32, "name": "Wayvia · 一云梯台湾 10", "expected": "169.128.55.210", "observed": "169.128.55.210", "tun_bytes": 16526, "probe": "https://8.136.0.78:9443/wayvia-probe", "windows_observed": "169.128.55.210", "windows_tun_bytes": 41973, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 33, "name": "Wayvia · 一云梯日本 02", "expected": "154.64.226.177", "observed": "154.64.226.177", "tun_bytes": 10968, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "154.64.226.177", "windows_tun_bytes": 27733, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 40, "name": "Wayvia · 一云梯日本 09", "expected": "154.64.226.184", "observed": "154.64.226.184", "tun_bytes": 11174, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "154.64.226.184", "windows_tun_bytes": 108748, "windows_probe": "https://1.0.0.1/cdn-cgi/trace"},
+    {"index": 42, "name": "Wayvia · 一云梯新加坡 02", "expected": "103.54.154.12", "observed": "103.54.154.12", "tun_bytes": 11162, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "103.54.154.12", "windows_tun_bytes": 41960, "windows_probe": "https://1.0.0.1/cdn-cgi/trace"},
+    {"index": 44, "name": "Wayvia · 一云梯新加坡 04", "expected": "103.54.154.14", "observed": "103.54.154.14", "tun_bytes": 11370, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "103.54.154.14", "windows_tun_bytes": 100931, "windows_probe": "https://1.0.0.1/cdn-cgi/trace"},
+    {"index": 46, "name": "Wayvia · 一云梯新加坡 06", "expected": "103.54.154.16", "observed": "103.54.154.16", "tun_bytes": 11476, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "103.54.154.16", "windows_tun_bytes": 13278, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 48, "name": "Wayvia · 一云梯新加坡 08", "expected": "103.54.154.18", "observed": "103.54.154.18", "tun_bytes": 11160, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "103.54.154.18", "windows_tun_bytes": 4355, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 62, "name": "Wayvia · 一云梯马来西亚 02", "expected": "124.217.226.115", "observed": "124.217.226.115", "tun_bytes": 11592, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "124.217.226.115", "windows_tun_bytes": 3826, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 67, "name": "Wayvia · 一云梯英国 02", "expected": "185.141.57.17", "observed": "185.141.57.17", "tun_bytes": 11172, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "185.141.57.17", "windows_tun_bytes": 99334, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 69, "name": "Wayvia · 一云梯英国 04", "expected": "185.141.57.19", "observed": "185.141.57.19", "tun_bytes": 11174, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "185.141.57.19", "windows_tun_bytes": 3531, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 71, "name": "Wayvia · 一云梯泰国 01", "expected": "103.40.119.247", "observed": "103.40.119.247", "tun_bytes": 10954, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "103.40.119.247", "windows_tun_bytes": 8613, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 73, "name": "Wayvia · 一云梯菲律宾 01", "expected": "49.157.47.130", "observed": "49.157.47.130", "tun_bytes": 11172, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "49.157.47.130", "windows_tun_bytes": 5820, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"},
+    {"index": 75, "name": "Wayvia · 一云梯土耳其 01", "expected": "46.37.107.7", "observed": "46.37.107.7", "tun_bytes": 11160, "probe": "https://1.1.1.1/cdn-cgi/trace", "windows_observed": "46.37.107.7", "windows_tun_bytes": 8013, "windows_probe": "https://1.1.1.1/cdn-cgi/trace"}
+  ]
+}

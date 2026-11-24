@@ -1,7 +1,9 @@
 import asyncio
 import contextlib
+import subprocess
 import tempfile
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 import yaml
@@ -12,6 +14,31 @@ from wayvia.errors import WayviaError
 from wayvia.provider.feed import validate_node
 from wayvia.provider.route_pool import RoutePool, address, close
 from wayvia.render import ProfileRenderer
+
+
+def test_alternate_observer_keeps_the_official_exit_pin():
+    primary, alternate = "https://primary.invalid", "https://alternate.invalid"
+    pool = RoutePool({"routes": {}, "probe_url": primary, "alternate_probe_url": alternate}, [])
+    entry = {"label": "A", "exits": ["192.0.2.4"]}
+    client = Mock()
+    client.observe.side_effect = [subprocess.CalledProcessError(28, "curl"), "192.0.2.4"]
+    pool.verify(client, entry)
+    assert [call.args for call in client.observe.call_args_list] == [(primary,), (alternate,)]
+    client.observe.reset_mock()
+    client.observe.side_effect = ["192.0.2.99"]
+    with pytest.raises(OSError, match="exit changed"):
+        pool.verify(client, entry)
+    client.observe.assert_called_once_with(primary)
+    client.observe.reset_mock()
+    client.observe.side_effect = [subprocess.CalledProcessError(60, "curl")]
+    with pytest.raises(subprocess.CalledProcessError):
+        pool.verify(client, entry)
+    client.observe.assert_called_once_with(primary)
+    client.observe.reset_mock()
+    client.observe.side_effect = [subprocess.TimeoutExpired("curl", 12), "192.0.2.99"]
+    with pytest.raises(OSError, match="exit changed"):
+        pool.verify(client, entry | {"probe_url": alternate})
+    assert [call.args for call in client.observe.call_args_list] == [(alternate,), (primary,)]
 
 
 def test_all_77_nodes_render_and_follow_the_selected_global_route():

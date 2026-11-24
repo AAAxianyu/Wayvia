@@ -60,6 +60,9 @@ class RoutePool:
     def __init__(self, config, clients):
         self.routes = config["routes"]
         self.probe_url = config["probe_url"]
+        self.alternate_probe_url = config.get("alternate_probe_url")
+        if self.alternate_probe_url and not self.alternate_probe_url.startswith("https://"):
+            raise ValueError("an HTTPS alternate exit probe is required")
         self.slots = [Lease(c) for c in clients]
         self.changed = asyncio.Condition()
         self.accepted = 0
@@ -70,6 +73,36 @@ class RoutePool:
         if matching:
             return matching
         return min((s for s in ready if not s.busy), key=lambda s: s.verified_at, default=None)
+
+    def verify(self, client, entry):
+        client.select(entry["label"])
+        primary = entry.get("probe_url", self.probe_url)
+        backup = self.alternate_probe_url
+        if backup == primary:
+            backup = self.probe_url
+        try:
+            seen = client.observe(primary)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+            if not backup or backup == primary:
+                raise
+            # Transport and HTTP availability failures may use the other HTTPS observer.
+            # Certificate errors, malformed data and unexpected IPs fail immediately.
+            if isinstance(error, subprocess.CalledProcessError) and error.returncode not in (
+                5,
+                6,
+                7,
+                22,
+                28,
+                35,
+                52,
+                55,
+                56,
+                97,
+            ):
+                raise
+            seen = client.observe(backup)
+        if seen not in entry["exits"]:
+            raise OSError("official exit changed")
 
     @contextlib.asynccontextmanager
     async def lease(self, route):
@@ -86,12 +119,7 @@ class RoutePool:
                 if not slot.verified_at or time.monotonic() - slot.verified_at > 60:
                     entry = self.routes[route]
                     try:
-                        await asyncio.to_thread(slot.client.select, entry["label"])
-                        seen = await asyncio.to_thread(
-                            slot.client.observe, entry.get("probe_url", self.probe_url)
-                        )
-                        if seen not in entry["exits"]:
-                            raise OSError("official exit changed")
+                        await asyncio.to_thread(self.verify, slot.client, entry)
                     except (OSError, ValueError, KeyError, subprocess.SubprocessError):
                         slot.retry_at = time.monotonic() + 3
                         slot.verified_at = 0

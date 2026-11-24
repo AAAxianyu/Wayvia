@@ -165,7 +165,9 @@ wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example
 
 服务配置位于网关服务用户私有的 `secrets/official-route-pool.json`。其中 `slots` 为当前分配的客户端编号，`socket_dir` 指向系统的 Unix socket 目录，`routes` 按线路 ID 保存官方节点名、预期出口 IPv4 和本机独立随机口令。`probe_url` 可以按线路指定。Wayvia 对应的 `provider.routes` 条目使用相同的 ID、固定的 `expected_exit_ip` 和 `on_demand: true`。仅本地私有的 proxies 配置可以引用带认证的回环 SOCKS5 适配器。面向终端的旧版订阅仍从原设备口令派生各线路凭据。
 
-官方客户端的登录状态位于内存。服务器重启后，管理员须恢复固定线路和按需客户端的会话。先按实际容量选定槽位，以下以两个槽位为例。在有已验证官方镜像的国内服务器，以 root 身份在仓库目录执行：
+可在同一私有配置中设置 `alternate_probe_url`，指向第二个受信任的 HTTPS IPv4 回显服务。首选回显连接失败、超时或返回 HTTP 错误时，网关才尝试另一回显。如果线路的首选已经是备用地址，则改用全局 `probe_url`。无论使用哪一处回显，返回的 IPv4 都必须与该线路的登记出口一致。证书校验失败、响应格式错误或出口不符会立即阻断连接。
+
+官方客户端的登录状态位于内存。服务器重启后，管理员须恢复固定线路和按需客户端的会话。当前杭州实例分配两个按需槽位，可同时承载两个不同的新增出口，多台终端可以共用同一个出口。自有主线和两个固定商用出口独立运行。在有已验证官方镜像的国内服务器，以 root 身份在仓库目录执行：
 
 ```sh
 for slot in 1 2; do sh deploy/provider/official-slot.sh "$slot"; done

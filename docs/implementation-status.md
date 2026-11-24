@@ -2,7 +2,7 @@
 
 ## 2026-11-23 一云梯全目录
 
-五个已有 Mihomo 链接已原址发布 77 条线路。74 个新增节点在官方客户端逐个获得出口 IPv4，云外 TUN 全局实际确认 54 条。验收期间阿里云入口失联，其余线路与恢复状态待核。[上线与验收记录](validation/official-catalog-2026-11-23/README.md)
+五个已有 Mihomo 链接原址返回 77 条线路。杭州入口重启后已恢复 Wayvia 和一云梯，两个固定商用出口和两个按需槽位运行正常。此前在云外 TUN 全局模式下验证 54 条，本次用原订阅在云外 Linux 客户端和 LTY 的 Windows 电脑上分别补测 23 条，两端的公网 IPv4 均与所选节点的登记出口一致。原手机订阅另行复测三条固定线路通过。LTY 电脑已切回新加坡 01，TUN 和全局模式保持开启。[上线记录](validation/official-catalog-2026-11-23/README.md) · [重启后逐线结果](validation/official-catalog-2026-11-23/reboot-tun.json)
 
 ## 2026-11-23 LTY 电脑全局模式实测
 
