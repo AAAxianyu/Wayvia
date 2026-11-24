@@ -1,0 +1,24 @@
+{
+  "check": {
+    "exit_code": 0,
+    "tests": 657,
+    "warnings": 3,
+    "build": "passed"
+  },
+  "demo": {
+    "exit_code": 0,
+    "scope": "simulation"
+  },
+  "test_configs": {
+    "exit_code": 0,
+    "artifacts": 11
+  },
+  "test_lab": {
+    "exit_code": 0,
+    "scope": "disposable Linux actual kernels, namespaces, systemd transaction recovery and provider paths"
+  },
+  "initial_attempts": [
+    "Focused test outside sandbox escalation failed at local socket creation; full check with required permission passed.",
+    "Initial lab diagnostic lacked optional Typer; benchmark executes unchanged usage loop AST; actual CLI lifetime is independently checked in test_usage_cli_releases_rules_before_collecting."
+  ]
+}

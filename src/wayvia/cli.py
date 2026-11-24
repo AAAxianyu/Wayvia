@@ -289,10 +289,16 @@ def usage_collect(ctx: typer.Context, once: bool = False):
     """Collect every five seconds; reads the fixed local agent operation only."""
     import time
 
+    from wayvia.services.usage import UsageStore
+
     control = service(ctx)
+    store, dataplane = UsageStore(control.db), control.dataplane
+    # Keep initialization/validation and the selected agent, then release rules
+    # that the five-second accounting loop never uses.
+    del control
     while True:
         started = time.monotonic()
-        result = control.collect_usage()
+        result = store.collect(dataplane)
         if once:
             output(result)
             if result["status"] != "observed":

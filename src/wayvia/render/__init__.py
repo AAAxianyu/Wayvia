@@ -23,6 +23,39 @@ def _json(value: Any) -> str:
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
+def _yaml(value: dict) -> str:
+    """Emit the profile without retaining a second tree of YAML nodes."""
+    scalars = yaml.representer.SafeRepresenter()
+    resolver = yaml.resolver.Resolver()
+
+    def events(item):
+        if isinstance(item, dict):
+            yield yaml.MappingStartEvent(None, None, True, flow_style=False)
+            for key, child in item.items():
+                yield from events(key)
+                yield from events(child)
+            yield yaml.MappingEndEvent()
+        elif isinstance(item, list):
+            yield yaml.SequenceStartEvent(None, None, True, flow_style=False)
+            for child in item:
+                yield from events(child)
+            yield yaml.SequenceEndEvent()
+        else:
+            node = scalars.represent_data(item)
+            detected = resolver.resolve(yaml.ScalarNode, node.value, (True, False))
+            implicit = (node.tag == detected, node.tag == resolver.DEFAULT_SCALAR_TAG)
+            yield yaml.ScalarEvent(None, node.tag, implicit, node.value, style=node.style)
+
+    def document():
+        yield yaml.StreamStartEvent()
+        yield yaml.DocumentStartEvent()
+        yield from events(value)
+        yield yaml.DocumentEndEvent()
+        yield yaml.StreamEndEvent()
+
+    return yaml.emit(document(), Dumper=getattr(yaml, "CSafeDumper", yaml.SafeDumper))
+
+
 def _is_ip(value: str) -> bool:
     try:
         ipaddress.ip_address(value)
@@ -184,13 +217,7 @@ class ProfileRenderer:
             )
         # The renderer never copies device/config dictionaries into the document.
         # Each protocol field is explicitly selected; server refs and carrier remain private.
-        return (
-            _json(rendered)
-            if format == "sing-box"
-            else yaml.dump(
-                rendered, Dumper=getattr(yaml, "CSafeDumper", yaml.SafeDumper), sort_keys=False
-            )
-        )
+        return _json(rendered) if format == "sing-box" else _yaml(rendered)
 
     def _sing_box(self, password: str) -> dict:
         config = self.config

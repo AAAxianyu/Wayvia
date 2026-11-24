@@ -1,0 +1,84 @@
+{
+  "scope": "disposable external Linux; original computer subscription; actual TUN; global mode; no explicit curl proxy; Mihomo 1.19.32",
+  "records": [
+    {
+      "subscription": "original-lty-computer",
+      "routes": 77,
+      "global_follows_wayvia": true,
+      "original_primary_port": 8443
+    },
+    {
+      "device": "original-lty-computer",
+      "actual_mode": "global",
+      "tun": true,
+      "global_group": "Wayvia"
+    },
+    {
+      "device": "original-lty-computer",
+      "index": 0,
+      "name": "Wayvia · 主线路",
+      "expected": "206.119.182.131",
+      "observed": "206.119.182.131",
+      "tun_bytes": 11388,
+      "passed": true,
+      "probe": "https://1.1.1.1/cdn-cgi/trace",
+      "error": null
+    },
+    {
+      "device": "original-lty-computer",
+      "index": 1,
+      "name": "Wayvia · 一云梯日本 01",
+      "expected": "154.64.226.176",
+      "observed": "154.64.226.176",
+      "tun_bytes": 11474,
+      "passed": true,
+      "probe": "https://1.1.1.1/cdn-cgi/trace",
+      "error": null
+    },
+    {
+      "device": "original-lty-computer",
+      "index": 2,
+      "name": "Wayvia · 一云梯新加坡 01",
+      "expected": "103.54.154.11",
+      "observed": "103.54.154.11",
+      "tun_bytes": 11382,
+      "passed": true,
+      "probe": "https://1.1.1.1/cdn-cgi/trace",
+      "error": null
+    },
+    {
+      "device": "original-lty-computer",
+      "index": 3,
+      "name": "Wayvia · 一云梯香港 01",
+      "expected": "155.117.84.11",
+      "observed": "155.117.84.11",
+      "tun_bytes": 11372,
+      "passed": true,
+      "probe": "https://1.1.1.1/cdn-cgi/trace",
+      "error": null
+    },
+    {
+      "device": "original-lty-computer",
+      "index": 53,
+      "name": "Wayvia · 一云梯美国 03",
+      "expected": "209.137.178.243",
+      "observed": "209.137.178.243",
+      "tun_bytes": 11274,
+      "passed": true,
+      "probe": "https://1.1.1.1/cdn-cgi/trace",
+      "error": null
+    },
+    {
+      "device": "original-lty-computer",
+      "index": 76,
+      "name": "Wayvia · 一云梯土耳其 02",
+      "expected": "2.59.181.36",
+      "observed": "2.59.181.36",
+      "tun_bytes": 10950,
+      "passed": true,
+      "probe": "https://1.1.1.1/cdn-cgi/trace",
+      "error": null
+    }
+  ],
+  "passed": true
+}

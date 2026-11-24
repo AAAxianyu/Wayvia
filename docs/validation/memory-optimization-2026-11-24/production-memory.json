@@ -1,0 +1,3746 @@
+{
+  "server-before": {
+    "observed_utc": "2026-11-24T08:02:48Z",
+    "meminfo_kib": {
+      "MemTotal": 1651804,
+      "MemFree": 123844,
+      "MemAvailable": 380424,
+      "Buffers": 7668,
+      "Cached": 379844,
+      "SwapCached": 0,
+      "Active(anon)": 542140,
+      "Inactive(anon)": 408304,
+      "Active(file)": 193672,
+      "Inactive(file)": 181856,
+      "Unevictable": 28844,
+      "Mlocked": 27308,
+      "SwapTotal": 0,
+      "SwapFree": 0,
+      "AnonPages": 967396,
+      "Mapped": 102168,
+      "Shmem": 3216,
+      "Slab": 93596,
+      "SReclaimable": 22356,
+      "SUnreclaim": 71240,
+      "KernelStack": 6576,
+      "PageTables": 11020,
+      "Percpu": 1560
+    },
+    "crash_reserved_bytes": "268435456",
+    "boot_crash_options": [
+      "crashkernel=0M-2G:0M,2G-4G:256M,4G-64G:384M,64G-:512M"
+    ],
+    "pss_total_kib": 1069815,
+    "processes": [
+      {
+        "pid": 2221,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-api.service",
+        "pss_kib": 192247,
+        "rss_kib": 200216,
+        "anonymous_kib": 190232,
+        "locked_kib": 0
+      },
+      {
+        "pid": 826,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-provider-subscriptions.service",
+        "pss_kib": 137492,
+        "rss_kib": 145072,
+        "anonymous_kib": 135088,
+        "locked_kib": 0
+      },
+      {
+        "pid": 824,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-provider.service",
+        "pss_kib": 88123,
+        "rss_kib": 96704,
+        "anonymous_kib": 86848,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2222,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-usage.service",
+        "pss_kib": 84389,
+        "rss_kib": 88944,
+        "anonymous_kib": 83952,
+        "locked_kib": 0
+      },
+      {
+        "pid": 3580,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610.scope",
+        "pss_kib": 38836,
+        "rss_kib": 44100,
+        "anonymous_kib": 36164,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2220,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-agent.service",
+        "pss_kib": 38561,
+        "rss_kib": 43224,
+        "anonymous_kib": 35416,
+        "locked_kib": 0
+      },
+      {
+        "pid": 4011,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f.scope",
+        "pss_kib": 33977,
+        "rss_kib": 39676,
+        "anonymous_kib": 32252,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1185,
+        "name": "dockerd",
+        "cgroup": "/system.slice/docker.service",
+        "pss_kib": 33756,
+        "rss_kib": 36732,
+        "anonymous_kib": 24828,
+        "locked_kib": 0
+      },
+      {
+        "pid": 4221,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f.scope",
+        "pss_kib": 33340,
+        "rss_kib": 38868,
+        "anonymous_kib": 31572,
+        "locked_kib": 0
+      },
+      {
+        "pid": 3234,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d.scope",
+        "pss_kib": 32013,
+        "rss_kib": 37496,
+        "anonymous_kib": 30328,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1963,
+        "name": "v2raya_core",
+        "cgroup": "/system.slice/wayvia-carrier.service",
+        "pss_kib": 23940,
+        "rss_kib": 23796,
+        "anonymous_kib": 17268,
+        "locked_kib": 16
+      },
+      {
+        "pid": 361,
+        "name": "multipathd",
+        "cgroup": "/system.slice/multipathd.service",
+        "pss_kib": 22931,
+        "rss_kib": 27136,
+        "anonymous_kib": 18432,
+        "locked_kib": 288936
+      },
+      {
+        "pid": 1886,
+        "name": "mihomo",
+        "cgroup": "/system.slice/wayvia-provider.service",
+        "pss_kib": 19984,
+        "rss_kib": 20156,
+        "anonymous_kib": 15164,
+        "locked_kib": 0
+      },
+      {
+        "pid": 890,
+        "name": "containerd",
+        "cgroup": "/system.slice/containerd.service",
+        "pss_kib": 19771,
+        "rss_kib": 21308,
+        "anonymous_kib": 16828,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1072,
+        "name": "AliYunDun",
+        "cgroup": "/aegis",
+        "pss_kib": 17200,
+        "rss_kib": 20176,
+        "anonymous_kib": 15056,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2167,
+        "name": "sing-box",
+        "cgroup": "/system.slice/wayvia-ingress.service",
+        "pss_kib": 17160,
+        "rss_kib": 22796,
+        "anonymous_kib": 13068,
+        "locked_kib": 0
+      },
+      {
+        "pid": 3923,
+        "name": "sing-box",
+        "cgroup": "/system.slice/wayvia-upstream-sg.service",
+        "pss_kib": 15027,
+        "rss_kib": 20452,
+        "anonymous_kib": 13668,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2083,
+        "name": "AliYunDunMonito",
+        "cgroup": "/aegisMonitor",
+        "pss_kib": 14740,
+        "rss_kib": 17412,
+        "anonymous_kib": 9732,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1055,
+        "name": "tuned",
+        "cgroup": "/system.slice/tuned.service",
+        "pss_kib": 14520,
+        "rss_kib": 19264,
+        "anonymous_kib": 14016,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1512,
+        "name": "v2raya",
+        "cgroup": "/system.slice/wayvia-carrier.service",
+        "pss_kib": 14356,
+        "rss_kib": 14348,
+        "anonymous_kib": 9996,
+        "locked_kib": 0
+      },
+      {
+        "pid": 6007,
+        "name": "python",
+        "cgroup": "/system.slice/wayvia-route-pool.service",
+        "pss_kib": 14274,
+        "rss_kib": 19072,
+        "anonymous_kib": 13568,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2094,
+        "name": "sing-box",
+        "cgroup": "/system.slice/wayvia-bridge.service",
+        "pss_kib": 10851,
+        "rss_kib": 16112,
+        "anonymous_kib": 8432,
+        "locked_kib": 0
+      },
+      {
+        "pid": 799,
+        "name": "networkd-dispat",
+        "cgroup": "/system.slice/networkd-dispatcher.service",
+        "pss_kib": 10519,
+        "rss_kib": 14208,
+        "anonymous_kib": 10240,
+        "locked_kib": 0
+      },
+      {
+        "pid": 303,
+        "name": "systemd-journal",
+        "cgroup": "/system.slice/systemd-journald.service",
+        "pss_kib": 10392,
+        "rss_kib": 17612,
+        "anonymous_kib": 1224,
+        "locked_kib": 0
+      }
+    ],
+    "cgroups": [
+      {
+        "pss_kib": 192247,
+        "rss_kib": 200216,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-api.service",
+        "memory_bytes": "200249344",
+        "memory_peak_bytes": "282165248",
+        "memory_max": "536870912",
+        "accounted": {
+          "anon": 194805760,
+          "file": 4583424,
+          "kernel": 860160,
+          "kernel_stack": 16384,
+          "pagetables": 544768,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 471040,
+          "slab_reclaimable": 180064,
+          "slab_unreclaimable": 106976,
+          "pgmajfault": 15,
+          "workingset_refault_file": 6313
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 137492,
+        "rss_kib": 145072,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-provider-subscriptions.service",
+        "memory_bytes": "141852672",
+        "memory_peak_bytes": "276226048",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 138383360,
+          "file": 2387968,
+          "kernel": 1081344,
+          "kernel_stack": 16384,
+          "pagetables": 512000,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 131072,
+          "slab_reclaimable": 438712,
+          "slab_unreclaimable": 105136,
+          "pgmajfault": 10,
+          "workingset_refault_file": 930
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 108107,
+        "rss_kib": 116860,
+        "processes": 2,
+        "cgroup": "/system.slice/wayvia-provider.service",
+        "memory_bytes": "113598464",
+        "memory_peak_bytes": "169054208",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 104288256,
+          "file": 7585792,
+          "kernel": 1724416,
+          "kernel_stack": 278528,
+          "pagetables": 589824,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 5619712,
+          "slab_reclaimable": 392656,
+          "slab_unreclaimable": 443728,
+          "pgmajfault": 1506,
+          "workingset_refault_file": 758392
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 84389,
+        "rss_kib": 88944,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-usage.service",
+        "memory_bytes": "86855680",
+        "memory_peak_bytes": "94228480",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 85979136,
+          "file": 425984,
+          "kernel": 438272,
+          "kernel_stack": 0,
+          "pagetables": 270336,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 258048,
+          "slab_reclaimable": 67952,
+          "slab_unreclaimable": 79696,
+          "pgmajfault": 104,
+          "workingset_refault_file": 14235
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 38836,
+        "rss_kib": 44100,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610.scope",
+        "memory_bytes": "62435328",
+        "memory_peak_bytes": "98504704",
+        "memory_max": "218103808",
+        "accounted": {
+          "anon": 37167104,
+          "file": 16023552,
+          "kernel": 1744896,
+          "kernel_stack": 147456,
+          "pagetables": 315392,
+          "sock": 7499776,
+          "shmem": 0,
+          "file_mapped": 5246976,
+          "slab_reclaimable": 166744,
+          "slab_unreclaimable": 1089424,
+          "pgmajfault": 1202,
+          "workingset_refault_file": 467287
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 38561,
+        "rss_kib": 43224,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-agent.service",
+        "memory_bytes": "41017344",
+        "memory_peak_bytes": "60006400",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 36167680,
+          "file": 4341760,
+          "kernel": 507904,
+          "kernel_stack": 0,
+          "pagetables": 262144,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 3293184,
+          "slab_reclaimable": 150384,
+          "slab_unreclaimable": 83312,
+          "pgmajfault": 408,
+          "workingset_refault_file": 187533
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 38296,
+        "rss_kib": 38144,
+        "processes": 2,
+        "cgroup": "/system.slice/wayvia-carrier.service",
+        "memory_bytes": "53424128",
+        "memory_peak_bytes": "128798720",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 28164096,
+          "file": 24023040,
+          "kernel": 1236992,
+          "kernel_stack": 262144,
+          "pagetables": 425984,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 11051008,
+          "slab_reclaimable": 239248,
+          "slab_unreclaimable": 287024,
+          "pgmajfault": 1165,
+          "workingset_refault_file": 710077
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 35499,
+        "rss_kib": 40408,
+        "processes": 5,
+        "cgroup": "/system.slice/containerd.service",
+        "memory_bytes": "42676224",
+        "memory_peak_bytes": "76746752",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 32059392,
+          "file": 7839744,
+          "kernel": 2809856,
+          "kernel_stack": 868352,
+          "pagetables": 741376,
+          "sock": 0,
+          "shmem": 282624,
+          "file_mapped": 4292608,
+          "slab_reclaimable": 225944,
+          "slab_unreclaimable": 897448,
+          "pgmajfault": 5207,
+          "workingset_refault_file": 161966
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 33977,
+        "rss_kib": 39676,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f.scope",
+        "memory_bytes": "34754560",
+        "memory_peak_bytes": "67117056",
+        "memory_max": "117440512",
+        "accounted": {
+          "anon": 32886784,
+          "file": 1015808,
+          "kernel": 843776,
+          "kernel_stack": 147456,
+          "pagetables": 327680,
+          "sock": 8192,
+          "shmem": 0,
+          "file_mapped": 143360,
+          "slab_reclaimable": 67784,
+          "slab_unreclaimable": 270280,
+          "pgmajfault": 53,
+          "workingset_refault_file": 615
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 33756,
+        "rss_kib": 36732,
+        "processes": 1,
+        "cgroup": "/system.slice/docker.service",
+        "memory_bytes": "79151104",
+        "memory_peak_bytes": "123457536",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 25391104,
+          "file": 51077120,
+          "kernel": 2682880,
+          "kernel_stack": 393216,
+          "pagetables": 520192,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 9076736,
+          "slab_reclaimable": 670256,
+          "slab_unreclaimable": 1069712,
+          "pgmajfault": 743,
+          "workingset_refault_file": 491933
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 33340,
+        "rss_kib": 38868,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f.scope",
+        "memory_bytes": "33304576",
+        "memory_peak_bytes": "90009600",
+        "memory_max": "117440512",
+        "accounted": {
+          "anon": 32264192,
+          "file": 233472,
+          "kernel": 798720,
+          "kernel_stack": 131072,
+          "pagetables": 311296,
+          "sock": 8192,
+          "shmem": 0,
+          "file_mapped": 233472,
+          "slab_reclaimable": 73640,
+          "slab_unreclaimable": 255768,
+          "pgmajfault": 97,
+          "workingset_refault_file": 2822
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 32013,
+        "rss_kib": 37496,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d.scope",
+        "memory_bytes": "34566144",
+        "memory_peak_bytes": "114257920",
+        "memory_max": "218103808",
+        "accounted": {
+          "anon": 30949376,
+          "file": 2592768,
+          "kernel": 1011712,
+          "kernel_stack": 131072,
+          "pagetables": 307200,
+          "sock": 8192,
+          "shmem": 0,
+          "file_mapped": 2592768,
+          "slab_reclaimable": 291568,
+          "slab_unreclaimable": 255296,
+          "pgmajfault": 200,
+          "workingset_refault_file": 37523
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 22931,
+        "rss_kib": 27136,
+        "processes": 1,
+        "cgroup": "/system.slice/multipathd.service",
+        "memory_bytes": "22659072",
+        "memory_peak_bytes": "22884352",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 18976768,
+          "file": 3297280,
+          "kernel": 385024,
+          "kernel_stack": 98304,
+          "pagetables": 110592,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 3293184,
+          "slab_reclaimable": 24544,
+          "slab_unreclaimable": 137608,
+          "pgmajfault": 10,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 17200,
+        "rss_kib": 20176,
+        "processes": 1,
+        "cgroup": "/aegis",
+        "memory_bytes": "15618048",
+        "memory_peak_bytes": "27992064",
+        "memory_max": "314572800",
+        "accounted": {
+          "anon": 13234176,
+          "file": 2072576,
+          "kernel": 311296,
+          "kernel_stack": 81920,
+          "pagetables": 69632,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 1609728,
+          "slab_reclaimable": 83008,
+          "slab_unreclaimable": 76600,
+          "pgmajfault": 1117,
+          "workingset_refault_file": 21544
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 17160,
+        "rss_kib": 22796,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-ingress.service",
+        "memory_bytes": "31178752",
+        "memory_peak_bytes": "87261184",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 13459456,
+          "file": 16924672,
+          "kernel": 794624,
+          "kernel_stack": 114688,
+          "pagetables": 352256,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 6025216,
+          "slab_reclaimable": 167280,
+          "slab_unreclaimable": 148928,
+          "pgmajfault": 1250,
+          "workingset_refault_file": 328842
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 15027,
+        "rss_kib": 20452,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-upstream-sg.service",
+        "memory_bytes": "23924736",
+        "memory_peak_bytes": "87638016",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 14123008,
+          "file": 2846720,
+          "kernel": 851968,
+          "kernel_stack": 114688,
+          "pagetables": 372736,
+          "sock": 6156288,
+          "shmem": 0,
+          "file_mapped": 2801664,
+          "slab_reclaimable": 85384,
+          "slab_unreclaimable": 268872,
+          "pgmajfault": 951,
+          "workingset_refault_file": 213744
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 14740,
+        "rss_kib": 17412,
+        "processes": 1,
+        "cgroup": "/aegisMonitor",
+        "memory_bytes": "39862272",
+        "memory_peak_bytes": "71012352",
+        "memory_max": "314572800",
+        "accounted": {
+          "anon": 8568832,
+          "file": 14999552,
+          "kernel": 16031744,
+          "kernel_stack": 475136,
+          "pagetables": 114688,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 2510848,
+          "slab_reclaimable": 2337416,
+          "slab_unreclaimable": 1265536,
+          "pgmajfault": 1040,
+          "workingset_refault_file": 267941
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 14520,
+        "rss_kib": 19264,
+        "processes": 1,
+        "cgroup": "/system.slice/tuned.service",
+        "memory_bytes": "15056896",
+        "memory_peak_bytes": "17338368",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 14471168,
+          "file": 167936,
+          "kernel": 417792,
+          "kernel_stack": 49152,
+          "pagetables": 143360,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 155648,
+          "slab_reclaimable": 90272,
+          "slab_unreclaimable": 121160,
+          "pgmajfault": 34,
+          "workingset_refault_file": 39
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 14274,
+        "rss_kib": 19072,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-pool.service",
+        "memory_bytes": "14303232",
+        "memory_peak_bytes": "28479488",
+        "memory_max": "100663296",
+        "accounted": {
+          "anon": 14000128,
+          "file": 36864,
+          "kernel": 266240,
+          "kernel_stack": 32768,
+          "pagetables": 122880,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 36864,
+          "slab_reclaimable": 10760,
+          "slab_unreclaimable": 89144,
+          "pgmajfault": 36,
+          "workingset_refault_file": 58
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 12852,
+        "rss_kib": 24032,
+        "processes": 2,
+        "cgroup": "/user.slice/user-0.slice/session-20.scope",
+        "memory_bytes": "32399360",
+        "memory_peak_bytes": "51425280",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 7065600,
+          "file": 24600576,
+          "kernel": 512000,
+          "kernel_stack": 16384,
+          "pagetables": 81920,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 131072,
+          "slab_reclaimable": 345880,
+          "slab_unreclaimable": 42616,
+          "pgmajfault": 70,
+          "workingset_refault_file": 101
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 11221,
+        "rss_kib": 24236,
+        "processes": 3,
+        "cgroup": "/system.slice/nginx.service",
+        "memory_bytes": "11988992",
+        "memory_peak_bytes": "27811840",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 9846784,
+          "file": 1400832,
+          "kernel": 741376,
+          "kernel_stack": 49152,
+          "pagetables": 241664,
+          "sock": 0,
+          "shmem": 36864,
+          "file_mapped": 1146880,
+          "slab_reclaimable": 127112,
+          "slab_unreclaimable": 297104,
+          "pgmajfault": 986,
+          "workingset_refault_file": 12249
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 10851,
+        "rss_kib": 16112,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-bridge.service",
+        "memory_bytes": "12427264",
+        "memory_peak_bytes": "28483584",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 8663040,
+          "file": 3129344,
+          "kernel": 630784,
+          "kernel_stack": 114688,
+          "pagetables": 352256,
+          "sock": 4096,
+          "shmem": 0,
+          "file_mapped": 1175552,
+          "slab_reclaimable": 9664,
+          "slab_unreclaimable": 144392,
+          "pgmajfault": 51,
+          "workingset_refault_file": 75
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 10519,
+        "rss_kib": 14208,
+        "processes": 1,
+        "cgroup": "/system.slice/networkd-dispatcher.service",
+        "memory_bytes": "10813440",
+        "memory_peak_bytes": "22446080",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 10592256,
+          "file": 0,
+          "kernel": 221184,
+          "kernel_stack": 0,
+          "pagetables": 98304,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 49584,
+          "slab_unreclaimable": 64896,
+          "pgmajfault": 49,
+          "workingset_refault_file": 1156
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 10392,
+        "rss_kib": 17612,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-journald.service",
+        "memory_bytes": "10964992",
+        "memory_peak_bytes": "11837440",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1380352,
+          "file": 8843264,
+          "kernel": 741376,
+          "kernel_stack": 0,
+          "pagetables": 114688,
+          "sock": 0,
+          "shmem": 155648,
+          "file_mapped": 8212480,
+          "slab_reclaimable": 397176,
+          "slab_unreclaimable": 146400,
+          "pgmajfault": 1424,
+          "workingset_refault_file": 12665
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9693,
+        "rss_kib": 13696,
+        "processes": 1,
+        "cgroup": "/system.slice/unattended-upgrades.service",
+        "memory_bytes": "9936896",
+        "memory_peak_bytes": "10649600",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 9682944,
+          "file": 0,
+          "kernel": 253952,
+          "kernel_stack": 16384,
+          "pagetables": 118784,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 23632,
+          "slab_unreclaimable": 86336,
+          "pgmajfault": 3,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9647,
+        "rss_kib": 15332,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-upstream-legacy.service",
+        "memory_bytes": "9334784",
+        "memory_peak_bytes": "24817664",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 8708096,
+          "file": 0,
+          "kernel": 626688,
+          "kernel_stack": 114688,
+          "pagetables": 352256,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 7000,
+          "slab_unreclaimable": 142336,
+          "pgmajfault": 27,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9417,
+        "rss_kib": 14924,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-upstream-jp.service",
+        "memory_bytes": "9109504",
+        "memory_peak_bytes": "33099776",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 8474624,
+          "file": 8192,
+          "kernel": 626688,
+          "kernel_stack": 114688,
+          "pagetables": 344064,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 8192,
+          "slab_reclaimable": 14088,
+          "slab_unreclaimable": 145256,
+          "pgmajfault": 10,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9004,
+        "rss_kib": 9088,
+        "processes": 1,
+        "cgroup": "/system.slice/aliyun.service",
+        "memory_bytes": "13955072",
+        "memory_peak_bytes": "366497792",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 4218880,
+          "file": 8839168,
+          "kernel": 897024,
+          "kernel_stack": 131072,
+          "pagetables": 86016,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 7393280,
+          "slab_reclaimable": 545288,
+          "slab_unreclaimable": 118368,
+          "pgmajfault": 8368,
+          "workingset_refault_file": 2423156
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 7491,
+        "rss_kib": 11520,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-legacy-selector.service",
+        "memory_bytes": "8704000",
+        "memory_peak_bytes": "14671872",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 7290880,
+          "file": 1228800,
+          "kernel": 184320,
+          "kernel_stack": 0,
+          "pagetables": 98304,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 1097728,
+          "slab_reclaimable": 17368,
+          "slab_unreclaimable": 49928,
+          "pgmajfault": 118,
+          "workingset_refault_file": 3020
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 6761,
+        "rss_kib": 14132,
+        "processes": 2,
+        "cgroup": "/user.slice/user-0.slice/user@0.service/init.scope",
+        "memory_bytes": "430080",
+        "memory_peak_bytes": "1073152",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 73728,
+          "file": 311296,
+          "kernel": 45056,
+          "kernel_stack": 0,
+          "pagetables": 0,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 28672,
+          "slab_reclaimable": 18392,
+          "slab_unreclaimable": 24592,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 5923,
+        "rss_kib": 10768,
+        "processes": 1,
+        "cgroup": "/init.scope",
+        "memory_bytes": "10170368",
+        "memory_peak_bytes": "28643328",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 4386816,
+          "file": 3485696,
+          "kernel": 2297856,
+          "kernel_stack": 655360,
+          "pagetables": 4096,
+          "sock": 0,
+          "shmem": 155648,
+          "file_mapped": 2777088,
+          "slab_reclaimable": 466232,
+          "slab_unreclaimable": 1102392,
+          "pgmajfault": 721,
+          "workingset_refault_file": 10740
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 4822,
+        "rss_kib": 18156,
+        "processes": 3,
+        "cgroup": "/system.slice/ssh.service",
+        "memory_bytes": "16138240",
+        "memory_peak_bytes": "34918400",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 4206592,
+          "file": 10883072,
+          "kernel": 1044480,
+          "kernel_stack": 49152,
+          "pagetables": 278528,
+          "sock": 4096,
+          "shmem": 4096,
+          "file_mapped": 3166208,
+          "slab_reclaimable": 411144,
+          "slab_unreclaimable": 263056,
+          "pgmajfault": 427,
+          "workingset_refault_file": 8304
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2820,
+        "rss_kib": 6656,
+        "processes": 1,
+        "cgroup": "/system.slice/udisks2.service",
+        "memory_bytes": "3526656",
+        "memory_peak_bytes": "9654272",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 2174976,
+          "file": 819200,
+          "kernel": 532480,
+          "kernel_stack": 81920,
+          "pagetables": 143360,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 757760,
+          "slab_reclaimable": 89280,
+          "slab_unreclaimable": 201680,
+          "pgmajfault": 275,
+          "workingset_refault_file": 3418
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2483,
+        "rss_kib": 7296,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-vpn-client.service",
+        "memory_bytes": "2134016",
+        "memory_peak_bytes": "7122944",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1658880,
+          "file": 245760,
+          "kernel": 229376,
+          "kernel_stack": 0,
+          "pagetables": 77824,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 245760,
+          "slab_reclaimable": 32968,
+          "slab_unreclaimable": 106336,
+          "pgmajfault": 100,
+          "workingset_refault_file": 11938
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2471,
+        "rss_kib": 6400,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-resolved.service",
+        "memory_bytes": "2867200",
+        "memory_peak_bytes": "8556544",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 2281472,
+          "file": 122880,
+          "kernel": 458752,
+          "kernel_stack": 0,
+          "pagetables": 81920,
+          "sock": 4096,
+          "shmem": 8192,
+          "file_mapped": 114688,
+          "slab_reclaimable": 65024,
+          "slab_unreclaimable": 180680,
+          "pgmajfault": 90,
+          "workingset_refault_file": 1112
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2426,
+        "rss_kib": 6016,
+        "processes": 1,
+        "cgroup": "/system.slice/ModemManager.service",
+        "memory_bytes": "2682880",
+        "memory_peak_bytes": "9035776",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 2121728,
+          "file": 12288,
+          "kernel": 548864,
+          "kernel_stack": 49152,
+          "pagetables": 122880,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 12288,
+          "slab_reclaimable": 132560,
+          "slab_unreclaimable": 218624,
+          "pgmajfault": 91,
+          "workingset_refault_file": 680
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2290,
+        "rss_kib": 4892,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-udevd.service/udev",
+        "memory_bytes": null,
+        "memory_peak_bytes": null,
+        "memory_max": null,
+        "accounted": {},
+        "events": {}
+      },
+      {
+        "pss_kib": 2199,
+        "rss_kib": 5376,
+        "processes": 1,
+        "cgroup": "/system.slice/rsyslog.service",
+        "memory_bytes": "2523136",
+        "memory_peak_bytes": "5398528",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1867776,
+          "file": 307200,
+          "kernel": 348160,
+          "kernel_stack": 49152,
+          "pagetables": 86016,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 217088,
+          "slab_reclaimable": 32112,
+          "slab_unreclaimable": 109928,
+          "pgmajfault": 211,
+          "workingset_refault_file": 4616
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1893,
+        "rss_kib": 6272,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-logind.service",
+        "memory_bytes": "1929216",
+        "memory_peak_bytes": "2260992",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1097728,
+          "file": 413696,
+          "kernel": 417792,
+          "kernel_stack": 0,
+          "pagetables": 77824,
+          "sock": 0,
+          "shmem": 20480,
+          "file_mapped": 389120,
+          "slab_reclaimable": 34616,
+          "slab_unreclaimable": 163856,
+          "pgmajfault": 51,
+          "workingset_refault_file": 924
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1584,
+        "rss_kib": 4864,
+        "processes": 1,
+        "cgroup": "/system.slice/dbus.service",
+        "memory_bytes": "1626112",
+        "memory_peak_bytes": "3100672",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1118208,
+          "file": 311296,
+          "kernel": 196608,
+          "kernel_stack": 0,
+          "pagetables": 65536,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 311296,
+          "slab_reclaimable": 64640,
+          "slab_unreclaimable": 57368,
+          "pgmajfault": 105,
+          "workingset_refault_file": 2445
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1541,
+        "rss_kib": 3740,
+        "processes": 1,
+        "cgroup": "/system.slice/aegis.service",
+        "memory_bytes": "5623808",
+        "memory_peak_bytes": "27975680",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 3276800,
+          "file": 1294336,
+          "kernel": 1052672,
+          "kernel_stack": 229376,
+          "pagetables": 335872,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 1294336,
+          "slab_reclaimable": 177304,
+          "slab_unreclaimable": 289624,
+          "pgmajfault": 673,
+          "workingset_refault_file": 13738
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1474,
+        "rss_kib": 4736,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-networkd.service",
+        "memory_bytes": "1822720",
+        "memory_peak_bytes": "3928064",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1290240,
+          "file": 135168,
+          "kernel": 397312,
+          "kernel_stack": 0,
+          "pagetables": 86016,
+          "sock": 0,
+          "shmem": 69632,
+          "file_mapped": 65536,
+          "slab_reclaimable": 31384,
+          "slab_unreclaimable": 154720,
+          "pgmajfault": 46,
+          "workingset_refault_file": 896
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1275,
+        "rss_kib": 4864,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-1-data.service",
+        "memory_bytes": "1568768",
+        "memory_peak_bytes": "2576384",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1126400,
+          "file": 0,
+          "kernel": 442368,
+          "kernel_stack": 98304,
+          "pagetables": 131072,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 14928,
+          "slab_unreclaimable": 156440,
+          "pgmajfault": 0,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1271,
+        "rss_kib": 4864,
+        "processes": 1,
+        "cgroup": "/system.slice/polkit.service",
+        "memory_bytes": "1507328",
+        "memory_peak_bytes": "3346432",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 942080,
+          "file": 32768,
+          "kernel": 532480,
+          "kernel_stack": 49152,
+          "pagetables": 94208,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 32768,
+          "slab_reclaimable": 36872,
+          "slab_unreclaimable": 205784,
+          "pgmajfault": 126,
+          "workingset_refault_file": 1434
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1216,
+        "rss_kib": 5320,
+        "processes": 2,
+        "cgroup": "/system.slice/chrony.service",
+        "memory_bytes": "1671168",
+        "memory_peak_bytes": "5292032",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 958464,
+          "file": 204800,
+          "kernel": 507904,
+          "kernel_stack": 32768,
+          "pagetables": 131072,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 176128,
+          "slab_reclaimable": 41824,
+          "slab_unreclaimable": 187264,
+          "pgmajfault": 63,
+          "workingset_refault_file": 801
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1153,
+        "rss_kib": 4608,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-2-data.service",
+        "memory_bytes": "1318912",
+        "memory_peak_bytes": "1974272",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 999424,
+          "file": 0,
+          "kernel": 319488,
+          "kernel_stack": 49152,
+          "pagetables": 94208,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 14928,
+          "slab_unreclaimable": 116376,
+          "pgmajfault": 0,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1021,
+        "rss_kib": 4352,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-2-control.service",
+        "memory_bytes": "1110016",
+        "memory_peak_bytes": "1630208",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 880640,
+          "file": 32768,
+          "kernel": 196608,
+          "kernel_stack": 0,
+          "pagetables": 73728,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 20480,
+          "slab_reclaimable": 6448,
+          "slab_unreclaimable": 74208,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1018,
+        "rss_kib": 4224,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-1-control.service",
+        "memory_bytes": "1089536",
+        "memory_peak_bytes": "1671168",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 880640,
+          "file": 0,
+          "kernel": 208896,
+          "kernel_stack": 0,
+          "pagetables": 81920,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 7960,
+          "slab_unreclaimable": 74640,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 384,
+        "rss_kib": 2432,
+        "processes": 1,
+        "cgroup": "/system.slice/cron.service",
+        "memory_bytes": "430080",
+        "memory_peak_bytes": "3964928",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 249856,
+          "file": 53248,
+          "kernel": 126976,
+          "kernel_stack": 0,
+          "pagetables": 61440,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 28672,
+          "slab_reclaimable": 29496,
+          "slab_unreclaimable": 26304,
+          "pgmajfault": 60,
+          "workingset_refault_file": 434
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 174,
+        "rss_kib": 1920,
+        "processes": 1,
+        "cgroup": "/system.slice/system-getty.slice/getty@tty1.service",
+        "memory_bytes": "225280",
+        "memory_peak_bytes": "1073152",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 143360,
+          "file": 0,
+          "kernel": 81920,
+          "kernel_stack": 0,
+          "pagetables": 53248,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 4816,
+          "slab_unreclaimable": 14592,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 164,
+        "rss_kib": 1920,
+        "processes": 1,
+        "cgroup": "/system.slice/system-serial\\x2dgetty.slice/serial-getty@ttyS0.service",
+        "memory_bytes": "208896",
+        "memory_peak_bytes": "925696",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 131072,
+          "file": 0,
+          "kernel": 77824,
+          "kernel_stack": 0,
+          "pagetables": 53248,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 1048,
+          "slab_unreclaimable": 12768,
+          "pgmajfault": 0,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    ],
+    "containers": [
+      {
+        "name": "wayvia-official-slot-5",
+        "id": "6cc61ca2a144d087a91157126ebadd42c90b64778c20b88a487ba3fd6f9e76af",
+        "running": false,
+        "oom_killed": false,
+        "memory_limit_bytes": 150994944,
+        "memory_swap_limit_bytes": 150994944
+      },
+      {
+        "name": "wayvia-official-slot-4",
+        "id": "eb1bbdaa1b87b352c60fefdf3cfb483f63db21bdbd25a2811a99802cd6091dee",
+        "running": false,
+        "oom_killed": false,
+        "memory_limit_bytes": 150994944,
+        "memory_swap_limit_bytes": 150994944
+      },
+      {
+        "name": "wayvia-official-slot-3",
+        "id": "4914feb66ab35e20451ef009737d190766baa897f7ce63d9628a4e2a97c32ca2",
+        "running": false,
+        "oom_killed": false,
+        "memory_limit_bytes": 150994944,
+        "memory_swap_limit_bytes": 150994944
+      },
+      {
+        "name": "wayvia-official-slot-2",
+        "id": "8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 117440512,
+        "memory_swap_limit_bytes": 117440512
+      },
+      {
+        "name": "wayvia-official-slot-1",
+        "id": "920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 117440512,
+        "memory_swap_limit_bytes": 117440512
+      },
+      {
+        "name": "wayvia-yiyunti-trial-b",
+        "id": "dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 218103808,
+        "memory_swap_limit_bytes": 218103808
+      },
+      {
+        "name": "wayvia-yiyunti-trial-a",
+        "id": "8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 218103808,
+        "memory_swap_limit_bytes": 218103808
+      }
+    ]
+  },
+  "server-after": {
+    "observed_utc": "2026-11-24T08:07:02Z",
+    "meminfo_kib": {
+      "MemTotal": 1651804,
+      "MemFree": 233184,
+      "MemAvailable": 563376,
+      "Buffers": 10692,
+      "Cached": 449720,
+      "SwapCached": 0,
+      "Active(anon)": 615884,
+      "Inactive(anon)": 164452,
+      "Active(file)": 245168,
+      "Inactive(file)": 203264,
+      "Unevictable": 28844,
+      "Mlocked": 27308,
+      "SwapTotal": 0,
+      "SwapFree": 0,
+      "AnonPages": 797288,
+      "Mapped": 149660,
+      "Shmem": 3216,
+      "Slab": 95772,
+      "SReclaimable": 23772,
+      "SUnreclaim": 72000,
+      "KernelStack": 6432,
+      "PageTables": 10448,
+      "Percpu": 1560
+    },
+    "crash_reserved_bytes": "268435456",
+    "boot_crash_options": [
+      "crashkernel=0M-2G:0M,2G-4G:256M,4G-64G:384M,64G-:512M"
+    ],
+    "pss_total_kib": 947022,
+    "processes": [
+      {
+        "pid": 25222,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-api.service",
+        "pss_kib": 100320,
+        "rss_kib": 114424,
+        "anonymous_kib": 97272,
+        "locked_kib": 0
+      },
+      {
+        "pid": 25216,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-provider-subscriptions.service",
+        "pss_kib": 94260,
+        "rss_kib": 108112,
+        "anonymous_kib": 91344,
+        "locked_kib": 0
+      },
+      {
+        "pid": 25210,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-provider.service",
+        "pss_kib": 83466,
+        "rss_kib": 98116,
+        "anonymous_kib": 80452,
+        "locked_kib": 0
+      },
+      {
+        "pid": 25240,
+        "name": "mihomo",
+        "cgroup": "/system.slice/wayvia-provider.service",
+        "pss_kib": 53652,
+        "rss_kib": 53376,
+        "anonymous_kib": 17664,
+        "locked_kib": 0
+      },
+      {
+        "pid": 3580,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610.scope",
+        "pss_kib": 48866,
+        "rss_kib": 54212,
+        "anonymous_kib": 46020,
+        "locked_kib": 0
+      },
+      {
+        "pid": 25228,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-usage.service",
+        "pss_kib": 43780,
+        "rss_kib": 57508,
+        "anonymous_kib": 41124,
+        "locked_kib": 0
+      },
+      {
+        "pid": 3234,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d.scope",
+        "pss_kib": 40159,
+        "rss_kib": 45432,
+        "anonymous_kib": 30840,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2220,
+        "name": "wayvia",
+        "cgroup": "/system.slice/wayvia-agent.service",
+        "pss_kib": 38565,
+        "rss_kib": 43096,
+        "anonymous_kib": 35288,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1185,
+        "name": "dockerd",
+        "cgroup": "/system.slice/docker.service",
+        "pss_kib": 35023,
+        "rss_kib": 37884,
+        "anonymous_kib": 25596,
+        "locked_kib": 0
+      },
+      {
+        "pid": 4011,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f.scope",
+        "pss_kib": 33960,
+        "rss_kib": 39676,
+        "anonymous_kib": 32252,
+        "locked_kib": 0
+      },
+      {
+        "pid": 4221,
+        "name": "apex_ua_net_1yt",
+        "cgroup": "/system.slice/docker-8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f.scope",
+        "pss_kib": 33337,
+        "rss_kib": 38868,
+        "anonymous_kib": 31572,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1963,
+        "name": "v2raya_core",
+        "cgroup": "/system.slice/wayvia-carrier.service",
+        "pss_kib": 24152,
+        "rss_kib": 23924,
+        "anonymous_kib": 17268,
+        "locked_kib": 16
+      },
+      {
+        "pid": 361,
+        "name": "multipathd",
+        "cgroup": "/system.slice/multipathd.service",
+        "pss_kib": 22912,
+        "rss_kib": 27136,
+        "anonymous_kib": 18432,
+        "locked_kib": 288936
+      },
+      {
+        "pid": 890,
+        "name": "containerd",
+        "cgroup": "/system.slice/containerd.service",
+        "pss_kib": 19771,
+        "rss_kib": 21308,
+        "anonymous_kib": 16828,
+        "locked_kib": 0
+      },
+      {
+        "pid": 3923,
+        "name": "sing-box",
+        "cgroup": "/system.slice/wayvia-upstream-sg.service",
+        "pss_kib": 17734,
+        "rss_kib": 23012,
+        "anonymous_kib": 15972,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2167,
+        "name": "sing-box",
+        "cgroup": "/system.slice/wayvia-ingress.service",
+        "pss_kib": 17407,
+        "rss_kib": 22924,
+        "anonymous_kib": 13068,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1072,
+        "name": "AliYunDun",
+        "cgroup": "/aegis",
+        "pss_kib": 17256,
+        "rss_kib": 20176,
+        "anonymous_kib": 15056,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2083,
+        "name": "AliYunDunMonito",
+        "cgroup": "/aegisMonitor",
+        "pss_kib": 16132,
+        "rss_kib": 18736,
+        "anonymous_kib": 8368,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1512,
+        "name": "v2raya",
+        "cgroup": "/system.slice/wayvia-carrier.service",
+        "pss_kib": 14632,
+        "rss_kib": 14476,
+        "anonymous_kib": 9996,
+        "locked_kib": 0
+      },
+      {
+        "pid": 1055,
+        "name": "tuned",
+        "cgroup": "/system.slice/tuned.service",
+        "pss_kib": 14496,
+        "rss_kib": 19264,
+        "anonymous_kib": 14016,
+        "locked_kib": 0
+      },
+      {
+        "pid": 6007,
+        "name": "python",
+        "cgroup": "/system.slice/wayvia-route-pool.service",
+        "pss_kib": 14195,
+        "rss_kib": 19072,
+        "anonymous_kib": 13568,
+        "locked_kib": 0
+      },
+      {
+        "pid": 2094,
+        "name": "sing-box",
+        "cgroup": "/system.slice/wayvia-bridge.service",
+        "pss_kib": 10840,
+        "rss_kib": 16112,
+        "anonymous_kib": 8432,
+        "locked_kib": 0
+      },
+      {
+        "pid": 303,
+        "name": "systemd-journal",
+        "cgroup": "/system.slice/systemd-journald.service",
+        "pss_kib": 10524,
+        "rss_kib": 17356,
+        "anonymous_kib": 1224,
+        "locked_kib": 0
+      },
+      {
+        "pid": 799,
+        "name": "networkd-dispat",
+        "cgroup": "/system.slice/networkd-dispatcher.service",
+        "pss_kib": 10518,
+        "rss_kib": 14208,
+        "anonymous_kib": 10240,
+        "locked_kib": 0
+      }
+    ],
+    "cgroups": [
+      {
+        "pss_kib": 137118,
+        "rss_kib": 151492,
+        "processes": 2,
+        "cgroup": "/system.slice/wayvia-provider.service",
+        "memory_bytes": "142106624",
+        "memory_peak_bytes": "147107840",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 100667392,
+          "file": 39956480,
+          "kernel": 1482752,
+          "kernel_stack": 147456,
+          "pagetables": 561152,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 20582400,
+          "slab_reclaimable": 389976,
+          "slab_unreclaimable": 367016,
+          "pgmajfault": 16,
+          "workingset_refault_file": 9379
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 100320,
+        "rss_kib": 114424,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-api.service",
+        "memory_bytes": "103628800",
+        "memory_peak_bytes": "135782400",
+        "memory_max": "536870912",
+        "accounted": {
+          "anon": 99717120,
+          "file": 3198976,
+          "kernel": 712704,
+          "kernel_stack": 16384,
+          "pagetables": 352256,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 227360,
+          "slab_unreclaimable": 105232,
+          "pgmajfault": 0,
+          "workingset_refault_file": 550
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 94260,
+        "rss_kib": 108112,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-provider-subscriptions.service",
+        "memory_bytes": "97796096",
+        "memory_peak_bytes": "126861312",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 93573120,
+          "file": 3534848,
+          "kernel": 688128,
+          "kernel_stack": 16384,
+          "pagetables": 339968,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 36864,
+          "slab_reclaimable": 215248,
+          "slab_unreclaimable": 105008,
+          "pgmajfault": 2,
+          "workingset_refault_file": 452
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 48866,
+        "rss_kib": 54212,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610.scope",
+        "memory_bytes": "66166784",
+        "memory_peak_bytes": "98504704",
+        "memory_max": "218103808",
+        "accounted": {
+          "anon": 47284224,
+          "file": 17158144,
+          "kernel": 1712128,
+          "kernel_stack": 147456,
+          "pagetables": 315392,
+          "sock": 12288,
+          "shmem": 0,
+          "file_mapped": 7266304,
+          "slab_reclaimable": 166664,
+          "slab_unreclaimable": 1057928,
+          "pgmajfault": 1203,
+          "workingset_refault_file": 467564
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 43780,
+        "rss_kib": 57508,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-usage.service",
+        "memory_bytes": "43094016",
+        "memory_peak_bytes": "87789568",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 42127360,
+          "file": 667648,
+          "kernel": 299008,
+          "kernel_stack": 0,
+          "pagetables": 180224,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 16216,
+          "slab_unreclaimable": 83600,
+          "pgmajfault": 0,
+          "workingset_refault_file": 79
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 40159,
+        "rss_kib": 45432,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d.scope",
+        "memory_bytes": "60706816",
+        "memory_peak_bytes": "114257920",
+        "memory_max": "218103808",
+        "accounted": {
+          "anon": 31727616,
+          "file": 27967488,
+          "kernel": 1011712,
+          "kernel_stack": 131072,
+          "pagetables": 307200,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 7897088,
+          "slab_reclaimable": 291568,
+          "slab_unreclaimable": 255840,
+          "pgmajfault": 212,
+          "workingset_refault_file": 41236
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 38784,
+        "rss_kib": 38400,
+        "processes": 2,
+        "cgroup": "/system.slice/wayvia-carrier.service",
+        "memory_bytes": "59863040",
+        "memory_peak_bytes": "128798720",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 28172288,
+          "file": 30453760,
+          "kernel": 1236992,
+          "kernel_stack": 262144,
+          "pagetables": 425984,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 11542528,
+          "slab_reclaimable": 239248,
+          "slab_unreclaimable": 286888,
+          "pgmajfault": 1169,
+          "workingset_refault_file": 712031
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 38565,
+        "rss_kib": 43096,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-agent.service",
+        "memory_bytes": "40763392",
+        "memory_peak_bytes": "60006400",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 36184064,
+          "file": 4079616,
+          "kernel": 499712,
+          "kernel_stack": 0,
+          "pagetables": 258048,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 3293184,
+          "slab_reclaimable": 146816,
+          "slab_unreclaimable": 83176,
+          "pgmajfault": 408,
+          "workingset_refault_file": 187533
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 35531,
+        "rss_kib": 40608,
+        "processes": 5,
+        "cgroup": "/system.slice/containerd.service",
+        "memory_bytes": "42708992",
+        "memory_peak_bytes": "76746752",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 32059392,
+          "file": 7839744,
+          "kernel": 2809856,
+          "kernel_stack": 868352,
+          "pagetables": 741376,
+          "sock": 0,
+          "shmem": 282624,
+          "file_mapped": 4292608,
+          "slab_reclaimable": 225944,
+          "slab_unreclaimable": 897448,
+          "pgmajfault": 5207,
+          "workingset_refault_file": 161966
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 35023,
+        "rss_kib": 37884,
+        "processes": 1,
+        "cgroup": "/system.slice/docker.service",
+        "memory_bytes": "89051136",
+        "memory_peak_bytes": "123457536",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 26288128,
+          "file": 60051456,
+          "kernel": 2711552,
+          "kernel_stack": 393216,
+          "pagetables": 520192,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 9478144,
+          "slab_reclaimable": 710320,
+          "slab_unreclaimable": 1056656,
+          "pgmajfault": 754,
+          "workingset_refault_file": 494856
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 33960,
+        "rss_kib": 39676,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f.scope",
+        "memory_bytes": "34750464",
+        "memory_peak_bytes": "67117056",
+        "memory_max": "117440512",
+        "accounted": {
+          "anon": 32886784,
+          "file": 1015808,
+          "kernel": 839680,
+          "kernel_stack": 147456,
+          "pagetables": 327680,
+          "sock": 8192,
+          "shmem": 0,
+          "file_mapped": 516096,
+          "slab_reclaimable": 67784,
+          "slab_unreclaimable": 270280,
+          "pgmajfault": 53,
+          "workingset_refault_file": 615
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 33337,
+        "rss_kib": 38868,
+        "processes": 1,
+        "cgroup": "/system.slice/docker-8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f.scope",
+        "memory_bytes": "33304576",
+        "memory_peak_bytes": "90009600",
+        "memory_max": "117440512",
+        "accounted": {
+          "anon": 32264192,
+          "file": 233472,
+          "kernel": 798720,
+          "kernel_stack": 131072,
+          "pagetables": 311296,
+          "sock": 8192,
+          "shmem": 0,
+          "file_mapped": 233472,
+          "slab_reclaimable": 73640,
+          "slab_unreclaimable": 255768,
+          "pgmajfault": 97,
+          "workingset_refault_file": 2822
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 22912,
+        "rss_kib": 27136,
+        "processes": 1,
+        "cgroup": "/system.slice/multipathd.service",
+        "memory_bytes": "22659072",
+        "memory_peak_bytes": "22884352",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 18976768,
+          "file": 3297280,
+          "kernel": 385024,
+          "kernel_stack": 98304,
+          "pagetables": 110592,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 3293184,
+          "slab_reclaimable": 24544,
+          "slab_unreclaimable": 137608,
+          "pgmajfault": 10,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 17734,
+        "rss_kib": 23012,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-upstream-sg.service",
+        "memory_bytes": "33570816",
+        "memory_peak_bytes": "87638016",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 16564224,
+          "file": 16134144,
+          "kernel": 872448,
+          "kernel_stack": 114688,
+          "pagetables": 372736,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 3063808,
+          "slab_reclaimable": 89544,
+          "slab_unreclaimable": 285808,
+          "pgmajfault": 955,
+          "workingset_refault_file": 214284
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 17407,
+        "rss_kib": 22924,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-ingress.service",
+        "memory_bytes": "33951744",
+        "memory_peak_bytes": "87261184",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 13463552,
+          "file": 19693568,
+          "kernel": 794624,
+          "kernel_stack": 114688,
+          "pagetables": 352256,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 6639616,
+          "slab_reclaimable": 167280,
+          "slab_unreclaimable": 148928,
+          "pgmajfault": 1251,
+          "workingset_refault_file": 329428
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 17256,
+        "rss_kib": 20176,
+        "processes": 1,
+        "cgroup": "/aegis",
+        "memory_bytes": "15822848",
+        "memory_peak_bytes": "27992064",
+        "memory_max": "314572800",
+        "accounted": {
+          "anon": 13234176,
+          "file": 2273280,
+          "kernel": 315392,
+          "kernel_stack": 81920,
+          "pagetables": 69632,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 1667072,
+          "slab_reclaimable": 86800,
+          "slab_unreclaimable": 76600,
+          "pgmajfault": 1119,
+          "workingset_refault_file": 21590
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 16132,
+        "rss_kib": 18736,
+        "processes": 1,
+        "cgroup": "/aegisMonitor",
+        "memory_bytes": "38920192",
+        "memory_peak_bytes": "71012352",
+        "memory_max": "314572800",
+        "accounted": {
+          "anon": 7270400,
+          "file": 15446016,
+          "kernel": 16199680,
+          "kernel_stack": 475136,
+          "pagetables": 110592,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 5234688,
+          "slab_reclaimable": 2515280,
+          "slab_unreclaimable": 1264416,
+          "pgmajfault": 1043,
+          "workingset_refault_file": 268001
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 14496,
+        "rss_kib": 19264,
+        "processes": 1,
+        "cgroup": "/system.slice/tuned.service",
+        "memory_bytes": "15192064",
+        "memory_peak_bytes": "17338368",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 14471168,
+          "file": 299008,
+          "kernel": 421888,
+          "kernel_stack": 49152,
+          "pagetables": 143360,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 155648,
+          "slab_reclaimable": 93856,
+          "slab_unreclaimable": 121160,
+          "pgmajfault": 34,
+          "workingset_refault_file": 39
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 14195,
+        "rss_kib": 19072,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-pool.service",
+        "memory_bytes": "14303232",
+        "memory_peak_bytes": "28479488",
+        "memory_max": "100663296",
+        "accounted": {
+          "anon": 14000128,
+          "file": 36864,
+          "kernel": 266240,
+          "kernel_stack": 32768,
+          "pagetables": 122880,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 36864,
+          "slab_reclaimable": 10760,
+          "slab_unreclaimable": 89144,
+          "pgmajfault": 36,
+          "workingset_refault_file": 58
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 11114,
+        "rss_kib": 24236,
+        "processes": 3,
+        "cgroup": "/system.slice/nginx.service",
+        "memory_bytes": "12754944",
+        "memory_peak_bytes": "27811840",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 9846784,
+          "file": 1400832,
+          "kernel": 733184,
+          "kernel_stack": 49152,
+          "pagetables": 241664,
+          "sock": 761856,
+          "shmem": 36864,
+          "file_mapped": 1146880,
+          "slab_reclaimable": 118792,
+          "slab_unreclaimable": 294720,
+          "pgmajfault": 986,
+          "workingset_refault_file": 12249
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 10915,
+        "rss_kib": 23776,
+        "processes": 2,
+        "cgroup": "/user.slice/user-0.slice/session-20.scope",
+        "memory_bytes": "64618496",
+        "memory_peak_bytes": "81711104",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 6803456,
+          "file": 56016896,
+          "kernel": 1622016,
+          "kernel_stack": 16384,
+          "pagetables": 81920,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 880640,
+          "slab_reclaimable": 1457304,
+          "slab_unreclaimable": 42936,
+          "pgmajfault": 87,
+          "workingset_refault_file": 948
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 10840,
+        "rss_kib": 16112,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-bridge.service",
+        "memory_bytes": "11640832",
+        "memory_peak_bytes": "28483584",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 8663040,
+          "file": 2342912,
+          "kernel": 630784,
+          "kernel_stack": 114688,
+          "pagetables": 352256,
+          "sock": 4096,
+          "shmem": 0,
+          "file_mapped": 1175552,
+          "slab_reclaimable": 9664,
+          "slab_unreclaimable": 144392,
+          "pgmajfault": 51,
+          "workingset_refault_file": 75
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 10524,
+        "rss_kib": 17356,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-journald.service",
+        "memory_bytes": "11436032",
+        "memory_peak_bytes": "11837440",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1380352,
+          "file": 9310208,
+          "kernel": 745472,
+          "kernel_stack": 0,
+          "pagetables": 114688,
+          "sock": 0,
+          "shmem": 155648,
+          "file_mapped": 8347648,
+          "slab_reclaimable": 402200,
+          "slab_unreclaimable": 146400,
+          "pgmajfault": 1452,
+          "workingset_refault_file": 12825
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 10518,
+        "rss_kib": 14208,
+        "processes": 1,
+        "cgroup": "/system.slice/networkd-dispatcher.service",
+        "memory_bytes": "10813440",
+        "memory_peak_bytes": "22446080",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 10592256,
+          "file": 0,
+          "kernel": 221184,
+          "kernel_stack": 0,
+          "pagetables": 98304,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 49584,
+          "slab_unreclaimable": 64896,
+          "pgmajfault": 49,
+          "workingset_refault_file": 1156
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9809,
+        "rss_kib": 15460,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-upstream-legacy.service",
+        "memory_bytes": "9347072",
+        "memory_peak_bytes": "24817664",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 8720384,
+          "file": 0,
+          "kernel": 626688,
+          "kernel_stack": 114688,
+          "pagetables": 352256,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 7000,
+          "slab_unreclaimable": 142336,
+          "pgmajfault": 27,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9692,
+        "rss_kib": 13696,
+        "processes": 1,
+        "cgroup": "/system.slice/unattended-upgrades.service",
+        "memory_bytes": "9936896",
+        "memory_peak_bytes": "10649600",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 9682944,
+          "file": 0,
+          "kernel": 253952,
+          "kernel_stack": 16384,
+          "pagetables": 118784,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 23632,
+          "slab_unreclaimable": 86336,
+          "pgmajfault": 3,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9564,
+        "rss_kib": 15052,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-upstream-jp.service",
+        "memory_bytes": "9109504",
+        "memory_peak_bytes": "33099776",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 8474624,
+          "file": 8192,
+          "kernel": 626688,
+          "kernel_stack": 114688,
+          "pagetables": 344064,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 8192,
+          "slab_reclaimable": 14088,
+          "slab_unreclaimable": 145256,
+          "pgmajfault": 10,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 9012,
+        "rss_kib": 9072,
+        "processes": 1,
+        "cgroup": "/system.slice/aliyun.service",
+        "memory_bytes": "13996032",
+        "memory_peak_bytes": "366497792",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 4206592,
+          "file": 8896512,
+          "kernel": 892928,
+          "kernel_stack": 131072,
+          "pagetables": 86016,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 7413760,
+          "slab_reclaimable": 542232,
+          "slab_unreclaimable": 118368,
+          "pgmajfault": 8370,
+          "workingset_refault_file": 2423169
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 7483,
+        "rss_kib": 11520,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-legacy-selector.service",
+        "memory_bytes": "8704000",
+        "memory_peak_bytes": "14671872",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 7290880,
+          "file": 1228800,
+          "kernel": 184320,
+          "kernel_stack": 0,
+          "pagetables": 98304,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 1187840,
+          "slab_reclaimable": 17368,
+          "slab_unreclaimable": 49928,
+          "pgmajfault": 118,
+          "workingset_refault_file": 3020
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 6618,
+        "rss_kib": 14132,
+        "processes": 2,
+        "cgroup": "/user.slice/user-0.slice/user@0.service/init.scope",
+        "memory_bytes": "430080",
+        "memory_peak_bytes": "1073152",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 73728,
+          "file": 311296,
+          "kernel": 45056,
+          "kernel_stack": 0,
+          "pagetables": 0,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 110592,
+          "slab_reclaimable": 18392,
+          "slab_unreclaimable": 24592,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 6018,
+        "rss_kib": 10896,
+        "processes": 1,
+        "cgroup": "/init.scope",
+        "memory_bytes": "12103680",
+        "memory_peak_bytes": "28643328",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 4395008,
+          "file": 5124096,
+          "kernel": 2584576,
+          "kernel_stack": 655360,
+          "pagetables": 4096,
+          "sock": 0,
+          "shmem": 155648,
+          "file_mapped": 2777088,
+          "slab_reclaimable": 747392,
+          "slab_unreclaimable": 1108696,
+          "pgmajfault": 721,
+          "workingset_refault_file": 10813
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 5291,
+        "rss_kib": 20332,
+        "processes": 3,
+        "cgroup": "/system.slice/ssh.service",
+        "memory_bytes": "15794176",
+        "memory_peak_bytes": "34918400",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 4567040,
+          "file": 10153984,
+          "kernel": 1073152,
+          "kernel_stack": 49152,
+          "pagetables": 270336,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 3424256,
+          "slab_reclaimable": 413776,
+          "slab_unreclaimable": 296392,
+          "pgmajfault": 432,
+          "workingset_refault_file": 8312
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2919,
+        "rss_kib": 6656,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-resolved.service",
+        "memory_bytes": "3411968",
+        "memory_peak_bytes": "8556544",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 2281472,
+          "file": 663552,
+          "kernel": 462848,
+          "kernel_stack": 0,
+          "pagetables": 81920,
+          "sock": 4096,
+          "shmem": 8192,
+          "file_mapped": 573440,
+          "slab_reclaimable": 65024,
+          "slab_unreclaimable": 180680,
+          "pgmajfault": 94,
+          "workingset_refault_file": 1244
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2866,
+        "rss_kib": 7808,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-vpn-client.service",
+        "memory_bytes": "2154496",
+        "memory_peak_bytes": "7122944",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1679360,
+          "file": 245760,
+          "kernel": 229376,
+          "kernel_stack": 0,
+          "pagetables": 77824,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 245760,
+          "slab_reclaimable": 32968,
+          "slab_unreclaimable": 106336,
+          "pgmajfault": 100,
+          "workingset_refault_file": 11938
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2819,
+        "rss_kib": 6656,
+        "processes": 1,
+        "cgroup": "/system.slice/udisks2.service",
+        "memory_bytes": "3526656",
+        "memory_peak_bytes": "9654272",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 2174976,
+          "file": 819200,
+          "kernel": 532480,
+          "kernel_stack": 81920,
+          "pagetables": 143360,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 757760,
+          "slab_reclaimable": 89280,
+          "slab_unreclaimable": 201680,
+          "pgmajfault": 275,
+          "workingset_refault_file": 3418
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2425,
+        "rss_kib": 6016,
+        "processes": 1,
+        "cgroup": "/system.slice/ModemManager.service",
+        "memory_bytes": "2682880",
+        "memory_peak_bytes": "9035776",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 2121728,
+          "file": 12288,
+          "kernel": 548864,
+          "kernel_stack": 49152,
+          "pagetables": 122880,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 12288,
+          "slab_reclaimable": 132560,
+          "slab_unreclaimable": 218624,
+          "pgmajfault": 91,
+          "workingset_refault_file": 680
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 2290,
+        "rss_kib": 4892,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-udevd.service/udev",
+        "memory_bytes": null,
+        "memory_peak_bytes": null,
+        "memory_max": null,
+        "accounted": {},
+        "events": {}
+      },
+      {
+        "pss_kib": 2203,
+        "rss_kib": 5376,
+        "processes": 1,
+        "cgroup": "/system.slice/rsyslog.service",
+        "memory_bytes": "2617344",
+        "memory_peak_bytes": "5398528",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1871872,
+          "file": 397312,
+          "kernel": 348160,
+          "kernel_stack": 49152,
+          "pagetables": 86016,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 217088,
+          "slab_reclaimable": 34576,
+          "slab_unreclaimable": 109928,
+          "pgmajfault": 211,
+          "workingset_refault_file": 4616
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1869,
+        "rss_kib": 6272,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-logind.service",
+        "memory_bytes": "1929216",
+        "memory_peak_bytes": "2260992",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1097728,
+          "file": 413696,
+          "kernel": 417792,
+          "kernel_stack": 0,
+          "pagetables": 77824,
+          "sock": 0,
+          "shmem": 20480,
+          "file_mapped": 389120,
+          "slab_reclaimable": 34616,
+          "slab_unreclaimable": 163856,
+          "pgmajfault": 51,
+          "workingset_refault_file": 924
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1709,
+        "rss_kib": 3868,
+        "processes": 1,
+        "cgroup": "/system.slice/aegis.service",
+        "memory_bytes": "6070272",
+        "memory_peak_bytes": "27975680",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 3276800,
+          "file": 1736704,
+          "kernel": 1056768,
+          "kernel_stack": 229376,
+          "pagetables": 335872,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 1466368,
+          "slab_reclaimable": 181568,
+          "slab_unreclaimable": 289624,
+          "pgmajfault": 677,
+          "workingset_refault_file": 13846
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1584,
+        "rss_kib": 4864,
+        "processes": 1,
+        "cgroup": "/system.slice/dbus.service",
+        "memory_bytes": "1626112",
+        "memory_peak_bytes": "3100672",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1118208,
+          "file": 311296,
+          "kernel": 196608,
+          "kernel_stack": 0,
+          "pagetables": 65536,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 311296,
+          "slab_reclaimable": 64640,
+          "slab_unreclaimable": 57368,
+          "pgmajfault": 105,
+          "workingset_refault_file": 2445
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1473,
+        "rss_kib": 4736,
+        "processes": 1,
+        "cgroup": "/system.slice/systemd-networkd.service",
+        "memory_bytes": "1822720",
+        "memory_peak_bytes": "3928064",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1290240,
+          "file": 135168,
+          "kernel": 397312,
+          "kernel_stack": 0,
+          "pagetables": 86016,
+          "sock": 0,
+          "shmem": 69632,
+          "file_mapped": 65536,
+          "slab_reclaimable": 31384,
+          "slab_unreclaimable": 154720,
+          "pgmajfault": 46,
+          "workingset_refault_file": 896
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1275,
+        "rss_kib": 4864,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-1-data.service",
+        "memory_bytes": "1568768",
+        "memory_peak_bytes": "2576384",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 1126400,
+          "file": 0,
+          "kernel": 442368,
+          "kernel_stack": 98304,
+          "pagetables": 131072,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 14928,
+          "slab_unreclaimable": 156440,
+          "pgmajfault": 0,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1268,
+        "rss_kib": 4864,
+        "processes": 1,
+        "cgroup": "/system.slice/polkit.service",
+        "memory_bytes": "1769472",
+        "memory_peak_bytes": "3346432",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 942080,
+          "file": 32768,
+          "kernel": 532480,
+          "kernel_stack": 49152,
+          "pagetables": 94208,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 32768,
+          "slab_reclaimable": 36872,
+          "slab_unreclaimable": 205784,
+          "pgmajfault": 126,
+          "workingset_refault_file": 1434
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1215,
+        "rss_kib": 5320,
+        "processes": 2,
+        "cgroup": "/system.slice/chrony.service",
+        "memory_bytes": "1671168",
+        "memory_peak_bytes": "5292032",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 958464,
+          "file": 204800,
+          "kernel": 507904,
+          "kernel_stack": 32768,
+          "pagetables": 131072,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 176128,
+          "slab_reclaimable": 41824,
+          "slab_unreclaimable": 187264,
+          "pgmajfault": 63,
+          "workingset_refault_file": 801
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1152,
+        "rss_kib": 4608,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-2-data.service",
+        "memory_bytes": "1318912",
+        "memory_peak_bytes": "1974272",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 999424,
+          "file": 0,
+          "kernel": 319488,
+          "kernel_stack": 49152,
+          "pagetables": 94208,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 14928,
+          "slab_unreclaimable": 116376,
+          "pgmajfault": 0,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1020,
+        "rss_kib": 4352,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-2-control.service",
+        "memory_bytes": "1110016",
+        "memory_peak_bytes": "1630208",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 880640,
+          "file": 32768,
+          "kernel": 196608,
+          "kernel_stack": 0,
+          "pagetables": 73728,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 20480,
+          "slab_reclaimable": 6448,
+          "slab_unreclaimable": 74208,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 1018,
+        "rss_kib": 4224,
+        "processes": 1,
+        "cgroup": "/system.slice/wayvia-route-slot-1-control.service",
+        "memory_bytes": "1089536",
+        "memory_peak_bytes": "1671168",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 880640,
+          "file": 0,
+          "kernel": 208896,
+          "kernel_stack": 0,
+          "pagetables": 81920,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 7960,
+          "slab_unreclaimable": 74640,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 346,
+        "rss_kib": 2432,
+        "processes": 1,
+        "cgroup": "/system.slice/cron.service",
+        "memory_bytes": "606208",
+        "memory_peak_bytes": "3964928",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 249856,
+          "file": 225280,
+          "kernel": 131072,
+          "kernel_stack": 0,
+          "pagetables": 61440,
+          "sock": 0,
+          "shmem": 4096,
+          "file_mapped": 28672,
+          "slab_reclaimable": 31112,
+          "slab_unreclaimable": 26304,
+          "pgmajfault": 62,
+          "workingset_refault_file": 447
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 174,
+        "rss_kib": 1920,
+        "processes": 1,
+        "cgroup": "/system.slice/system-getty.slice/getty@tty1.service",
+        "memory_bytes": "225280",
+        "memory_peak_bytes": "1073152",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 143360,
+          "file": 0,
+          "kernel": 81920,
+          "kernel_stack": 0,
+          "pagetables": 53248,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 4816,
+          "slab_unreclaimable": 14592,
+          "pgmajfault": 1,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "pss_kib": 164,
+        "rss_kib": 1920,
+        "processes": 1,
+        "cgroup": "/system.slice/system-serial\\x2dgetty.slice/serial-getty@ttyS0.service",
+        "memory_bytes": "208896",
+        "memory_peak_bytes": "925696",
+        "memory_max": "max",
+        "accounted": {
+          "anon": 131072,
+          "file": 0,
+          "kernel": 77824,
+          "kernel_stack": 0,
+          "pagetables": 53248,
+          "sock": 0,
+          "shmem": 0,
+          "file_mapped": 0,
+          "slab_reclaimable": 1048,
+          "slab_unreclaimable": 12768,
+          "pgmajfault": 0,
+          "workingset_refault_file": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    ],
+    "containers": [
+      {
+        "name": "wayvia-official-slot-5",
+        "id": "6cc61ca2a144d087a91157126ebadd42c90b64778c20b88a487ba3fd6f9e76af",
+        "running": false,
+        "oom_killed": false,
+        "memory_limit_bytes": 150994944,
+        "memory_swap_limit_bytes": 150994944
+      },
+      {
+        "name": "wayvia-official-slot-4",
+        "id": "eb1bbdaa1b87b352c60fefdf3cfb483f63db21bdbd25a2811a99802cd6091dee",
+        "running": false,
+        "oom_killed": false,
+        "memory_limit_bytes": 150994944,
+        "memory_swap_limit_bytes": 150994944
+      },
+      {
+        "name": "wayvia-official-slot-3",
+        "id": "4914feb66ab35e20451ef009737d190766baa897f7ce63d9628a4e2a97c32ca2",
+        "running": false,
+        "oom_killed": false,
+        "memory_limit_bytes": 150994944,
+        "memory_swap_limit_bytes": 150994944
+      },
+      {
+        "name": "wayvia-official-slot-2",
+        "id": "8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 117440512,
+        "memory_swap_limit_bytes": 117440512
+      },
+      {
+        "name": "wayvia-official-slot-1",
+        "id": "920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 117440512,
+        "memory_swap_limit_bytes": 117440512
+      },
+      {
+        "name": "wayvia-yiyunti-trial-b",
+        "id": "dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 218103808,
+        "memory_swap_limit_bytes": 218103808
+      },
+      {
+        "name": "wayvia-yiyunti-trial-a",
+        "id": "8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit_bytes": 218103808,
+        "memory_swap_limit_bytes": 218103808
+      }
+    ]
+  }
+}

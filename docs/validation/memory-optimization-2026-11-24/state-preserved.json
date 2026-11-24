@@ -1,0 +1,43 @@
+{
+  "before": {
+    "/var/lib/wayvia/control": {
+      "config_sha256": "c3a5271a966289f028e21090ee225658167aa3b79ee4572da063ec717aaf5a45",
+      "subscriptions_count": 7,
+      "devices_count": 5,
+      "subscriptions_sha256": "5e4ac3a5f1445d437b1bda95dc153e98d1ad288f8afa07bac64bbae1da5ad9f2",
+      "devices_sha256": "5772e8c4c52732d716bfc01a68a4db41d33e1b733c1fa4d4519f1a56ad1f27ef",
+      "publications_sha256": "ecf92fe7b8c385ec16e32698993c43cbb7f328888385476571560aea6f101f2c",
+      "secrets_sha256": "2cea14405ed6367578d1b0a2a4799c951e0595bc31d27a102797d438ffa5fd79"
+    },
+    "/var/lib/wayvia-provider": {
+      "config_sha256": "78c0a7fd72c9e3690573e63b9a8e598b4539c69ebae65b59ea4d0f7d59c47844",
+      "subscriptions_count": 2,
+      "devices_count": 2,
+      "subscriptions_sha256": "138a82b59ec70c5b0ee85f93a72c7fdad028d90167c414b190bcfec20e43f015",
+      "devices_sha256": "468b71b1e00eb2c2c6d2148ee7c073b3525e7fad1bad811a08da77e4b5ea8c4d",
+      "publications_sha256": "7d129c24b61fb8eeb091e6cb8dac188880f817b8b2af9108c443c1e97fcb0461",
+      "secrets_sha256": "59be54e01603501c91d28d7907c45f265012c98ca3afa46a321ba75e656580f9"
+    }
+  },
+  "after": {
+    "/var/lib/wayvia/control": {
+      "config_sha256": "c3a5271a966289f028e21090ee225658167aa3b79ee4572da063ec717aaf5a45",
+      "subscriptions_count": 7,
+      "devices_count": 5,
+      "subscriptions_sha256": "5e4ac3a5f1445d437b1bda95dc153e98d1ad288f8afa07bac64bbae1da5ad9f2",
+      "devices_sha256": "5772e8c4c52732d716bfc01a68a4db41d33e1b733c1fa4d4519f1a56ad1f27ef",
+      "publications_sha256": "ecf92fe7b8c385ec16e32698993c43cbb7f328888385476571560aea6f101f2c",
+      "secrets_sha256": "2cea14405ed6367578d1b0a2a4799c951e0595bc31d27a102797d438ffa5fd79"
+    },
+    "/var/lib/wayvia-provider": {
+      "config_sha256": "78c0a7fd72c9e3690573e63b9a8e598b4539c69ebae65b59ea4d0f7d59c47844",
+      "subscriptions_count": 2,
+      "devices_count": 2,
+      "subscriptions_sha256": "138a82b59ec70c5b0ee85f93a72c7fdad028d90167c414b190bcfec20e43f015",
+      "devices_sha256": "468b71b1e00eb2c2c6d2148ee7c073b3525e7fad1bad811a08da77e4b5ea8c4d",
+      "publications_sha256": "7d129c24b61fb8eeb091e6cb8dac188880f817b8b2af9108c443c1e97fcb0461",
+      "secrets_sha256": "59be54e01603501c91d28d7907c45f265012c98ca3afa46a321ba75e656580f9"
+    }
+  },
+  "unchanged": true
+}

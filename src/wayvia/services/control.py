@@ -127,17 +127,7 @@ class ControlService:
     def collect_usage(self):
         from wayvia.services.usage import UsageStore
 
-        store = UsageStore(self.db)
-        try:
-            if self.dataplane.simulated:
-                raise WayviaError("USAGE_SIMULATED", "Simulation cannot observe real device usage")
-            sample = self.dataplane.usage()
-            store.record(sample)
-        except (WayviaError, OSError, ValueError) as exc:
-            code = exc.code if isinstance(exc, WayviaError) else "USAGE_COLLECTION_FAILED"
-            store.failure(code)
-            return {"status": "unavailable", "code": code}
-        return {"status": "observed", "observed_at": sample["observed_at"]}
+        return UsageStore(self.db).collect(self.dataplane)
 
     def device(self, device_id: str) -> dict:
         with self.db.connect() as connection:
@@ -293,7 +283,13 @@ class ControlService:
                 "Confirm both roles and explicitly publish a configuration before exporting",
                 exit_code=ExitCode.RUNTIME,
             )
-        config = WayviaConfig.model_validate_json(row["config_json"])
+        # The common case already has the exact publication loaded. Compare its
+        # content as well as its revision so corrupt records still fail closed.
+        config = (
+            self.config
+            if row["config_json"] == self.config.model_dump_json()
+            else WayviaConfig.model_validate_json(row["config_json"])
+        )
         if config.revision != row["revision"]:
             raise WayviaError(
                 "publication_corrupt",

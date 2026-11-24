@@ -73,6 +73,22 @@ def test_unpublished_production_profile_and_subscription_are_rejected(tmp_path, 
             operation()
 
 
+def test_matching_publication_reuses_rules_but_still_checks_stored_content(tmp_path, config):
+    service = ControlService(tmp_path, config, dataplane=ObservedDataplane(config))
+    service.publish([confirmation(config, "exit")])
+    assert service._published_config() is config
+    changed = config.model_dump()
+    changed["entry"]["endpoint"] = "tampered.example:443"
+    with service.db.connect() as connection:
+        connection.execute(
+            "UPDATE config_publications SET config_json=? WHERE revision=?",
+            (WayviaConfig.model_validate(changed).model_dump_json(), config.revision),
+        )
+    with pytest.raises(WayviaError) as error:
+        service._published_config()
+    assert error.value.code == "publication_corrupt"
+
+
 def test_publication_persists_confirmed_snapshot_across_failed_change_and_restart(tmp_path, config):
     dataplane = ObservedDataplane(config)
     service = ControlService(tmp_path, config, dataplane=dataplane)

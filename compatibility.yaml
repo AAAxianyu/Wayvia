@@ -1,4 +1,27 @@
 schema_version: 1
+memory_optimization_2026_11_24:
+  branch: codex/domestic-provider
+  baseline_commit: b31dbed
+  python: "3.12.3"
+  pyyaml: "6.0.3 with libyaml"
+  tun_mihomo: "1.19.32"
+  software_tests: 657
+  demo: passed_simulated
+  config_checks: 11
+  isolated_lab: passed
+  isolated_full_rules: 117709
+  isolated_profile_peak_rss_mib: {before: 240.9, after: 104.3}
+  isolated_usage_loop_pss_mib: {before: 78.3, after: 36.3}
+  production_host: "8.136.0.78"
+  production_mem_available_mib: {before: 371.5, after: 550.2}
+  production_three_python_services_pss_mib: {before: 404.4, after: 232.9}
+  unchanged_subscription_records: 9
+  unchanged_existing_profile_documents: 5
+  retained_node_choices: 77
+  external_global_tun_rechecks: 6
+  production_memory_scope: snapshots_after_same_five_subscription_downloads_not_capacity_guarantee
+  acceptance: deployed_minimal_patch_to_both_ali_installs_normal_ipv4_paths_verified
+  evidence: docs/validation/memory-optimization-2026-11-24/README.md
 official_catalog_2026_11_23:
   official_openwrt_client: "7.3.1"
   tun_mihomo: "1.19.32"

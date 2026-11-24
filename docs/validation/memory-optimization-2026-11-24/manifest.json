@@ -1,0 +1,62 @@
+[
+  {
+    "destination": "/opt/wayvia/.venv/lib/python3.12/site-packages/wayvia/cli.py",
+    "source": "root-after/wayvia/cli.py",
+    "before_sha256": "9ac7a68351b19dca45f45749c11cc4aa2e5ce0b11b2b32535f8a975647b312a3",
+    "after_sha256": "3dd5f0a4ffd734580708cc8573ca2205886334a0b71d2eba35e017c7bc92a141"
+  },
+  {
+    "destination": "/opt/wayvia/.venv/lib/python3.12/site-packages/wayvia/config/__init__.py",
+    "source": "root-after/wayvia/config/__init__.py",
+    "before_sha256": "d18f8a578f900b7af49911dfd0fdfcdfec00185e0e52ff46d1200c68353b838d",
+    "after_sha256": "74cca2b08257265e520be490ef618445eef14c0ec00cc864ff683aa78387920c"
+  },
+  {
+    "destination": "/opt/wayvia/.venv/lib/python3.12/site-packages/wayvia/render/__init__.py",
+    "source": "root-after/wayvia/render/__init__.py",
+    "before_sha256": "40e569037d0854d9e19c492ee9613313e07fb5485e4bf1914d6bf46edde707d9",
+    "after_sha256": "66b9749c8621c79c477765899b770de7d779e990ec365131be249e9b911a1670"
+  },
+  {
+    "destination": "/opt/wayvia/.venv/lib/python3.12/site-packages/wayvia/services/control.py",
+    "source": "root-after/wayvia/services/control.py",
+    "before_sha256": "de1b3f08f5afe4118c8a2465bdcd7fdff8ac1d2f2d9e9fc5f4ed5fcf34b8cb28",
+    "after_sha256": "4d1f739ed79026343d6da1a8d15bf4a8b8b85d1db7ee1a04009912645fa6e08a"
+  },
+  {
+    "destination": "/opt/wayvia/.venv/lib/python3.12/site-packages/wayvia/services/usage.py",
+    "source": "root-after/wayvia/services/usage.py",
+    "before_sha256": "83245b3fbe5eb3df60b7ca99a53f2e67c1d161f0e986beac91c2a8ebbfda2e32",
+    "after_sha256": "fb0a8a1fc4baabdafc8ccad83114a61c3c14f1fc22fb0bfeb64ae6a4167efdf3"
+  },
+  {
+    "destination": "/opt/wayvia-provider/.venv/lib/python3.12/site-packages/wayvia/cli.py",
+    "source": "provider-after/wayvia/cli.py",
+    "before_sha256": "88ee893c11118e5e784667f72fa06930287c4a285dcd012c075f3d8f6c2d3aff",
+    "after_sha256": "ba3e7d2e2816325b759edc81d18e375b483387bf15ac59e4cf9855e27cb4296d"
+  },
+  {
+    "destination": "/opt/wayvia-provider/.venv/lib/python3.12/site-packages/wayvia/config/__init__.py",
+    "source": "provider-after/wayvia/config/__init__.py",
+    "before_sha256": "31e42b17f0e2efc69ebe8db9f02853ced453fd5374bbf01a698ce2bf5e16c877",
+    "after_sha256": "3b39e7bb9417222f786a10e5e13b6e74d964c107e803ee4a4f6868acc99bce9c"
+  },
+  {
+    "destination": "/opt/wayvia-provider/.venv/lib/python3.12/site-packages/wayvia/render/__init__.py",
+    "source": "provider-after/wayvia/render/__init__.py",
+    "before_sha256": "89413d35f8b306a3d6e1221c6188d474ce3cadce49c5feec0f86d92242f55bf9",
+    "after_sha256": "2478d0c2e0afa7566e2e1b824e7c2e9a3bda1d5708b47923bd204336f3ecf98f"
+  },
+  {
+    "destination": "/opt/wayvia-provider/.venv/lib/python3.12/site-packages/wayvia/services/control.py",
+    "source": "provider-after/wayvia/services/control.py",
+    "before_sha256": "5bb88259ab7abb66f0553a1c929dede4e0b841b3ef884053eae41fee7c34a478",
+    "after_sha256": "fc794cb1c74f89f199a2db192e2afd2dc6db986ded3135c4b7632e53c7a6265d"
+  },
+  {
+    "destination": "/opt/wayvia-provider/.venv/lib/python3.12/site-packages/wayvia/services/usage.py",
+    "source": "provider-after/wayvia/services/usage.py",
+    "before_sha256": "83245b3fbe5eb3df60b7ca99a53f2e67c1d161f0e986beac91c2a8ebbfda2e32",
+    "after_sha256": "fb0a8a1fc4baabdafc8ccad83114a61c3c14f1fc22fb0bfeb64ae6a4167efdf3"
+  }
+]

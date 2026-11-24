@@ -1,0 +1,197 @@
+{
+  "scope": "disposable Linux aarch64 container; network disabled; memory=512MiB; pids=48",
+  "baseline_commit": "b31dbed",
+  "python": "3.12.3",
+  "pyyaml": "6.0.3 libyaml enabled",
+  "fixture": "117709 rule items; synthetic account; 9207817-byte Mihomo profile",
+  "notes": [
+    "Each variant runs identical benchmark script in independent fresh processes.",
+    "Profile load includes initial issue validation/render. Report profile scenario peak separately from semantic parsing scenario.",
+    "Usage loop body is extracted unchanged from CLI AST because the locked lab image lacks Typer. Full CLI separately covered by regression test.",
+    "Concurrent unrelated check/lab tasks ran on the development host; duration samples are not a CPU throughput comparison."
+  ],
+  "before": [
+    {
+      "stage": "service-loaded",
+      "peak_rss_kib": 233408,
+      "rss_kib": 117896,
+      "pss_kib": 111426,
+      "elapsed_seconds": 3.7194040650501847
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 246504,
+      "rss_kib": 128680,
+      "pss_kib": 122210,
+      "attempt": 0,
+      "elapsed_seconds": 2.3507150209043175,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 246504,
+      "rss_kib": 124600,
+      "pss_kib": 118130,
+      "attempt": 0
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 246680,
+      "rss_kib": 127656,
+      "pss_kib": 121186,
+      "attempt": 1,
+      "elapsed_seconds": 2.505579622928053,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 246680,
+      "rss_kib": 122564,
+      "pss_kib": 116094,
+      "attempt": 1
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 246680,
+      "rss_kib": 127656,
+      "pss_kib": 121186,
+      "attempt": 2,
+      "elapsed_seconds": 2.3039251379668713,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 246680,
+      "rss_kib": 122564,
+      "pss_kib": 116094,
+      "attempt": 2
+    },
+    {
+      "stage": "usage-first-collection",
+      "peak_rss_kib": 88264,
+      "rss_kib": 86636,
+      "pss_kib": 80166,
+      "elapsed_seconds": 0.783215370029211
+    },
+    {
+      "stage": "service-loaded",
+      "peak_rss_kib": 233160,
+      "rss_kib": 117904,
+      "pss_kib": 111434,
+      "elapsed_seconds": 9.361977737164125
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 246264,
+      "rss_kib": 128684,
+      "pss_kib": 122214,
+      "attempt": 0,
+      "elapsed_seconds": 2.971537198172882,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "semantic-digest",
+      "sha256": "3212266740d2fd64cbe3bc873b406a309953745e8cf2b7d546e6bf3d302cf431",
+      "rules": 117712
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 330936,
+      "rss_kib": 322944,
+      "pss_kib": 316474,
+      "attempt": 0
+    }
+  ],
+  "after": [
+    {
+      "stage": "service-loaded",
+      "peak_rss_kib": 105360,
+      "rss_kib": 87716,
+      "pss_kib": 81238,
+      "elapsed_seconds": 2.7576545558404177
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 106768,
+      "rss_kib": 106768,
+      "pss_kib": 100290,
+      "attempt": 0,
+      "elapsed_seconds": 1.6207281691022217,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 106388,
+      "rss_kib": 76196,
+      "pss_kib": 69718,
+      "attempt": 0
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 106768,
+      "rss_kib": 106768,
+      "pss_kib": 100290,
+      "attempt": 1,
+      "elapsed_seconds": 1.6318917879834771,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 106404,
+      "rss_kib": 76196,
+      "pss_kib": 69718,
+      "attempt": 1
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 106768,
+      "rss_kib": 106768,
+      "pss_kib": 100290,
+      "attempt": 2,
+      "elapsed_seconds": 2.4608500201720744,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 106404,
+      "rss_kib": 76196,
+      "pss_kib": 69718,
+      "attempt": 2
+    },
+    {
+      "stage": "usage-first-collection",
+      "peak_rss_kib": 85548,
+      "rss_kib": 43652,
+      "pss_kib": 37174,
+      "elapsed_seconds": 1.6093706169631332
+    },
+    {
+      "stage": "service-loaded",
+      "peak_rss_kib": 106048,
+      "rss_kib": 88652,
+      "pss_kib": 81017,
+      "elapsed_seconds": 3.8365571130998433
+    },
+    {
+      "stage": "subscription-generated",
+      "peak_rss_kib": 106768,
+      "rss_kib": 106768,
+      "pss_kib": 97752,
+      "attempt": 0,
+      "elapsed_seconds": 1.5476230930071324,
+      "profile_bytes": 9207817
+    },
+    {
+      "stage": "semantic-digest",
+      "sha256": "3212266740d2fd64cbe3bc873b406a309953745e8cf2b7d546e6bf3d302cf431",
+      "rules": 117712
+    },
+    {
+      "stage": "response-released",
+      "peak_rss_kib": 308460,
+      "rss_kib": 300576,
+      "pss_kib": 292961,
+      "attempt": 0
+    }
+  ]
+}

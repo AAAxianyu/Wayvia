@@ -28,7 +28,7 @@ def normalize_domain(value: str) -> str:
     return _normalized_domain(value)
 
 
-@lru_cache(maxsize=131072)
+@lru_cache(maxsize=4096)
 def _normalized_domain(value: str) -> str:
     value = value.rstrip(".").lower()
     if value.startswith("*."):

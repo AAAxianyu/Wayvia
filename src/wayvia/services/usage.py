@@ -3,6 +3,7 @@
 import json
 import time
 
+from wayvia.errors import WayviaError
 from wayvia.services import usage_history
 
 FRESH_SECONDS = 20
@@ -11,6 +12,18 @@ FRESH_SECONDS = 20
 class UsageStore:
     def __init__(self, db):
         self.db = db
+
+    def collect(self, dataplane):
+        try:
+            if dataplane.simulated:
+                raise WayviaError("USAGE_SIMULATED", "Simulation cannot observe real device usage")
+            sample = dataplane.usage()
+            self.record(sample)
+        except (WayviaError, OSError, ValueError) as exc:
+            code = exc.code if isinstance(exc, WayviaError) else "USAGE_COLLECTION_FAILED"
+            self.failure(code)
+            return {"status": "unavailable", "code": code}
+        return {"status": "observed", "observed_at": sample["observed_at"]}
 
     @staticmethod
     def _state(connection):

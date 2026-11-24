@@ -1,0 +1,87 @@
+{
+  "before": [
+    {
+      "subscription": "original-lty-phone",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "7e7579c0558f6bd349face3b14e2f20c7ddc9b4e2887d44d5c21fd82d77f3663",
+      "elapsed_seconds": 11.836
+    },
+    {
+      "subscription": "original-lty-computer",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "1c67b4c258b2e946be7a7a428b355d863353c9c4581cd9777aca97f3a4ecb320",
+      "elapsed_seconds": 9.962
+    },
+    {
+      "subscription": "original-jxy",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "f8539d962a618c5ae3b0ba2b25999ceca4d8e641f6cedc1f8e6b419ad430ee4f",
+      "elapsed_seconds": 12.208
+    },
+    {
+      "subscription": "personal-phone",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "8d0aeb93e70a78814e654c98641dde98bd09bf741c675405c36c151a002c26eb",
+      "elapsed_seconds": 18.138
+    },
+    {
+      "subscription": "personal-computer",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "a400ab313f13aba5533e199622ad75aa4972790d390c5a878437f102e638cf13",
+      "elapsed_seconds": 15.752
+    }
+  ],
+  "after": [
+    {
+      "subscription": "original-lty-phone",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "7e7579c0558f6bd349face3b14e2f20c7ddc9b4e2887d44d5c21fd82d77f3663",
+      "elapsed_seconds": 13.85
+    },
+    {
+      "subscription": "original-lty-computer",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "1c67b4c258b2e946be7a7a428b355d863353c9c4581cd9777aca97f3a4ecb320",
+      "elapsed_seconds": 11.01
+    },
+    {
+      "subscription": "original-jxy",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "f8539d962a618c5ae3b0ba2b25999ceca4d8e641f6cedc1f8e6b419ad430ee4f",
+      "elapsed_seconds": 10.907
+    },
+    {
+      "subscription": "personal-phone",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "8d0aeb93e70a78814e654c98641dde98bd09bf741c675405c36c151a002c26eb",
+      "elapsed_seconds": 11.521
+    },
+    {
+      "subscription": "personal-computer",
+      "status": 200,
+      "routes": 77,
+      "rules": 117713,
+      "semantic_sha256": "a400ab313f13aba5533e199622ad75aa4972790d390c5a878437f102e638cf13",
+      "elapsed_seconds": 10.113
+    }
+  ],
+  "all_five_semantically_identical": true
+}

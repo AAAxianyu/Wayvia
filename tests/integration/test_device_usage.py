@@ -1,7 +1,9 @@
 import json
+import weakref
 
 import pytest
 from fastapi.testclient import TestClient
+from typer.testing import CliRunner
 
 from wayvia.api import create_app
 from wayvia.config import WayviaConfig, example_config
@@ -112,3 +114,26 @@ def test_failure_and_simulation_never_report_offline(control):
     assert store.device(device, now=101)["total_bytes"] == 300
     assert control.collect_usage()["status"] == "unavailable"
     assert "password" not in json.dumps(control.devices())
+
+
+def test_usage_cli_releases_rules_before_collecting(tmp_path, monkeypatch):
+    from wayvia import cli
+
+    config_refs = []
+
+    class ObservedDataplane(SimulatedDataplane):
+        simulated = False
+
+        def usage(self):
+            assert config_refs[0]() is None
+            return sample()
+
+    def service(ctx):
+        config = WayviaConfig.model_validate(example_config())
+        config_refs.append(weakref.ref(config))
+        return ControlService(tmp_path, config, dataplane=ObservedDataplane())
+
+    monkeypatch.setattr(cli, "service", service)
+    result = CliRunner().invoke(cli.app, ["usage-collect", "--once"])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.output)["status"] == "observed"
