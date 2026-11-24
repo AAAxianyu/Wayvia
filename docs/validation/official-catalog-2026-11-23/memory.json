@@ -1,0 +1,1644 @@
+{
+  "observed_utc": "2026-11-24T07:10:06Z",
+  "display_timezone": "America/Los_Angeles",
+  "source": "Read-only /proc/*/smaps_rollup, /proc/meminfo, cgroup v2, docker inspect",
+  "meminfo_kib": {
+    "MemTotal": 1651804,
+    "MemFree": 138708,
+    "MemAvailable": 386320,
+    "Buffers": 11408,
+    "Cached": 366920,
+    "SwapCached": 0,
+    "Active(anon)": 473056,
+    "Inactive(anon)": 468824,
+    "Active(file)": 206924,
+    "Inactive(file)": 159428,
+    "Unevictable": 28844,
+    "Mlocked": 27308,
+    "SwapTotal": 0,
+    "SwapFree": 0,
+    "AnonPages": 958880,
+    "Mapped": 133504,
+    "Shmem": 3216,
+    "Slab": 93780,
+    "SReclaimable": 22776,
+    "SUnreclaim": 71004,
+    "KernelStack": 6512,
+    "PageTables": 10776,
+    "Percpu": 1488
+  },
+  "crash_reserved_bytes": 268435456,
+  "crash_kernel_loaded": true,
+  "pss_total_kib": 1092432,
+  "service_groups": [
+    {
+      "service": "/system.slice/wayvia-api.service",
+      "pss_kib": 183354,
+      "cgroup_current_bytes": 188362752,
+      "cgroup_peak_bytes": 282165248,
+      "accounted": {
+        "anon": 187461632,
+        "file": 57344,
+        "kernel": 843776,
+        "kernel_stack": 16384,
+        "pagetables": 528384,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 57344,
+        "slab_reclaimable": 179128,
+        "slab_unreclaimable": 108368,
+        "pgmajfault": 10,
+        "workingset_refault_file": 3254
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-provider-subscriptions.service",
+      "pss_kib": 129244,
+      "cgroup_current_bytes": 133206016,
+      "cgroup_peak_bytes": 275619840,
+      "accounted": {
+        "anon": 132079616,
+        "file": 69632,
+        "kernel": 1056768,
+        "kernel_stack": 16384,
+        "pagetables": 491520,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 69632,
+        "slab_reclaimable": 433720,
+        "slab_unreclaimable": 104816,
+        "pgmajfault": 9,
+        "workingset_refault_file": 42
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-provider.service",
+      "pss_kib": 110718,
+      "cgroup_current_bytes": 127643648,
+      "cgroup_peak_bytes": 169054208,
+      "accounted": {
+        "anon": 106610688,
+        "file": 19337216,
+        "kernel": 1695744,
+        "kernel_stack": 278528,
+        "pagetables": 589824,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 6881280,
+        "slab_reclaimable": 381992,
+        "slab_unreclaimable": 428472,
+        "pgmajfault": 1476,
+        "workingset_refault_file": 748864
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-usage.service",
+      "pss_kib": 84573,
+      "cgroup_current_bytes": 86921216,
+      "cgroup_peak_bytes": 94228480,
+      "accounted": {
+        "anon": 85979136,
+        "file": 503808,
+        "kernel": 438272,
+        "kernel_stack": 0,
+        "pagetables": 270336,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 253952,
+        "slab_reclaimable": 66112,
+        "slab_unreclaimable": 79696,
+        "pgmajfault": 104,
+        "workingset_refault_file": 14184
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/docker-wayvia-yiyunti-trial-b.scope",
+      "pss_kib": 48370,
+      "cgroup_current_bytes": 65617920,
+      "cgroup_peak_bytes": 98504704,
+      "accounted": {
+        "anon": 40390656,
+        "file": 22413312,
+        "kernel": 1658880,
+        "kernel_stack": 147456,
+        "pagetables": 315392,
+        "sock": 1155072,
+        "shmem": 0,
+        "file_mapped": 9658368,
+        "slab_reclaimable": 155496,
+        "slab_unreclaimable": 1010080,
+        "pgmajfault": 1190,
+        "workingset_refault_file": 464378
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-carrier.service",
+      "pss_kib": 47960,
+      "cgroup_current_bytes": 57585664,
+      "cgroup_peak_bytes": 128798720,
+      "accounted": {
+        "anon": 27922432,
+        "file": 28426240,
+        "kernel": 1236992,
+        "kernel_stack": 262144,
+        "pagetables": 425984,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 21188608,
+        "slab_reclaimable": 239248,
+        "slab_unreclaimable": 286752,
+        "pgmajfault": 1134,
+        "workingset_refault_file": 698759
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/docker.service",
+      "pss_kib": 40529,
+      "cgroup_current_bytes": 73818112,
+      "cgroup_peak_bytes": 123457536,
+      "accounted": {
+        "anon": 25337856,
+        "file": 45682688,
+        "kernel": 2797568,
+        "kernel_stack": 393216,
+        "pagetables": 520192,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 16064512,
+        "slab_reclaimable": 784240,
+        "slab_unreclaimable": 1069712,
+        "pgmajfault": 704,
+        "workingset_refault_file": 475834
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-agent.service",
+      "pss_kib": 38717,
+      "cgroup_current_bytes": 40001536,
+      "cgroup_peak_bytes": 60006400,
+      "accounted": {
+        "anon": 36204544,
+        "file": 3293184,
+        "kernel": 503808,
+        "kernel_stack": 0,
+        "pagetables": 258048,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 3121152,
+        "slab_reclaimable": 150384,
+        "slab_unreclaimable": 83040,
+        "pgmajfault": 407,
+        "workingset_refault_file": 186700
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/containerd.service",
+      "pss_kib": 37832,
+      "cgroup_current_bytes": 42037248,
+      "cgroup_peak_bytes": 76746752,
+      "accounted": {
+        "anon": 32010240,
+        "file": 7245824,
+        "kernel": 2781184,
+        "kernel_stack": 851968,
+        "pagetables": 741376,
+        "sock": 0,
+        "shmem": 282624,
+        "file_mapped": 6696960,
+        "slab_reclaimable": 225944,
+        "slab_unreclaimable": 885272,
+        "pgmajfault": 5071,
+        "workingset_refault_file": 158545
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/docker-wayvia-official-slot-1.scope",
+      "pss_kib": 33773,
+      "cgroup_current_bytes": 33845248,
+      "cgroup_peak_bytes": 67117056,
+      "accounted": {
+        "anon": 32985088,
+        "file": 16384,
+        "kernel": 835584,
+        "kernel_stack": 147456,
+        "pagetables": 327680,
+        "sock": 8192,
+        "shmem": 0,
+        "file_mapped": 16384,
+        "slab_reclaimable": 62696,
+        "slab_unreclaimable": 270280,
+        "pgmajfault": 52,
+        "workingset_refault_file": 611
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/docker-wayvia-official-slot-2.scope",
+      "pss_kib": 32837,
+      "cgroup_current_bytes": 33001472,
+      "cgroup_peak_bytes": 90009600,
+      "accounted": {
+        "anon": 32026624,
+        "file": 180224,
+        "kernel": 790528,
+        "kernel_stack": 131072,
+        "pagetables": 311296,
+        "sock": 4096,
+        "shmem": 0,
+        "file_mapped": 180224,
+        "slab_reclaimable": 61856,
+        "slab_unreclaimable": 252896,
+        "pgmajfault": 86,
+        "workingset_refault_file": 2638
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/docker-wayvia-yiyunti-trial-a.scope",
+      "pss_kib": 31766,
+      "cgroup_current_bytes": 36028416,
+      "cgroup_peak_bytes": 114257920,
+      "accounted": {
+        "anon": 30785536,
+        "file": 4227072,
+        "kernel": 1011712,
+        "kernel_stack": 131072,
+        "pagetables": 307200,
+        "sock": 4096,
+        "shmem": 0,
+        "file_mapped": 4227072,
+        "slab_reclaimable": 290528,
+        "slab_unreclaimable": 252424,
+        "pgmajfault": 186,
+        "workingset_refault_file": 36668
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/multipathd.service",
+      "pss_kib": 22923,
+      "cgroup_current_bytes": 22659072,
+      "cgroup_peak_bytes": 22884352,
+      "accounted": {
+        "anon": 18976768,
+        "file": 3297280,
+        "kernel": 385024,
+        "kernel_stack": 98304,
+        "pagetables": 110592,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 3293184,
+        "slab_reclaimable": 24544,
+        "slab_unreclaimable": 137608,
+        "pgmajfault": 10,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-upstream-sg.service",
+      "pss_kib": 20633,
+      "cgroup_current_bytes": 31416320,
+      "cgroup_peak_bytes": 87638016,
+      "accounted": {
+        "anon": 17571840,
+        "file": 13017088,
+        "kernel": 827392,
+        "kernel_stack": 114688,
+        "pagetables": 372736,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 6557696,
+        "slab_reclaimable": 74984,
+        "slab_unreclaimable": 253120,
+        "pgmajfault": 949,
+        "workingset_refault_file": 213624
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-ingress.service",
+      "pss_kib": 18981,
+      "cgroup_current_bytes": 24616960,
+      "cgroup_peak_bytes": 87261184,
+      "accounted": {
+        "anon": 13225984,
+        "file": 10600448,
+        "kernel": 790528,
+        "kernel_stack": 114688,
+        "pagetables": 348160,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 7905280,
+        "slab_reclaimable": 167280,
+        "slab_unreclaimable": 148928,
+        "pgmajfault": 1222,
+        "workingset_refault_file": 322023
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/aegis",
+      "pss_kib": 18230,
+      "cgroup_current_bytes": 16736256,
+      "cgroup_peak_bytes": 27992064,
+      "accounted": {
+        "anon": 13234176,
+        "file": 3170304,
+        "kernel": 331776,
+        "kernel_stack": 81920,
+        "pagetables": 69632,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 2392064,
+        "slab_reclaimable": 99808,
+        "slab_unreclaimable": 76600,
+        "pgmajfault": 1086,
+        "workingset_refault_file": 21048
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/user.slice/user-0.slice/session-12.scope",
+      "pss_kib": 15233,
+      "cgroup_current_bytes": 56053760,
+      "cgroup_peak_bytes": 65761280,
+      "accounted": {
+        "anon": 6782976,
+        "file": 47415296,
+        "kernel": 1744896,
+        "kernel_stack": 16384,
+        "pagetables": 77824,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 131072,
+        "slab_reclaimable": 1583536,
+        "slab_unreclaimable": 42184,
+        "pgmajfault": 67,
+        "workingset_refault_file": 871
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/tuned.service",
+      "pss_kib": 14695,
+      "cgroup_current_bytes": 15069184,
+      "cgroup_peak_bytes": 17338368,
+      "accounted": {
+        "anon": 14471168,
+        "file": 180224,
+        "kernel": 417792,
+        "kernel_stack": 49152,
+        "pagetables": 143360,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 151552,
+        "slab_reclaimable": 90608,
+        "slab_unreclaimable": 121160,
+        "pgmajfault": 34,
+        "workingset_refault_file": 38
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/aegisMonitor",
+      "pss_kib": 14404,
+      "cgroup_current_bytes": 28098560,
+      "cgroup_peak_bytes": 71012352,
+      "accounted": {
+        "anon": 7557120,
+        "file": 4538368,
+        "kernel": 16003072,
+        "kernel_stack": 475136,
+        "pagetables": 110592,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 3211264,
+        "slab_reclaimable": 2316656,
+        "slab_unreclaimable": 1265232,
+        "pgmajfault": 1016,
+        "workingset_refault_file": 261115
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-route-pool.service",
+      "pss_kib": 13575,
+      "cgroup_current_bytes": 13963264,
+      "cgroup_peak_bytes": 28479488,
+      "accounted": {
+        "anon": 13733888,
+        "file": 0,
+        "kernel": 229376,
+        "kernel_stack": 16384,
+        "pagetables": 118784,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 10760,
+        "slab_unreclaimable": 75176,
+        "pgmajfault": 35,
+        "workingset_refault_file": 58
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/nginx.service",
+      "pss_kib": 11312,
+      "cgroup_current_bytes": 11419648,
+      "cgroup_peak_bytes": 27811840,
+      "accounted": {
+        "anon": 9478144,
+        "file": 1228800,
+        "kernel": 708608,
+        "kernel_stack": 49152,
+        "pagetables": 241664,
+        "sock": 4096,
+        "shmem": 36864,
+        "file_mapped": 1175552,
+        "slab_reclaimable": 111272,
+        "slab_unreclaimable": 279072,
+        "pgmajfault": 981,
+        "workingset_refault_file": 12215
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-bridge.service",
+      "pss_kib": 11057,
+      "cgroup_current_bytes": 9596928,
+      "cgroup_peak_bytes": 23068672,
+      "accounted": {
+        "anon": 8622080,
+        "file": 344064,
+        "kernel": 626688,
+        "kernel_stack": 114688,
+        "pagetables": 348160,
+        "sock": 4096,
+        "shmem": 0,
+        "file_mapped": 200704,
+        "slab_reclaimable": 9664,
+        "slab_unreclaimable": 144392,
+        "pgmajfault": 42,
+        "workingset_refault_file": 60
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/networkd-dispatcher.service",
+      "pss_kib": 10519,
+      "cgroup_current_bytes": 10813440,
+      "cgroup_peak_bytes": 22446080,
+      "accounted": {
+        "anon": 10592256,
+        "file": 0,
+        "kernel": 221184,
+        "kernel_stack": 0,
+        "pagetables": 98304,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 49584,
+        "slab_unreclaimable": 64896,
+        "pgmajfault": 49,
+        "workingset_refault_file": 1156
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/aliyun.service",
+      "pss_kib": 10276,
+      "cgroup_current_bytes": 16113664,
+      "cgroup_peak_bytes": 366497792,
+      "accounted": {
+        "anon": 4419584,
+        "file": 10698752,
+        "kernel": 995328,
+        "kernel_stack": 131072,
+        "pagetables": 86016,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 9261056,
+        "slab_reclaimable": 642384,
+        "slab_unreclaimable": 121512,
+        "pgmajfault": 8216,
+        "workingset_refault_file": 2420691
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/unattended-upgrades.service",
+      "pss_kib": 9693,
+      "cgroup_current_bytes": 9936896,
+      "cgroup_peak_bytes": 10649600,
+      "accounted": {
+        "anon": 9682944,
+        "file": 0,
+        "kernel": 253952,
+        "kernel_stack": 16384,
+        "pagetables": 118784,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 23632,
+        "slab_unreclaimable": 86336,
+        "pgmajfault": 3,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-upstream-legacy.service",
+      "pss_kib": 9684,
+      "cgroup_current_bytes": 9351168,
+      "cgroup_peak_bytes": 24817664,
+      "accounted": {
+        "anon": 8724480,
+        "file": 0,
+        "kernel": 626688,
+        "kernel_stack": 114688,
+        "pagetables": 352256,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 7000,
+        "slab_unreclaimable": 142336,
+        "pgmajfault": 27,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-upstream-jp.service",
+      "pss_kib": 9357,
+      "cgroup_current_bytes": 9048064,
+      "cgroup_peak_bytes": 33099776,
+      "accounted": {
+        "anon": 8413184,
+        "file": 8192,
+        "kernel": 626688,
+        "kernel_stack": 114688,
+        "pagetables": 344064,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 8192,
+        "slab_reclaimable": 14088,
+        "slab_unreclaimable": 145256,
+        "pgmajfault": 10,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/systemd-journald.service",
+      "pss_kib": 8073,
+      "cgroup_current_bytes": 8437760,
+      "cgroup_peak_bytes": 8945664,
+      "accounted": {
+        "anon": 1380352,
+        "file": 6438912,
+        "kernel": 618496,
+        "kernel_stack": 0,
+        "pagetables": 102400,
+        "sock": 0,
+        "shmem": 155648,
+        "file_mapped": 5722112,
+        "slab_reclaimable": 284512,
+        "slab_unreclaimable": 146152,
+        "pgmajfault": 1316,
+        "workingset_refault_file": 11945
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-legacy-selector.service",
+      "pss_kib": 7535,
+      "cgroup_current_bytes": 8622080,
+      "cgroup_peak_bytes": 14671872,
+      "accounted": {
+        "anon": 7217152,
+        "file": 1220608,
+        "kernel": 184320,
+        "kernel_stack": 0,
+        "pagetables": 98304,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 745472,
+        "slab_reclaimable": 17744,
+        "slab_unreclaimable": 49928,
+        "pgmajfault": 118,
+        "workingset_refault_file": 3019
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/user.slice/user-0.slice/user@0.service/init.scope",
+      "pss_kib": 7002,
+      "cgroup_current_bytes": 319488,
+      "cgroup_peak_bytes": 1998848,
+      "accounted": {
+        "anon": 73728,
+        "file": 139264,
+        "kernel": 106496,
+        "kernel_stack": 0,
+        "pagetables": 0,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 80544,
+        "slab_unreclaimable": 24592,
+        "pgmajfault": 0,
+        "workingset_refault_file": 1
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/init.scope",
+      "pss_kib": 6322,
+      "cgroup_current_bytes": 11661312,
+      "cgroup_peak_bytes": 28643328,
+      "accounted": {
+        "anon": 4681728,
+        "file": 4546560,
+        "kernel": 2433024,
+        "kernel_stack": 655360,
+        "pagetables": 4096,
+        "sock": 0,
+        "shmem": 155648,
+        "file_mapped": 2723840,
+        "slab_reclaimable": 599960,
+        "slab_unreclaimable": 1101864,
+        "pgmajfault": 686,
+        "workingset_refault_file": 10358
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/udisks2.service",
+      "pss_kib": 3388,
+      "cgroup_current_bytes": 4833280,
+      "cgroup_peak_bytes": 9654272,
+      "accounted": {
+        "anon": 2174976,
+        "file": 2117632,
+        "kernel": 540672,
+        "kernel_stack": 81920,
+        "pagetables": 143360,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 2117632,
+        "slab_reclaimable": 99200,
+        "slab_unreclaimable": 201680,
+        "pgmajfault": 265,
+        "workingset_refault_file": 3217
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-vpn-client.service",
+      "pss_kib": 3272,
+      "cgroup_current_bytes": 2134016,
+      "cgroup_peak_bytes": 7122944,
+      "accounted": {
+        "anon": 1658880,
+        "file": 245760,
+        "kernel": 229376,
+        "kernel_stack": 0,
+        "pagetables": 77824,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 245760,
+        "slab_reclaimable": 32968,
+        "slab_unreclaimable": 106336,
+        "pgmajfault": 100,
+        "workingset_refault_file": 11938
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/ModemManager.service",
+      "pss_kib": 3009,
+      "cgroup_current_bytes": 2916352,
+      "cgroup_peak_bytes": 9035776,
+      "accounted": {
+        "anon": 2121728,
+        "file": 249856,
+        "kernel": 544768,
+        "kernel_stack": 49152,
+        "pagetables": 122880,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 192512,
+        "slab_reclaimable": 132560,
+        "slab_unreclaimable": 218624,
+        "pgmajfault": 91,
+        "workingset_refault_file": 680
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/systemd-resolved.service",
+      "pss_kib": 2938,
+      "cgroup_current_bytes": 3268608,
+      "cgroup_peak_bytes": 8556544,
+      "accounted": {
+        "anon": 2281472,
+        "file": 520192,
+        "kernel": 462848,
+        "kernel_stack": 0,
+        "pagetables": 81920,
+        "sock": 4096,
+        "shmem": 8192,
+        "file_mapped": 512000,
+        "slab_reclaimable": 65024,
+        "slab_unreclaimable": 180680,
+        "pgmajfault": 86,
+        "workingset_refault_file": 981
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/systemd-udevd.service/udev",
+      "pss_kib": 2325,
+      "cgroup_current_bytes": 0,
+      "cgroup_peak_bytes": 0,
+      "accounted": {},
+      "events": {}
+    },
+    {
+      "service": "/system.slice/rsyslog.service",
+      "pss_kib": 2153,
+      "cgroup_current_bytes": 2478080,
+      "cgroup_peak_bytes": 5398528,
+      "accounted": {
+        "anon": 1830912,
+        "file": 303104,
+        "kernel": 344064,
+        "kernel_stack": 49152,
+        "pagetables": 86016,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 204800,
+        "slab_reclaimable": 29376,
+        "slab_unreclaimable": 109928,
+        "pgmajfault": 208,
+        "workingset_refault_file": 4525
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/systemd-logind.service",
+      "pss_kib": 2069,
+      "cgroup_current_bytes": 1843200,
+      "cgroup_peak_bytes": 2224128,
+      "accounted": {
+        "anon": 1097728,
+        "file": 327680,
+        "kernel": 417792,
+        "kernel_stack": 0,
+        "pagetables": 77824,
+        "sock": 0,
+        "shmem": 20480,
+        "file_mapped": 278528,
+        "slab_reclaimable": 34616,
+        "slab_unreclaimable": 163856,
+        "pgmajfault": 43,
+        "workingset_refault_file": 879
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/polkit.service",
+      "pss_kib": 1733,
+      "cgroup_current_bytes": 1638400,
+      "cgroup_peak_bytes": 3346432,
+      "accounted": {
+        "anon": 942080,
+        "file": 163840,
+        "kernel": 532480,
+        "kernel_stack": 49152,
+        "pagetables": 94208,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 126976,
+        "slab_reclaimable": 36872,
+        "slab_unreclaimable": 205784,
+        "pgmajfault": 126,
+        "workingset_refault_file": 1433
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/aegis.service",
+      "pss_kib": 1718,
+      "cgroup_current_bytes": 5828608,
+      "cgroup_peak_bytes": 27975680,
+      "accounted": {
+        "anon": 3276800,
+        "file": 1499136,
+        "kernel": 1052672,
+        "kernel_stack": 229376,
+        "pagetables": 335872,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 1474560,
+        "slab_reclaimable": 179928,
+        "slab_unreclaimable": 289624,
+        "pgmajfault": 669,
+        "workingset_refault_file": 13627
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/dbus.service",
+      "pss_kib": 1613,
+      "cgroup_current_bytes": 1699840,
+      "cgroup_peak_bytes": 3018752,
+      "accounted": {
+        "anon": 1089536,
+        "file": 434176,
+        "kernel": 176128,
+        "kernel_stack": 0,
+        "pagetables": 65536,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 380928,
+        "slab_reclaimable": 40976,
+        "slab_unreclaimable": 57368,
+        "pgmajfault": 103,
+        "workingset_refault_file": 2410
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/ssh.service",
+      "pss_kib": 1461,
+      "cgroup_current_bytes": 18513920,
+      "cgroup_peak_bytes": 34467840,
+      "accounted": {
+        "anon": 2818048,
+        "file": 14704640,
+        "kernel": 991232,
+        "kernel_stack": 16384,
+        "pagetables": 147456,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 3117056,
+        "slab_reclaimable": 666832,
+        "slab_unreclaimable": 139792,
+        "pgmajfault": 364,
+        "workingset_refault_file": 6037
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/systemd-networkd.service",
+      "pss_kib": 1417,
+      "cgroup_current_bytes": 1757184,
+      "cgroup_peak_bytes": 3928064,
+      "accounted": {
+        "anon": 1290240,
+        "file": 69632,
+        "kernel": 397312,
+        "kernel_stack": 0,
+        "pagetables": 86016,
+        "sock": 0,
+        "shmem": 69632,
+        "file_mapped": 0,
+        "slab_reclaimable": 31384,
+        "slab_unreclaimable": 154720,
+        "pgmajfault": 42,
+        "workingset_refault_file": 780
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/chrony.service",
+      "pss_kib": 1216,
+      "cgroup_current_bytes": 1658880,
+      "cgroup_peak_bytes": 5292032,
+      "accounted": {
+        "anon": 954368,
+        "file": 196608,
+        "kernel": 507904,
+        "kernel_stack": 32768,
+        "pagetables": 131072,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 176128,
+        "slab_reclaimable": 40208,
+        "slab_unreclaimable": 187264,
+        "pgmajfault": 61,
+        "workingset_refault_file": 769
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-route-slot-1-data.service",
+      "pss_kib": 1196,
+      "cgroup_current_bytes": 1568768,
+      "cgroup_peak_bytes": 2576384,
+      "accounted": {
+        "anon": 1126400,
+        "file": 0,
+        "kernel": 442368,
+        "kernel_stack": 98304,
+        "pagetables": 131072,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 14928,
+        "slab_unreclaimable": 156440,
+        "pgmajfault": 0,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-route-slot-2-data.service",
+      "pss_kib": 1073,
+      "cgroup_current_bytes": 1318912,
+      "cgroup_peak_bytes": 1974272,
+      "accounted": {
+        "anon": 999424,
+        "file": 0,
+        "kernel": 319488,
+        "kernel_stack": 49152,
+        "pagetables": 94208,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 14928,
+        "slab_unreclaimable": 116376,
+        "pgmajfault": 0,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-route-slot-2-control.service",
+      "pss_kib": 954,
+      "cgroup_current_bytes": 1077248,
+      "cgroup_peak_bytes": 1630208,
+      "accounted": {
+        "anon": 880640,
+        "file": 0,
+        "kernel": 196608,
+        "kernel_stack": 0,
+        "pagetables": 73728,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 6448,
+        "slab_unreclaimable": 74208,
+        "pgmajfault": 0,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/wayvia-route-slot-1-control.service",
+      "pss_kib": 951,
+      "cgroup_current_bytes": 1089536,
+      "cgroup_peak_bytes": 1671168,
+      "accounted": {
+        "anon": 880640,
+        "file": 0,
+        "kernel": 208896,
+        "kernel_stack": 0,
+        "pagetables": 81920,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 7960,
+        "slab_unreclaimable": 74640,
+        "pgmajfault": 1,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/cron.service",
+      "pss_kib": 429,
+      "cgroup_current_bytes": 626688,
+      "cgroup_peak_bytes": 3964928,
+      "accounted": {
+        "anon": 249856,
+        "file": 245760,
+        "kernel": 131072,
+        "kernel_stack": 0,
+        "pagetables": 61440,
+        "sock": 0,
+        "shmem": 4096,
+        "file_mapped": 28672,
+        "slab_reclaimable": 31128,
+        "slab_unreclaimable": 26304,
+        "pgmajfault": 57,
+        "workingset_refault_file": 416
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/system-getty.slice/getty@tty1.service",
+      "pss_kib": 175,
+      "cgroup_current_bytes": 225280,
+      "cgroup_peak_bytes": 1073152,
+      "accounted": {
+        "anon": 143360,
+        "file": 0,
+        "kernel": 81920,
+        "kernel_stack": 0,
+        "pagetables": 53248,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 4816,
+        "slab_unreclaimable": 14592,
+        "pgmajfault": 1,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "service": "/system.slice/system-serial\\x2dgetty.slice/serial-getty@ttyS0.service",
+      "pss_kib": 165,
+      "cgroup_current_bytes": 208896,
+      "cgroup_peak_bytes": 925696,
+      "accounted": {
+        "anon": 131072,
+        "file": 0,
+        "kernel": 77824,
+        "kernel_stack": 0,
+        "pagetables": 53248,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "slab_reclaimable": 1048,
+        "slab_unreclaimable": 12768,
+        "pgmajfault": 0,
+        "workingset_refault_file": 0
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "containers": [
+    {
+      "name": "wayvia-official-slot-5",
+      "running": false,
+      "oom_killed": false,
+      "memory_limit_bytes": 150994944,
+      "memory_swap_limit_bytes": 150994944
+    },
+    {
+      "name": "wayvia-official-slot-4",
+      "running": false,
+      "oom_killed": false,
+      "memory_limit_bytes": 150994944,
+      "memory_swap_limit_bytes": 150994944
+    },
+    {
+      "name": "wayvia-official-slot-3",
+      "running": false,
+      "oom_killed": false,
+      "memory_limit_bytes": 150994944,
+      "memory_swap_limit_bytes": 150994944
+    },
+    {
+      "name": "wayvia-official-slot-2",
+      "running": true,
+      "oom_killed": false,
+      "memory_limit_bytes": 117440512,
+      "memory_swap_limit_bytes": 117440512
+    },
+    {
+      "name": "wayvia-official-slot-1",
+      "running": true,
+      "oom_killed": false,
+      "memory_limit_bytes": 117440512,
+      "memory_swap_limit_bytes": 117440512
+    },
+    {
+      "name": "wayvia-yiyunti-trial-b",
+      "running": true,
+      "oom_killed": false,
+      "memory_limit_bytes": 218103808,
+      "memory_swap_limit_bytes": 218103808
+    },
+    {
+      "name": "wayvia-yiyunti-trial-a",
+      "running": true,
+      "oom_killed": false,
+      "memory_limit_bytes": 218103808,
+      "memory_swap_limit_bytes": 218103808
+    }
+  ],
+  "rules": {
+    "legacy_config_bytes": 2219681,
+    "provider_config_bytes": 2228372,
+    "shared_rule_section_bytes": 2218141,
+    "shared_rule_section_sha256": "24cd4d79049942030008d8aefee0106b267669823d95948588ffd7784f0d2439",
+    "list_entries_per_config": 117709
+  },
+  "isolated_measurement": {
+    "architecture": "aarch64",
+    "python": "3.12.3",
+    "pyyaml": "6.0.3",
+    "libyaml": true,
+    "network": "none",
+    "container_limit_mib": 512,
+    "note": "Synthetic example addresses with full repository rules. Comparison reduces domestic domain list to two entries and adjusts its synthetic provenance. Values are isolated-process measurements, not production per-request allocations.",
+    "stages": [
+      {
+        "stage": "python-start",
+        "peak_rss_kib": 12408,
+        "rss_kib": 12408,
+        "pss_kib": 9300,
+        "fixture": "small.yaml"
+      },
+      {
+        "stage": "modules-loaded",
+        "peak_rss_kib": 35012,
+        "rss_kib": 35012,
+        "pss_kib": 28650
+      },
+      {
+        "stage": "config-loaded",
+        "peak_rss_kib": 39056,
+        "rss_kib": 38620,
+        "pss_kib": 32168,
+        "file_bytes": 162954,
+        "rules": 7526
+      },
+      {
+        "stage": "rendered",
+        "peak_rss_kib": 40772,
+        "rss_kib": 40772,
+        "pss_kib": 34320,
+        "attempt": 0,
+        "profile_bytes": 247504
+      },
+      {
+        "stage": "render-released",
+        "peak_rss_kib": 40640,
+        "rss_kib": 39788,
+        "pss_kib": 33336,
+        "attempt": 0
+      },
+      {
+        "stage": "rendered",
+        "peak_rss_kib": 40772,
+        "rss_kib": 40772,
+        "pss_kib": 34320,
+        "attempt": 1,
+        "profile_bytes": 247504
+      },
+      {
+        "stage": "render-released",
+        "peak_rss_kib": 40668,
+        "rss_kib": 39788,
+        "pss_kib": 33336,
+        "attempt": 1
+      },
+      {
+        "stage": "rendered",
+        "peak_rss_kib": 40780,
+        "rss_kib": 40780,
+        "pss_kib": 34328,
+        "attempt": 2,
+        "profile_bytes": 247504
+      },
+      {
+        "stage": "render-released",
+        "peak_rss_kib": 40668,
+        "rss_kib": 39796,
+        "pss_kib": 33344,
+        "attempt": 2
+      },
+      {
+        "stage": "python-start",
+        "peak_rss_kib": 12412,
+        "rss_kib": 12412,
+        "pss_kib": 9304,
+        "fixture": "full.yaml"
+      },
+      {
+        "stage": "modules-loaded",
+        "peak_rss_kib": 35016,
+        "rss_kib": 35016,
+        "pss_kib": 28654
+      },
+      {
+        "stage": "config-loaded",
+        "peak_rss_kib": 92980,
+        "rss_kib": 90920,
+        "pss_kib": 84468,
+        "file_bytes": 2219366,
+        "rules": 117709
+      },
+      {
+        "stage": "rendered",
+        "peak_rss_kib": 236668,
+        "rss_kib": 123212,
+        "pss_kib": 116760,
+        "attempt": 0,
+        "profile_bytes": 9207803
+      },
+      {
+        "stage": "render-released",
+        "peak_rss_kib": 236668,
+        "rss_kib": 119144,
+        "pss_kib": 112692,
+        "attempt": 0
+      },
+      {
+        "stage": "rendered",
+        "peak_rss_kib": 236988,
+        "rss_kib": 125988,
+        "pss_kib": 119536,
+        "attempt": 1,
+        "profile_bytes": 9207803
+      },
+      {
+        "stage": "render-released",
+        "peak_rss_kib": 236988,
+        "rss_kib": 120896,
+        "pss_kib": 114444,
+        "attempt": 1
+      },
+      {
+        "stage": "rendered",
+        "peak_rss_kib": 236988,
+        "rss_kib": 125988,
+        "pss_kib": 119536,
+        "attempt": 2,
+        "profile_bytes": 9207803
+      },
+      {
+        "stage": "render-released",
+        "peak_rss_kib": 236988,
+        "rss_kib": 120896,
+        "pss_kib": 114444,
+        "attempt": 2
+      }
+    ]
+  }
+}

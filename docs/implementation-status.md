@@ -4,6 +4,8 @@
 
 入口失联的后续排查取得了 journald 内存压力日志，以及阿里云系统盘吞吐和 IOPS 达到规格上限的报警。主要判断为内存与磁盘资源压力导致严重卡顿，触发进程和是否执行过 OOM 杀进程仍未确定。[故障时序与证据](validation/official-catalog-2026-11-23/incident.md)
 
+内存归因进一步确认 Wayvia 各服务合计约 677 MiB PSS、四个官方客户端约 143 MiB，kdump 另预留 256 MiB。多个 Python 服务各自加载相同的 117709 项规则；隔离订阅生成测得约 231 MiB RSS 峰值，详细数值及测量范围见[内存核查](validation/official-catalog-2026-11-23/incident.md#后续内存归因)。
+
 五个已有 Mihomo 链接原址返回 77 条线路。杭州入口重启后已恢复 Wayvia 和一云梯，两个固定商用出口和两个按需槽位运行正常。此前在云外 TUN 全局模式下验证 54 条，本次用原订阅在云外 Linux 客户端和 LTY 的 Windows 电脑上分别补测 23 条，两端的公网 IPv4 均与所选节点的登记出口一致。原手机订阅另行复测三条固定线路通过。LTY 电脑已切回新加坡 01，TUN 和全局模式保持开启。[上线记录](validation/official-catalog-2026-11-23/README.md) · [重启后逐线结果](validation/official-catalog-2026-11-23/reboot-tun.json)
 
 ## 2026-11-23 LTY 电脑全局模式实测
