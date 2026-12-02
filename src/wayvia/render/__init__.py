@@ -466,9 +466,9 @@ class ServerRenderer:
         carrier_password = secrets.get(config.carrier.credential_ref)
         if not isinstance(carrier_password, str) or not carrier_password:
             raise WayviaError("missing_carrier_credential", "Carrier credential is required")
-        if (config.carrier.protocol == "hysteria2") != (config.vpn.transport == "udp"):
+        if config.vpn.transport == "udp" and config.carrier.protocol != "hysteria2":
             raise WayviaError(
-                "carrier_transport_mismatch", "Hysteria2 carries OpenVPN UDP and nothing else"
+                "carrier_transport_mismatch", "OpenVPN UDP needs the Hysteria2 carrier"
             )
         if role == "ingress":
             files = self._ingress(devices, secrets, carrier_password)
@@ -671,7 +671,11 @@ class ServerRenderer:
         if config.vpn.tls_crypt_ref:
             lines.append(f"tls-crypt {_secret_path(config.vpn.tls_crypt_ref, 'key')}")
         if config.carrier.protocol == "hysteria2":
-            lines = _udp_vpn(lines, client=True)
+            # TCP: OpenVPN keeps its SOCKS hop and rides a reliable QUIC stream, so
+            # loss on the link is recovered below it. UDP: VPN packets are datagrams.
+            udp = config.vpn.transport == "udp"
+            if udp:
+                lines = _udp_vpn(lines, client=True)
             carrier = {
                 "log": {"level": "warn"},
                 "dns": carrier["dns"],
@@ -685,6 +689,8 @@ class ServerRenderer:
                         "override_address": vpn_host,
                         "override_port": vpn_port,
                     }
+                    if udp
+                    else carrier["inbounds"][0]
                 ],
                 "outbounds": [
                     {
@@ -711,7 +717,7 @@ class ServerRenderer:
                         {
                             "ip_cidr": [vpn_host + "/32"],
                             "port": vpn_port,
-                            "network": "udp",
+                            "network": "udp" if udp else "tcp",
                             "action": "route",
                             "outbound": "japan-carrier",
                         },
@@ -791,10 +797,11 @@ class ServerRenderer:
         if config.vpn.tls_crypt_ref:
             lines.append(f"tls-crypt {_secret_path(config.vpn.tls_crypt_ref, 'key')}")
         if config.carrier.protocol == "hysteria2":
-            lines = _udp_vpn(lines, client=False)
+            if config.vpn.transport == "udp":
+                lines = _udp_vpn(lines, client=False)
+                exit_config["route"]["rules"][0]["network"] = "udp"
             inbound = exit_config["inbounds"][0]
             inbound["type"] = "hysteria2"
             inbound["obfs"] = {"type": "salamander", "password": _hysteria2_obfs(carrier_password)}
             inbound["tls"]["alpn"] = ["h3"]
-            exit_config["route"]["rules"][0]["network"] = "udp"
         return {"exit.json": _json(exit_config), "vpn-server.conf": "\n".join(lines) + "\n"}

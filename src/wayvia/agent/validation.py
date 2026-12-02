@@ -147,8 +147,16 @@ def validate_server_artifact(name, text, *, must_exist=False):
         kinds = {"trojan", "hysteria2"} if name == "exit.json" else {"trojan"}
         if inbound.get("type") not in kinds or not inbound.get("tls", {}).get("enabled"):
             fail()
-    elif inbound.get("type") != ("direct" if hysteria2 else "socks"):
+    elif inbound.get("type") not in ({"direct", "socks"} if hysteria2 else {"socks"}):
         fail()
+    # OpenVPN UDP datagrams enter the ingress carrier through a direct inbound;
+    # the exit Hysteria2 rule says which transport it relays.
+    if name == "carrier.json":
+        network = "udp" if inbound.get("type") == "direct" else "tcp"
+    elif hysteria2 and route.get("rules") and route["rules"][0].get("network") == "udp":
+        network = "udp"
+    else:
+        network = "tcp"
     if name == "ingress.json":
         if outbound.get("type") != "socks" or (
             outbound.get("server"),
@@ -182,7 +190,7 @@ def validate_server_artifact(name, text, *, must_exist=False):
         required = {
             "ip_cidr": ["127.0.0.1/32"],
             "port": 1194,
-            "network": "udp" if hysteria2 else "tcp",
+            "network": network,
             "action": "route",
             "outbound": outbound.get("tag"),
         }
@@ -191,11 +199,24 @@ def validate_server_artifact(name, text, *, must_exist=False):
             if outbound.get("type") != "direct":
                 fail()
         elif hysteria2:
+            listener = (
+                (
+                    inbound.get("listen"),
+                    inbound.get("listen_port"),
+                    inbound.get("network"),
+                    inbound.get("override_address"),
+                    inbound.get("override_port"),
+                )
+                if network == "udp"
+                else (inbound.get("listen"), inbound.get("listen_port"))
+            )
+            expected = (
+                ("10.89.0.1", 11940, "udp", "127.0.0.1", 1194)
+                if network == "udp"
+                else ("10.89.0.1", 1080)
+            )
             if (
-                (inbound.get("listen"), inbound.get("listen_port")) != ("10.89.0.1", 11940)
-                or inbound.get("network") != "udp"
-                or (inbound.get("override_address"), inbound.get("override_port"))
-                != ("127.0.0.1", 1194)
+                listener != expected
                 or not outbound.get("tls", {}).get("enabled")
                 or outbound["tls"].get("insecure")
             ):
@@ -296,10 +317,11 @@ def validate_probes(plan):
         )
     artifacts = {a.resource: a.content for a in plan.actions if a.kind == "install_config"}
     if plan.role == "ingress":
-        carrier_type = json.loads(artifacts["carrier.json"])["outbounds"][0]["type"]
+        # Datagram mode: the OpenVPN UDP client reaches the carrier's direct inbound.
+        udp = json.loads(artifacts["carrier.json"])["inbounds"][0]["type"] == "direct"
     else:
-        carrier_type = json.loads(artifacts["exit.json"])["inbounds"][0]["type"]
-    udp = carrier_type == "hysteria2"
+        # Any Hysteria2 exit listens on UDP, whichever VPN transport it relays.
+        udp = json.loads(artifacts["exit.json"])["inbounds"][0]["type"] == "hysteria2"
     kinds = {
         "access": "trojan_http"
         if plan.role == "ingress"

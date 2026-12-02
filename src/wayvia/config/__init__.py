@@ -427,11 +427,12 @@ class WayviaConfig(StrictModel):
             ipaddress.ip_address(bootstrap.address)
         except ValueError as exc:
             raise ValueError("bootstrap_dns_requires_ip_address") from exc
-        # ADR 016: Hysteria2 carries OpenVPN UDP and nothing else; TCP stays on Trojan.
+        # ADR 016: OpenVPN UDP needs the Hysteria2 carrier (TCP may use either carrier).
         if (
             self.carrier
             and self.vpn
-            and (self.carrier.protocol == "hysteria2") != (self.vpn.transport == "udp")
+            and self.vpn.transport == "udp"
+            and self.carrier.protocol != "hysteria2"
         ):
             raise ValueError("carrier_transport_mismatch")
         if self.provider:

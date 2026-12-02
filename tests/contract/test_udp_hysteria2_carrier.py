@@ -115,7 +115,7 @@ def test_udp_plans_reject_tcp_probe_shapes():
 
 
 def test_carrier_and_transport_must_match():
-    for carrier, transport in (("trojan", "udp"), ("hysteria2", "tcp")):
+    for carrier, transport in (("trojan", "udp"),):
         data = example_config()
         data["carrier"] = {**data["carrier"], "protocol": carrier}
         data["vpn"] = {**data["vpn"], "transport": transport}
@@ -138,3 +138,39 @@ def test_udp_carrier_runs_sing_box_and_the_namespace_may_reach_it(tmp_path):
     unit = unit_content("wayvia-carrier.service", tmp_path)
     assert f"sing-box run -c {tmp_path}/carrier.json" in unit and "v2raya" not in unit
     assert "ip daddr 10.89.0.1 udp dport 11940 accept" in guard_rules(namespace=True)
+
+
+def stream_config():
+    return udp_config_tcp()
+
+
+def udp_config_tcp():
+    data = example_config()
+    data["carrier"] = {**data["carrier"], "protocol": "hysteria2"}
+    return WayviaConfig.model_validate(data)
+
+
+def test_hysteria2_stream_mode_keeps_the_openvpn_tcp_hop():
+    files = render("ingress", stream_config())
+    for name, content in files.items():
+        validate_server_artifact(name, content)
+    client = options(files["vpn-client.conf"])
+    assert client["proto"] == ["tcp-client"] and client["socks-proxy"] == ["10.89.0.1", "1080"]
+    carrier = json.loads(files["carrier.json"])
+    assert carrier["inbounds"][0]["type"] == "socks"
+    assert carrier["inbounds"][0]["listen_port"] == 1080
+    assert carrier["outbounds"][0]["type"] == "hysteria2"
+    assert carrier["route"]["rules"][0]["network"] == "tcp"
+    exit_files = render("exit", stream_config())
+    for name, content in exit_files.items():
+        validate_server_artifact(name, content)
+    exit_config = json.loads(exit_files["exit.json"])
+    assert exit_config["inbounds"][0]["type"] == "hysteria2"
+    assert exit_config["route"]["rules"][0]["network"] == "tcp"
+    assert options(exit_files["vpn-server.conf"])["proto"] == ["tcp-server"]
+    validate_plan_topology(
+        build_plan("ingress", "1", render("ingress", stream_config()), "b", probes=probes())
+    )
+    validate_plan_topology(
+        build_plan("exit", "1", exit_files, "b", probes=exit_probes(), exit_interface="eth0")
+    )
