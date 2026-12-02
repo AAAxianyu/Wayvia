@@ -34,3 +34,12 @@
 ## 回退
 
 在阿里云执行：用 `config-206.yaml`、`probes-206.json` 重新 plan、apply、confirm（206 的密钥文件未改动）；如有必要，停止 `wayvia-carrier-bbr-route.service`。206 上的 Wayvia 仍在运行，可随时接回。
+
+## 第二阶段：Hysteria2 承载
+
+- 166：`wayvia-hy2.service`（UDP 443，只转发到 `127.0.0.1:443/tcp`，salamander 混淆，使用同一张 Let's Encrypt 证书），`wayvia-hy2-cert.path` 在续期后自动重启；ufw 只对 `8.136.0.78` 放行 UDP 443。
+- 阿里云：`wayvia-hy2-shim.service`（127.0.0.1:4443 → Hysteria2）。Wayvia 的 `carrier.endpoint` 改为 `127.0.0.1:4443`（配置 `config-hy2.yaml`），两端 OpenVPN 都开 `tcp-queue-limit 4096`、`sndbuf/rcvbuf 4 MiB`。入口事务 `7422c292…`（revision `220ea19b…`）ACTIVE。
+- 口令在管理员私有目录 `private/tokyo166-operator/hy2-*`。
+- 一次应用曾在 60 秒验证窗口内超时，自动回滚到上一版，重试一次成功。
+- 回退到 TCP 承载：在阿里云用 `config-166.yaml` 重新 plan、apply、confirm。
+- 实测数据见 ADR 015 第二阶段一节。

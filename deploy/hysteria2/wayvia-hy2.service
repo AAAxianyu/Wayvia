@@ -1,0 +1,14 @@
+[Unit]
+Description=Wayvia Hysteria2 carrier (UDP 443 -> local Trojan 127.0.0.1:443 only)
+After=network-online.target wayvia-exit.service
+Wants=network-online.target
+[Service]
+ExecStart=/usr/local/bin/sing-box run -c /etc/wayvia-hy2/server.json
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
