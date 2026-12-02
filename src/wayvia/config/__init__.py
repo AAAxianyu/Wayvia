@@ -267,15 +267,29 @@ class DNS(StrictModel):
 
 
 class Shaping(StrictModel):
-    """Exit outbound shaping just below the provider limit; see ADR 014."""
+    """Exit outbound tuning; see ADR 014 (fixed rates) and ADR 015 (shared bandwidth).
 
-    egress_kbit: Annotated[int, Field(ge=256, le=10_000_000)]
-    carrier_kbit: Annotated[int, Field(ge=128, le=10_000_000)]
+    With both rates the exit uses the HTB below a fixed provider limit. Without rates
+    (a shared, fluctuating uplink) the exit keeps a pacing ``fq`` root and may switch
+    TCP to a loss-tolerant congestion control, so the carrier holds its share.
+    """
+
+    egress_kbit: Annotated[int, Field(ge=256, le=10_000_000)] | None = None
+    carrier_kbit: Annotated[int, Field(ge=128, le=10_000_000)] | None = None
     notsent_lowat: Annotated[int, Field(ge=16384, le=4194304)] | None = 131072
     tunnel_kbit: Annotated[int, Field(ge=128, le=10_000_000)] | None = None
+    congestion_control: Literal["bbr"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @model_validator(mode="after")
     def carrier_share(self) -> Shaping:
+        if (self.egress_kbit is None) != (self.carrier_kbit is None):
+            raise ValueError("egress_and_carrier_rates_go_together")
+        if self.carrier_kbit is None:
+            if self.tunnel_kbit is not None:
+                raise ValueError("tunnel_rate_needs_a_carrier_share")
+            return self
         if self.carrier_kbit >= self.egress_kbit:
             raise ValueError("carrier_share_must_leave_exit_bandwidth")
         if self.tunnel_kbit is not None and self.tunnel_kbit >= self.carrier_kbit:

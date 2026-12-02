@@ -75,6 +75,11 @@ class TransactionManager:
     # progress is unknown) and while the carrier still moves bytes, respectively.
     soft_confirm_rounds = 3
     soft_progress_rounds = 20
+    # ADR 015: stopping the exit cannot prevent a leak (the ingress and the clients
+    # fail closed) and cannot add bandwidth on a shared uplink; it only disconnects
+    # every device. The exit therefore reports soft failures as congestion and
+    # protects only on hard failures. The ingress still confirms and protects.
+    exit_soft_protects = False
     # Delay before the n-th rebuild of one degradation, counted from the previous
     # failed attempt. Ingress is already stopped while degraded, so waiting only
     # lengthens the outage: the first two attempts run back to back (a dependency
@@ -774,7 +779,9 @@ class TransactionManager:
                     # over consecutive rounds; a carrier still moving bytes is busy.
                     tx["soft_failures"] = tx.get("soft_failures", 0) + 1
                     limit = self.soft_progress_rounds if progress else self.soft_confirm_rounds
-                    if tx["soft_failures"] >= limit:
+                    if tx["role"] == "exit" and not self.exit_soft_protects:
+                        limit = None
+                    if limit is not None and tx["soft_failures"] >= limit:
                         tx["state"] = State.DEGRADED
                         tx["error"] = "RUNTIME_PROBE_FAILED"
                 else:

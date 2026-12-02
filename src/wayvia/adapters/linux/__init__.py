@@ -780,14 +780,48 @@ class LinuxExecutor:
         return json.loads(path.read_text()) if path.exists() else {}
 
     def _shape(self, interface, spec):
-        """Rebuild the exit HTB from scratch so repeated application cannot stack filters."""
+        """Rebuild the exit discipline from scratch so repeated application cannot stack."""
         state = self._shaping_state()
         original = state.get("original_notsent_lowat")
         if original is None:
             original = self._cmd(["sysctl", "-n", "net.ipv4.tcp_notsent_lowat"]).stdout.strip()
+        original_cc = state.get("original_congestion_control")
+        if original_cc is None:
+            original_cc = self._cmd(
+                ["sysctl", "-n", "net.ipv4.tcp_congestion_control"]
+            ).stdout.strip()
+        self._cmd(["tc", "qdisc", "del", "dev", interface, "root"], check=False)
+        if spec.get("carrier_kbit"):
+            self._shape_rates(interface, spec)
+        else:
+            # Shared uplink: no fixed rate to stay under. fq paces every flow
+            # (BBR relies on pacing) and keeps a bulk flow from starving the rest.
+            self._cmd(["tc", "qdisc", "add", "dev", interface, "root", "fq"])
+        if spec.get("congestion_control"):
+            self._cmd(["modprobe", "tcp_" + spec["congestion_control"]], check=False)
+            self._cmd(
+                ["sysctl", "-w", f"net.ipv4.tcp_congestion_control={spec['congestion_control']}"]
+            )
+        elif original_cc and (state.get("spec") or {}).get("congestion_control"):
+            # An earlier Wayvia spec switched the algorithm; this one does not.
+            self._cmd(["sysctl", "-w", f"net.ipv4.tcp_congestion_control={original_cc}"])
+        lowat = spec.get("notsent_lowat") or original
+        self._cmd(["sysctl", "-w", f"net.ipv4.tcp_notsent_lowat={int(lowat)}"])
+        atomic_write(
+            self.state_dir / "shaping.json",
+            json.dumps(
+                {
+                    "spec": spec,
+                    "original_notsent_lowat": original,
+                    "original_congestion_control": original_cc,
+                }
+            ),
+        )
+        self._shape_tunnel(spec)
+
+    def _shape_rates(self, interface, spec):
         total, carrier = spec["egress_kbit"], spec["carrier_kbit"]
         ceil = ["ceil", f"{total}kbit"]
-        self._cmd(["tc", "qdisc", "del", "dev", interface, "root"], check=False)
         for argv in (
             ["qdisc", "add", "dev", interface, "root", "handle", "1:", "htb", "default", "20"],
             ["class", "add", "dev", interface, "parent", "1:", "classid", "1:1", "htb"]
@@ -806,13 +840,6 @@ class LinuxExecutor:
             + ["flowid", "1:10"],
         ):
             self._cmd(["tc", *argv])
-        lowat = spec.get("notsent_lowat") or original
-        self._cmd(["sysctl", "-w", f"net.ipv4.tcp_notsent_lowat={int(lowat)}"])
-        atomic_write(
-            self.state_dir / "shaping.json",
-            json.dumps({"spec": spec, "original_notsent_lowat": original}),
-        )
-        self._shape_tunnel(spec)
 
     def _tunnel_root(self):
         """Root qdisc kind of the VPN tun, or None while OpenVPN has not created it."""
@@ -848,15 +875,22 @@ class LinuxExecutor:
         return self._shape_tunnel(spec)
 
     def _unshape(self, interface, notsent_lowat):
+        state = self._shaping_state()
         qdiscs = json.loads(
             self._cmd(["tc", "-j", "qdisc", "show", "dev", interface]).stdout or "[]"
         )
-        if any(q.get("root") and q.get("kind") == "htb" for q in qdiscs):
+        spec = state.get("spec") or {}
+        # A rate-free spec owns the fq root it installed; fq is otherwise a default.
+        owned = {"htb"} | ({"fq"} if spec and not spec.get("carrier_kbit") else set())
+        if any(q.get("root") and q.get("kind") in owned for q in qdiscs):
             self._cmd(["tc", "qdisc", "del", "dev", interface, "root"])
         if self._tunnel_root() == "htb":
             self._cmd(["tc", "qdisc", "del", "dev", TUNNEL, "root"])
         if notsent_lowat:
             self._cmd(["sysctl", "-w", f"net.ipv4.tcp_notsent_lowat={int(notsent_lowat)}"])
+        original_cc = state.get("original_congestion_control")
+        if original_cc and spec.get("congestion_control"):
+            self._cmd(["sysctl", "-w", f"net.ipv4.tcp_congestion_control={original_cc}"])
         (self.state_dir / "shaping.json").unlink(missing_ok=True)
 
     def carrier_counters(self):

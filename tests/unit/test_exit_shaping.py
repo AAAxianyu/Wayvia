@@ -112,7 +112,15 @@ class Runner:
 
     def __init__(self, root="fq_codel", lowat="4294967295", tunnel="fq_codel"):
         self.roots = {"ens17": root, "tun0": tunnel}
-        self.lowat, self.calls = lowat, []
+        self.sysctl = {
+            "net.ipv4.tcp_notsent_lowat": lowat,
+            "net.ipv4.tcp_congestion_control": "cubic",
+        }
+        self.calls = []
+
+    @property
+    def lowat(self):
+        return self.sysctl["net.ipv4.tcp_notsent_lowat"]
 
     @property
     def root(self):
@@ -128,13 +136,14 @@ class Runner:
             else:
                 stdout = json.dumps([{"kind": self.roots[device], "handle": "1:", "root": True}])
         elif argv[:3] == ["tc", "qdisc", "add"] and "root" in argv:
-            self.roots[device] = "htb"
+            self.roots[device] = argv[-1] if argv[-1] == "fq" else "htb"
         elif argv[:3] == ["tc", "qdisc", "del"]:
             self.roots[device] = "fq_codel"
         elif argv[:2] == ["sysctl", "-n"]:
-            stdout = self.lowat
+            stdout = self.sysctl[argv[2]]
         elif argv[:2] == ["sysctl", "-w"]:
-            self.lowat = argv[2].split("=")[1]
+            key, value = argv[2].split("=")
+            self.sysctl[key] = value
         return SimpleNamespace(stdout=stdout, returncode=code)
 
 
@@ -271,3 +280,77 @@ def test_tunnel_rate_must_stay_below_the_carrier_share():
         WayviaConfig.model_validate(
             {**example_config(), "shaping": {**SHAPING, "tunnel_kbit": 1300}}
         )
+
+
+BBR = {"congestion_control": "bbr", "notsent_lowat": 131072}
+
+
+def bbr_action(spec=BBR):
+    return Action(
+        kind="shaping",
+        resource="wayvia_shaping",
+        interface="ens17",
+        shaping=ShapingSpec(**spec, carrier_port=443) if spec else None,
+    )
+
+
+def test_shared_uplink_paces_with_fq_and_bbr_and_rolls_back(tmp_path):
+    runner = Runner()
+    host = executor(tmp_path, runner)
+    before = host.capture(bbr_action())
+    host.apply(bbr_action())
+    commands = [" ".join(argv) for argv in runner.calls]
+    assert "tc qdisc add dev ens17 root fq" in commands
+    assert "modprobe tcp_bbr" in commands
+    assert not any("htb" in c for c in commands)
+    assert runner.sysctl["net.ipv4.tcp_congestion_control"] == "bbr"
+    assert runner.lowat == "131072"
+    assert runner.roots["tun0"] == "fq_codel"
+    host.rollback(bbr_action(), before)
+    assert runner.root == "fq_codel"
+    assert runner.sysctl["net.ipv4.tcp_congestion_control"] == "cubic"
+    assert runner.lowat == "4294967295"
+    assert host.inspect_action(bbr_action())["applied"] is None
+
+
+def test_disabling_shared_uplink_tuning_restores_the_host(tmp_path):
+    runner = Runner()
+    host = executor(tmp_path, runner)
+    host.apply(bbr_action())
+    host.apply(bbr_action(spec=None))
+    assert runner.root == "fq_codel"
+    assert runner.sysctl["net.ipv4.tcp_congestion_control"] == "cubic"
+    assert runner.lowat == "4294967295"
+
+
+def test_switching_from_bbr_to_fixed_rates_restores_the_algorithm(tmp_path):
+    runner = Runner()
+    host = executor(tmp_path, runner)
+    host.apply(bbr_action())
+    host.apply(shaping_action())
+    assert runner.root == "htb"
+    assert runner.sysctl["net.ipv4.tcp_congestion_control"] == "cubic"
+
+
+@pytest.mark.parametrize(
+    "shaping",
+    [
+        {"egress_kbit": 1800},
+        {"carrier_kbit": 1200},
+        {"tunnel_kbit": 1000},
+        {"congestion_control": "reno"},
+    ],
+)
+def test_partial_rates_are_rejected(shaping):
+    with pytest.raises(ValidationError):
+        WayviaConfig.model_validate({**example_config(), "shaping": shaping})
+
+
+def test_rate_free_bbr_config_renders_into_the_exit_plan():
+    _, files = render_exit(shaping={"congestion_control": "bbr"})
+    manifest = json.loads(files["manifest.json"])
+    assert manifest["shaping"]["congestion_control"] == "bbr"
+    assert manifest["shaping"]["egress_kbit"] is None
+    plan = build_plan("exit", "1", files, "baseline", exit_interface="ens17")
+    action = next(a for a in plan.actions if a.kind == "shaping")
+    assert action.shaping.congestion_control == "bbr" and not action.shaping.rated

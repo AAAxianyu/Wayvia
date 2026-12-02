@@ -265,3 +265,46 @@ def test_monitor_restores_owned_tunnel_shaping_each_round(tmp_path, clock, capsy
 
     m.executor.ensure_shaping = broken
     assert m.monitor(tx["id"])["state"] == State.ACTIVE  # Never affects health.
+
+
+def exit_plan():
+    from wayvia.agent.planner import build_plan
+
+    files = {name: "{}" for name in ("exit.json", "vpn-server.conf", "manifest.json")}
+    files["manifest.json"] = json.dumps({"vpn_subnet": "10.77.0.0/24"})
+    return build_plan("exit", "1", files, "baseline", exit_interface="eth0")
+
+
+def active_exit(tmp_path):
+    m = manager(tmp_path, CarrierExecutor())
+    tx = m.confirm(m.apply(exit_plan())["id"])
+    m.monitor(tx["id"])
+    m.executor.events.clear()
+    return m, tx
+
+
+def test_exit_reports_soft_failures_as_congestion_and_never_stops(tmp_path, clock):
+    m, tx = active_exit(tmp_path)
+    m.verifier = failing("HTTP_TIMEOUT")
+    for round_ in range(1, m.soft_progress_rounds + 5):
+        result = m.monitor(tx["id"])
+        assert result["state"] == State.ACTIVE
+        assert result["soft_failures"] == round_
+    assert not any(event[0] == "protect" for event in m.executor.events)
+    m.verifier = healthy
+    assert not m.monitor(tx["id"]).get("soft_failures")
+
+
+def test_exit_still_protects_at_once_on_hard_failures(tmp_path, clock):
+    m, tx = active_exit(tmp_path)
+    m.verifier = failing("HTTP_IDENTITY_MISMATCH")
+    assert m.monitor(tx["id"])["state"] == State.DEGRADED
+    assert ("protect", "exit") in m.executor.events
+
+
+def test_exit_soft_protection_can_be_restored(tmp_path, clock):
+    m, tx = active_exit(tmp_path)
+    m.exit_soft_protects = True
+    m.verifier = failing("HTTP_TIMEOUT")
+    states = [m.monitor(tx["id"])["state"] for _ in range(m.soft_confirm_rounds)]
+    assert states[-1] == State.DEGRADED
