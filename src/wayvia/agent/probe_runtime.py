@@ -190,9 +190,9 @@ def vpn_identity(payload, root, manifest, socks=None):
             "--script-security",
             "0",
             "--connect-timeout",
-            "2",
+            "8",
             "--connect-retry-max",
-            "1",
+            "2",
             "--verb",
             "3",
         ]
@@ -237,11 +237,22 @@ def vpn_identity(payload, root, manifest, socks=None):
         if not verified:
             # Only an unfinished handshake may be load; any verification error is not.
             rejected = b"VERIFY ERROR" in output or b"VERIFY X509NAME ERROR" in output
+            # OpenVPN that gives up connecting through a lossy, long-RTT carrier exits
+            # before any verification: an unfinished handshake, not a wrong identity.
+            local = any(
+                marker in output
+                for marker in (
+                    b"Options error",
+                    b"Cannot load",
+                    b"AUTH_FAILED",
+                    b"Error: private key",
+                )
+            )
             result["error"] = (
                 "VPN_IDENTITY_REJECTED"
                 if rejected
                 else "VPN_IDENTITY_TIMEOUT"
-                if timed_out
+                if timed_out or not local
                 else "VPN_IDENTITY_FAILED"
             )
         return result

@@ -133,7 +133,9 @@ class TransactionManager:
         )
         require_real(self.timer, mode)
         self.verifier = verifier
-        self.verify_seconds = 20 if mode == "production" else 0
+        # A carrier with a long or detoured RTT needs several seconds to establish
+        # the VPN after the services restart; 20 seconds failed in production.
+        self.verify_seconds = 60 if mode == "production" else 0
 
     @contextmanager
     def lock(self, role):
