@@ -135,6 +135,7 @@ class Probe(Frozen):
         "unsupported",
         "trojan_http",
         "trojan_vpn",
+        "udp_listener",
         "vpn_handshake",
         "vpn_session",
     ]

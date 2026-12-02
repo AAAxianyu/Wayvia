@@ -107,10 +107,12 @@ class Entry(StrictModel):
 
 class Carrier(Entry):
     credential_ref: SecretRef
+    # ADR 016: hysteria2 carries OpenVPN UDP as QUIC datagrams (needs vpn.transport udp).
+    protocol: Literal["trojan", "hysteria2"] = "trojan"
 
 
 class VPN(StrictModel):
-    transport: Literal["tcp"] = "tcp"
+    transport: Literal["tcp", "udp"] = "tcp"
     remote_on_exit: str = "127.0.0.1:1194"
     client_certificate_ref: SecretRef
     server_certificate_ref: SecretRef
@@ -425,6 +427,13 @@ class WayviaConfig(StrictModel):
             ipaddress.ip_address(bootstrap.address)
         except ValueError as exc:
             raise ValueError("bootstrap_dns_requires_ip_address") from exc
+        # ADR 016: Hysteria2 carries OpenVPN UDP and nothing else; TCP stays on Trojan.
+        if (
+            self.carrier
+            and self.vpn
+            and (self.carrier.protocol == "hysteria2") != (self.vpn.transport == "udp")
+        ):
+            raise ValueError("carrier_transport_mismatch")
         if self.provider:
             ws = self.provider.websocket
             if ws and (self.entry.listen != "127.0.0.1" or ws.listen_port == ws.probe_port):

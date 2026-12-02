@@ -165,16 +165,18 @@ def vpn_identity(payload, root, manifest, socks=None):
         auth = Path(directory) / "auth"
         auth.write_text("wayvia-readiness\nno-client-authentication\n")
         auth.chmod(0o600)
+        # ADR 016: a UDP deployment is probed over the same datagram path it uses.
+        udp = options.get("proto") == ["udp"]
+        remote = [payload["target"], str(payload["port"])] if udp else ["127.0.0.1", "1194"]
         command = [
             "openvpn",
             "--client",
             "--dev",
             "null",
             "--proto",
-            "tcp-client",
+            "udp" if udp else "tcp-client",
             "--remote",
-            "127.0.0.1",
-            "1194",
+            *remote,
             "--ca",
             options["ca"][0],
             "--remote-cert-tls",
@@ -196,7 +198,7 @@ def vpn_identity(payload, root, manifest, socks=None):
             "--verb",
             "3",
         ]
-        if socks:
+        if socks and not udp:
             command += ["--socks-proxy", socks[0], str(socks[1])]
         if "tls-crypt" in options:
             command += ["--tls-crypt", options["tls-crypt"][0]]

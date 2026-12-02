@@ -1,9 +1,11 @@
 """Layered observations are evidence, never empty-success defaults."""
 
 import json
+import re
 import sys
 import time
 from datetime import UTC, datetime
+from pathlib import Path
 
 from wayvia.adapters.base import AdapterError
 from wayvia.evidence import choice, context, number, safe_code, sanitize_attempt
@@ -24,7 +26,7 @@ def verify(executor, probes, *, deadline_monotonic=None):
             if timeout <= 0:
                 raise AdapterError("PROBE_DEADLINE", "Transaction verification deadline expired")
             authenticated_kinds = {
-                "access": {"trojan_http", "trojan_vpn"},
+                "access": {"trojan_http", "trojan_vpn", "udp_listener"},
                 "carrier": {"vpn_handshake"},
                 "vpn": {"vpn_session"},
             }
@@ -87,6 +89,20 @@ def verify(executor, probes, *, deadline_monotonic=None):
                         for row in detail["attempts"][:3]
                         if isinstance(row, dict)
                     ]
+            elif probe.kind == "udp_listener":
+                # ADR 016: the exit Hysteria2 carrier owns its UDP port.
+                rows = executor._cmd(
+                    ["ss", "-Hulnp", "sport", "=", f":{probe.port}"], timeout=timeout
+                ).stdout
+                pids = re.findall(r"pid=(\d+)", rows)
+                healthy = bool(pids) and all(
+                    "wayvia-exit.service" in Path(f"/proc/{pid}/cgroup").read_text()
+                    for pid in pids
+                    if Path(f"/proc/{pid}/cgroup").exists()
+                )
+                detail = {"check": "hysteria2_listener"}
+                if not healthy:
+                    detail["error"] = "UDP_LISTENER_MISSING"
             elif probe.kind == "unsupported":
                 raise AdapterError("PROBE_UNSUPPORTED", "Probe inputs are unavailable")
             elif probe.kind == "service":

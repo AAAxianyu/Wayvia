@@ -13,7 +13,7 @@ CORE_KEYS = set(
     "log level inbounds outbounds dns route type tag listen listen_port users name "
     "password tls enabled certificate_path key_path server server_port version rules "
     "final ip_version action network ip_cidr port outbound override_address override_port "
-    "domain_resolver insecure server_name bind_interface servers path detour".split()
+    "domain_resolver insecure server_name bind_interface servers path detour obfs alpn".split()
 )
 
 
@@ -64,11 +64,16 @@ def validate_server_artifact(name, text, *, must_exist=False):
             )
         ):
             fail()
+        udp = options.get("proto") == [["udp"]]  # ADR 016: OpenVPN UDP over Hysteria2.
         if name == "vpn-client.conf":
+            transport = (
+                ([["udp"]], [["10.89.0.1", "11940"]], None)
+                if udp
+                else ([["tcp-client"]], [["127.0.0.1", "1194"]], [["10.89.0.1", "1080"]])
+            )
             if (
-                options.get("proto") != [["tcp-client"]]
-                or options.get("remote") != [["127.0.0.1", "1194"]]
-                or options.get("socks-proxy") != [["10.89.0.1", "1080"]]
+                (options.get("proto"), options.get("remote"), options.get("socks-proxy"))
+                != transport
                 or options.get("remote-cert-tls") != [["server"]]
                 or "route-nopull" not in options
                 or "verify-x509-name" not in options
@@ -76,7 +81,7 @@ def validate_server_artifact(name, text, *, must_exist=False):
                 fail()
         elif name == "vpn-server.conf":
             if (
-                options.get("proto") != [["tcp-server"]]
+                options.get("proto") not in ([["tcp-server"]], [["udp"]])
                 or options.get("local") != [["127.0.0.1"]]
                 or options.get("port") != [["1194"]]
                 or options.get("verify-client-cert") != [["require"]]
@@ -137,10 +142,12 @@ def validate_server_artifact(name, text, *, must_exist=False):
     if len(inbounds) != 1 or len(outbounds) != 1:
         fail()
     inbound, outbound = inbounds[0], outbounds[0]
+    hysteria2 = (outbound if name == "carrier.json" else inbound).get("type") == "hysteria2"
     if name in {"ingress.json", "exit.json"}:
-        if inbound.get("type") != "trojan" or not inbound.get("tls", {}).get("enabled"):
+        kinds = {"trojan", "hysteria2"} if name == "exit.json" else {"trojan"}
+        if inbound.get("type") not in kinds or not inbound.get("tls", {}).get("enabled"):
             fail()
-    elif inbound.get("type") != "socks":
+    elif inbound.get("type") != ("direct" if hysteria2 else "socks"):
         fail()
     if name == "ingress.json":
         if outbound.get("type") != "socks" or (
@@ -175,13 +182,23 @@ def validate_server_artifact(name, text, *, must_exist=False):
         required = {
             "ip_cidr": ["127.0.0.1/32"],
             "port": 1194,
-            "network": "tcp",
+            "network": "udp" if hysteria2 else "tcp",
             "action": "route",
             "outbound": outbound.get("tag"),
         }
         if name == "exit.json":
             required |= {"override_address": "127.0.0.1", "override_port": 1194}
             if outbound.get("type") != "direct":
+                fail()
+        elif hysteria2:
+            if (
+                (inbound.get("listen"), inbound.get("listen_port")) != ("10.89.0.1", 11940)
+                or inbound.get("network") != "udp"
+                or (inbound.get("override_address"), inbound.get("override_port"))
+                != ("127.0.0.1", 1194)
+                or not outbound.get("tls", {}).get("enabled")
+                or outbound["tls"].get("insecure")
+            ):
                 fail()
         else:
             if (inbound.get("listen"), inbound.get("listen_port")) != ("10.89.0.1", 1080):
@@ -277,8 +294,16 @@ def validate_probes(plan):
         raise AdapterError(
             "PROBE_INPUT_REQUIRED", "Every distinct path layer needs an actual probe"
         )
+    artifacts = {a.resource: a.content for a in plan.actions if a.kind == "install_config"}
+    if plan.role == "ingress":
+        carrier_type = json.loads(artifacts["carrier.json"])["outbounds"][0]["type"]
+    else:
+        carrier_type = json.loads(artifacts["exit.json"])["inbounds"][0]["type"]
+    udp = carrier_type == "hysteria2"
     kinds = {
-        "access": "trojan_http" if plan.role == "ingress" else "trojan_vpn",
+        "access": "trojan_http"
+        if plan.role == "ingress"
+        else ("udp_listener" if udp else "trojan_vpn"),
         "carrier": "vpn_handshake",
         "vpn": "vpn_session",
         "egress": "http",
@@ -288,7 +313,7 @@ def validate_probes(plan):
     }
     artifacts = {a.resource: a.content for a in plan.actions if a.kind == "install_config"}
     artifact = json.loads(artifacts["ingress.json" if plan.role == "ingress" else "exit.json"])
-    inbound = next(i for i in artifact["inbounds"] if i["type"] == "trojan")
+    inbound = artifact["inbounds"][0]
     listener = {"0.0.0.0": "127.0.0.1", "::": "::1"}.get(inbound["listen"], inbound["listen"])
     for probe in plan.probes:
         if probe.kind != kinds[probe.layer]:
@@ -319,7 +344,7 @@ def validate_probes(plan):
                     fail()
         if probe.layer == "carrier":
             expected = (
-                ("10.89.0.1", 1080, "wayvia-egress")
+                ("10.89.0.1", 11940 if udp else 1080, "wayvia-egress")
                 if plan.role == "ingress"
                 else ("127.0.0.1", 1194, None)
             )

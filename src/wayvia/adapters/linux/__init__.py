@@ -52,6 +52,7 @@ def guard_rules(namespace=False):
   ct state established,related accept
   oifname "tun0" meta nfproto ipv4 accept
   ip daddr 10.89.0.1 tcp dport 1080 accept
+  ip daddr 10.89.0.1 udp dport 11940 accept
   counter drop
  }
  chain input { type filter hook input priority -10; policy drop;
@@ -69,6 +70,14 @@ def guard_rules(namespace=False):
   tcp dport 1080 counter drop
  }
 }"""
+
+
+def _hysteria2_carrier(config_root):
+    path = Path(config_root) / "carrier.json"
+    try:
+        return json.loads(path.read_text())["outbounds"][0]["type"] == "hysteria2"
+    except (OSError, ValueError, KeyError, IndexError):
+        return False
 
 
 def unit_content(unit, config_root=Path("/etc/wayvia")):
@@ -91,6 +100,9 @@ def unit_content(unit, config_root=Path("/etc/wayvia")):
             "--v2ray-assetsdir /usr/local/share/v2raya --lite"
         ),
     }
+    if name == "carrier" and _hysteria2_carrier(config_root):
+        # ADR 016: sing-box itself carries the UDP VPN; v2rayA has no Hysteria2.
+        commands["carrier"] = f"/usr/local/bin/sing-box run -c {config_root}/carrier.json"
     namespace = (
         "NetworkNamespacePath=/run/netns/wayvia-egress\n"
         if name in {"bridge", "vpn-client"}
@@ -707,6 +719,8 @@ class LinuxExecutor:
                 self.configure_carrier()
 
     def configure_carrier(self):
+        if _hysteria2_carrier(self.config_dir):
+            return  # sing-box reads carrier.json directly.
         from wayvia.adapters.v2raya import V2rayAAdapter, new_management_password
 
         auth_path = self.config_dir / "secrets" / "v2raya-management.json"

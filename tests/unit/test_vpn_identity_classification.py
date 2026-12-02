@@ -65,3 +65,24 @@ def test_probe_allows_a_long_rtt_carrier_to_connect(run):
     command = run.started[-1]
     assert command[command.index("--connect-timeout") + 1] == "8"
     assert command[command.index("--connect-retry-max") + 1] == "2"
+
+
+def test_udp_deployment_is_probed_over_the_datagram_path(tmp_path, monkeypatch):
+    (tmp_path / "vpn-client.conf").write_text("proto udp\nca /etc/wayvia/secrets/vpn-ca.crt\n")
+    started = []
+
+    def popen(command, **kwargs):
+        started.append(command)
+        return FakeProcess(b"")
+
+    monkeypatch.setattr(subprocess, "Popen", popen)
+    manifest = {"role": "ingress", "vpn_server_name": "wayvia-vpn-server"}
+    payload = {"timeout": 12, "target": "10.89.0.1", "port": 11940}
+    probe_runtime.vpn_identity(payload, tmp_path, manifest, socks=("10.89.0.1", 11940))
+    command = started[-1]
+    assert command[command.index("--proto") + 1] == "udp"
+    assert command[command.index("--remote") + 1 : command.index("--remote") + 3] == [
+        "10.89.0.1",
+        "11940",
+    ]
+    assert "--socks-proxy" not in command

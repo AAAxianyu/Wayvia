@@ -68,6 +68,37 @@ def _secret_path(ref: str, suffix: str) -> str:
     return f"{SECRET_ROOT}/{ref}.{suffix}"
 
 
+# ADR 016: the ingress carrier accepts the OpenVPN UDP client on the namespace link.
+UDP_CARRIER_LISTEN = ("10.89.0.1", 11940)
+
+
+def _hysteria2_obfs(carrier_password: str) -> str:
+    """Salamander key derived from the shared carrier credential (both servers hold it)."""
+    import hashlib
+    import hmac
+
+    return hmac.new(
+        carrier_password.encode(), b"wayvia-hysteria2-obfs", hashlib.sha256
+    ).hexdigest()[:32]
+
+
+def _udp_vpn(lines: list[str], *, client: bool) -> list[str]:
+    """Turn the TCP OpenVPN directives into the UDP form used over Hysteria2."""
+    drop = ("socket-flags", "socks-proxy", "tcp-queue-limit", "connect-timeout")
+    result = []
+    for line in lines:
+        word = line.split(" ", 1)[0]
+        if word in drop:
+            continue
+        if word == "proto":
+            line = "proto udp"
+        elif word == "remote" and client:
+            line = "remote {} {}".format(*UDP_CARRIER_LISTEN)
+        result.append(line)
+    # Datagrams cannot be fragmented cheaply inside QUIC: keep encapsulated packets small.
+    return result + ["mssfix 1100", "explicit-exit-notify 1"]
+
+
 def _vpn_buffers(vpn) -> list[str]:
     lines = [f"tcp-queue-limit {vpn.tcp_queue_limit}"] if vpn.tcp_queue_limit else []
     if vpn.socket_buffer:
@@ -435,6 +466,10 @@ class ServerRenderer:
         carrier_password = secrets.get(config.carrier.credential_ref)
         if not isinstance(carrier_password, str) or not carrier_password:
             raise WayviaError("missing_carrier_credential", "Carrier credential is required")
+        if (config.carrier.protocol == "hysteria2") != (config.vpn.transport == "udp"):
+            raise WayviaError(
+                "carrier_transport_mismatch", "Hysteria2 carries OpenVPN UDP and nothing else"
+            )
         if role == "ingress":
             files = self._ingress(devices, secrets, carrier_password)
             processes = {
@@ -635,6 +670,55 @@ class ServerRenderer:
         ]
         if config.vpn.tls_crypt_ref:
             lines.append(f"tls-crypt {_secret_path(config.vpn.tls_crypt_ref, 'key')}")
+        if config.carrier.protocol == "hysteria2":
+            lines = _udp_vpn(lines, client=True)
+            carrier = {
+                "log": {"level": "warn"},
+                "dns": carrier["dns"],
+                "inbounds": [
+                    {
+                        "type": "direct",
+                        "tag": "vpn-carrier",
+                        "listen": UDP_CARRIER_LISTEN[0],
+                        "listen_port": UDP_CARRIER_LISTEN[1],
+                        "network": "udp",
+                        "override_address": vpn_host,
+                        "override_port": vpn_port,
+                    }
+                ],
+                "outbounds": [
+                    {
+                        "type": "hysteria2",
+                        "tag": "japan-carrier",
+                        "server": carrier_host,
+                        "server_port": carrier_port,
+                        "password": carrier_password,
+                        "domain_resolver": "bootstrap",
+                        "obfs": {
+                            "type": "salamander",
+                            "password": _hysteria2_obfs(carrier_password),
+                        },
+                        "tls": {
+                            "enabled": True,
+                            "insecure": False,
+                            "server_name": config.carrier.server_name,
+                            "alpn": ["h3"],
+                        },
+                    }
+                ],
+                "route": {
+                    "rules": [
+                        {
+                            "ip_cidr": [vpn_host + "/32"],
+                            "port": vpn_port,
+                            "network": "udp",
+                            "action": "route",
+                            "outbound": "japan-carrier",
+                        },
+                        {"action": "reject"},
+                    ]
+                },
+            }
         return {
             "ingress.json": _json(ingress),
             "carrier.json": _json(carrier),
@@ -706,4 +790,11 @@ class ServerRenderer:
         ]
         if config.vpn.tls_crypt_ref:
             lines.append(f"tls-crypt {_secret_path(config.vpn.tls_crypt_ref, 'key')}")
+        if config.carrier.protocol == "hysteria2":
+            lines = _udp_vpn(lines, client=False)
+            inbound = exit_config["inbounds"][0]
+            inbound["type"] = "hysteria2"
+            inbound["obfs"] = {"type": "salamander", "password": _hysteria2_obfs(carrier_password)}
+            inbound["tls"]["alpn"] = ["h3"]
+            exit_config["route"]["rules"][0]["network"] = "udp"
         return {"exit.json": _json(exit_config), "vpn-server.conf": "\n".join(lines) + "\n"}
