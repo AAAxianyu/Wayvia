@@ -43,3 +43,12 @@
 - 一次应用曾在 60 秒验证窗口内超时，自动回滚到上一版，重试一次成功。
 - 回退到 TCP 承载：在阿里云用 `config-166.yaml` 重新 plan、apply、confirm。
 - 实测数据见 ADR 015 第二阶段一节。
+
+## 第三阶段：Hysteria2 承载集成进 Wayvia（ADR 016）
+
+- 先试了数据报模式（OpenVPN UDP，事务 `d9508dc6…`）。隧道能用，但下行丢包直接打到内层 TCP，单路经常卡住，随后改为可靠流模式。
+- 现状（09:14 UTC 确认）：166 出口事务 `5e32c7d1…`（revision `ba8a8268…`），`exit.json` 为 Hysteria2 入站、TCP 转交 1194，OpenVPN `tcp-server`，`tcp-queue-limit 4096`；阿里云入口事务 `900cfd3e…`（revision `2300bbe2…`），承载为 sing-box（SOCKS `10.89.0.1:1080` → Hysteria2），OpenVPN `tcp-client`。切换中断约 2 分钟，验证 14 秒通过。
+- 阿里云：`/opt/wayvia/.venv/.../wayvia/` 下替换了 `config/__init__.py`、`render/__init__.py`、`agent/{validation,models,probes,probe_runtime}.py`、`adapters/linux/__init__.py`，与分支 `166` 的对应改动一致；订阅客户端的覆盖部分没动。替换前的文件在 `/root/wayvia-cutover-166-20261202/pre-udp/files.tgz` 和 `pre-stream-files.tgz`。替换后重启了 agent、api、usage、legacy-selector；JXY 订阅与切换前逐项一致。
+- 停用：阿里云的 `wayvia-hy2-shim.service`、`wayvia-carrier-bbr-route.service`，166 的 `wayvia-hy2.service`、`wayvia-hy2-cert.path`（承载证书续期后由原部署钩子重启 `wayvia-exit`，Hysteria2 一并重载）。
+- 控制目录：阿里云 `config.yaml` 即 `config-stream.yaml`；`config-udp.yaml`（数据报模式）、`config-hy2.yaml`（外挂转发）、`config-166.yaml`（Trojan TCP）、`config-206.yaml` 都保留。
+- 切换要点：先停 `wayvia-monitor.timer`，并等 `wayvia-monitor.service` 的 ActiveState 变为 inactive（`is-active` 会把运行中的 `activating` 当成未运行）；承载切换期间旧事务每轮都会触发重建，改动主机资源，导致 `BASELINE_CHANGED`。旧 VPN 客户端在重连时也要先停掉。
