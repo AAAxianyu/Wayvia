@@ -25,12 +25,12 @@
       "independent_new_process_exit": 0,
       "recovery_stdout": [
         {
-          "id": "48b9b713bdfd4131932052667554f592",
+          "id": "4528967baea246c3b10169084c74fc40",
           "role": "ingress",
           "revision": "recovery-lab",
           "state": "ROLLED_BACK",
-          "deadline": "2026-12-08T03:42:46.699244+00:00",
-          "updated_at": "2026-12-08T03:42:36.978561+00:00",
+          "deadline": "2026-12-08T05:40:36.599636+00:00",
+          "updated_at": "2026-12-08T05:40:26.823269+00:00",
           "evidence": null,
           "error": null,
           "predecessor_id": null,
@@ -42,7 +42,7 @@
           "submitted_digest": null,
           "effective_digest": null,
           "current": false,
-          "generation": "48b9b713bdfd4131932052667554f592",
+          "generation": "4528967baea246c3b10169084c74fc40",
           "verification_scope": "datapath",
           "blocked_reason": null
         }

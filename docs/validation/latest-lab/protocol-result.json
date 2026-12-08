@@ -36,7 +36,7 @@
         "healthy": false,
         "check": "vpn_server_identity",
         "client_authenticated": false,
-        "error": "VPN_IDENTITY_FAILED"
+        "error": "VPN_IDENTITY_TIMEOUT"
       }
     },
     {
