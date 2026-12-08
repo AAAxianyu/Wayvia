@@ -167,12 +167,48 @@ wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example
 
 可在同一私有配置中设置 `alternate_probe_url`，指向第二个受信任的 HTTPS IPv4 回显服务。首选回显连接失败、超时或返回 HTTP 错误时，网关才尝试另一回显。如果线路的首选已经是备用地址，则改用全局 `probe_url`。无论使用哪一处回显，返回的 IPv4 都必须与该线路的登记出口一致。证书校验失败、响应格式错误或出口不符会立即阻断连接。
 
-官方客户端的登录状态位于内存。服务器重启后，管理员须恢复固定线路和按需客户端的会话。当前杭州实例分配两个按需槽位，可同时承载两个不同的新增出口，多台终端可以共用同一个出口。自有主线和两个固定商用出口独立运行。在有已验证官方镜像的国内服务器，以 root 身份在仓库目录执行：
+官方客户端的登录状态位于内存。服务器重启后，网络、容器和中转由开机服务恢复，登录仍需管理员执行一条命令。当前杭州实例分配两个按需槽位，可同时承载两个不同的新增出口，多台终端可以共用同一个出口。自有主线和两个固定商用出口独立运行。
+
+#### 开机恢复与登录
+
+`wayvia-official.service` 在 docker 之后、`wayvia-route-pool` 之前运行 `python -m wayvia.provider.fleet boot`，不需要凭据：
+
+- 两个固定客户端运行在专用 docker 网络中，各自使用清单里登记的固定地址。因此重启后适配器配置和本地线路文件不用改写。
+- 固定适配器以 `wayvia-official-upstream@<id>` 运行。开机服务把容器当前的网络命名空间写进 `/run` 下的 drop-in，命名空间不在 docker 目录下会被拒绝。缺少 drop-in 时，单元不会启动。
+- 按需槽位依次执行 `official-slot.sh`，在 `/run` 重新生成中转。
+- 某一项失败时，其余项继续，开机服务以非零退出，错误写入 journal。适配器监听地址与清单不符时不启动，提示执行 `migrate`。
+- 开机服务不登录。客户端登录前，官方线路的连接全部失败，不会改走其他路径。
+
+清单位于 `/etc/wayvia-official.json`，由 root 所有、权限 0600，格式见 `deploy/provider/official-inventory.example.json`。登记出口 IPv4、官方节点名、固定地址和按需槽位都写在这里，凭据不写入。
+
+开机后以 root 执行：
 
 ```sh
-for slot in 1 2; do sh deploy/provider/official-slot.sh "$slot"; done
-/opt/wayvia-provider/.venv/bin/python deploy/provider/login-official-slots.py 1 2
-systemctl start wayvia-route-pool
+fleet() { /opt/wayvia-provider/.venv/bin/python -m wayvia.provider.fleet "$@"; }
+fleet status          # 只读：0 就绪，3 需要登录，1 有故障
+fleet signin          # 只询问一次账号和密码，用于全部客户端
+fleet status --probe  # 另外核对固定线路的出口 IPv4
 ```
+
+`signin` 逐个登录客户端并切到全局模式。固定客户端还要选中登记节点，并在容器内经官方代理核对出口 IPv4；出口不符或选不中节点时，停止对应适配器，该线路保持关闭。按需槽位全部就绪后重启 `wayvia-route-pool`。凭据只保留在这个进程的内存里，结束时清除。
+
+#### 从手工恢复迁移（一次性）
+
+旧部署的 `wayvia-upstream-jp/sg` 把命名空间路径写死在 `/etc` 单元中，固定客户端在默认 bridge 上，地址随启动顺序变化。迁移会断开固定线路，迁移后需要重新登录。请在维护窗口内以 root 执行：
+
+```sh
+install -m 0644 deploy/provider/wayvia-official.service deploy/provider/wayvia-official-upstream@.service /etc/systemd/system/
+install -m 0600 /secure/wayvia-official.json /etc/wayvia-official.json
+systemctl daemon-reload
+systemctl disable --now wayvia-upstream-jp wayvia-upstream-sg
+fleet boot --recreate                         # 在新网络上重建固定客户端；适配器尚未迁移时报错属正常
+fleet migrate --backup-dir /root/wayvia-official-migrate-$(date +%Y%m%d%H%M%S)
+fleet boot
+systemctl enable wayvia-official
+systemctl restart wayvia-provider             # 网关重新读取本地线路文件
+fleet signin && fleet status --probe
+```
+
+`migrate` 只改写适配器的监听地址，以及 `bindings` 所列文件中与固定 id 同名条目的 `server`。改写前把原文件备份到指定目录。`sing-box check` 失败时全部回滚。地址已经一致时不做任何改动。`login-official-slots.py` 仍可单独使用；`signin` 的槽位部分覆盖了它的功能。
 
 固定适配器恢复脚本生成三条原线路配置时，需同时保留既有的所有 `on_demand` 条目与其原先的私有 `subscription_ref`。新目录发布前后比对现有订阅的设备归属、令牌摘要、有效期与撤销状态。生产实例和测试终端的实际验收范围见[目录上线记录](validation/official-catalog-2026-11-23/README.md)。

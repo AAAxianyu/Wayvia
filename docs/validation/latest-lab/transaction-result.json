@@ -22,7 +22,7 @@
     {
       "name": "api_pending_device",
       "result": {
-        "id": "38f90dc7a2964a9694fdc88947ad097d",
+        "id": "cd3be6f4808945ac9efb98711a4833b1",
         "status": "pending",
         "api_cli_same_store": true
       }
@@ -30,26 +30,26 @@
     {
       "name": "exit_apply_confirm",
       "result": {
-        "id": "c973283bb305428f98306e252a1aaf34",
+        "id": "7d94622f21514548879e95d4990a5f52",
         "state": "ACTIVE",
         "role": "exit",
-        "revision": "6afb5778ae9368e75dac4d1ece6aeaf8cfaea838450fe18bc74e7d9ee19c8fff"
+        "revision": "a798f5225e872caa9b996a11c0bdd1108ef841f2fe581ace4e11c9a690382b45"
       }
     },
     {
       "name": "ingress_apply_confirm",
       "result": {
-        "id": "bcbd96f8ca8c460899c72356c01b761f",
+        "id": "3a902a20611f4bbc99ad63816c30af59",
         "state": "ACTIVE",
         "role": "ingress",
-        "revision": "6afb5778ae9368e75dac4d1ece6aeaf8cfaea838450fe18bc74e7d9ee19c8fff"
+        "revision": "a798f5225e872caa9b996a11c0bdd1108ef841f2fe581ace4e11c9a690382b45"
       }
     },
     {
       "name": "confirmed_publication",
       "result": {
         "status": "published_and_fetched",
-        "revision": "6afb5778ae9368e75dac4d1ece6aeaf8cfaea838450fe18bc74e7d9ee19c8fff",
+        "revision": "a798f5225e872caa9b996a11c0bdd1108ef841f2fe581ace4e11c9a690382b45",
         "no_store": true
       }
     },
@@ -57,24 +57,24 @@
       "name": "subscribed_entry_to_exit",
       "result": {
         "target": "foreign",
-        "peer": "172.30.0.3"
+        "peer": "192.168.224.3"
       }
     },
     {
       "name": "exit_successive_generation_rollback",
       "result": {
-        "predecessor": "c973283bb305428f98306e252a1aaf34",
-        "successor": "c9b1c29a68ad4bfa8d9de525be2414b3",
-        "third": "5e74a25e8b5841a3878f91f8faa6aba0",
+        "predecessor": "7d94622f21514548879e95d4990a5f52",
+        "successor": "c4442ac0159d4b988ecca939834f9f66",
+        "third": "f997be4276e14af2a0f96116037d4bcc",
         "both_predecessors_restored_active": true
       }
     },
     {
       "name": "ingress_successive_generation_rollback",
       "result": {
-        "predecessor": "bcbd96f8ca8c460899c72356c01b761f",
-        "successor": "95b67a4a622649d681e991f6771eefbe",
-        "third": "6337f8d6297847719dbdee4bc807f493",
+        "predecessor": "3a902a20611f4bbc99ad63816c30af59",
+        "successor": "d6500748622b4bb5a11795b666e754e4",
+        "third": "fde29a80b0424f9da2e4e501df7a8267",
         "listener_sequence": [
           443,
           8443,
@@ -83,10 +83,10 @@
           443
         ],
         "observed_start_delays_seconds": [
-          4.000952,
-          4.001408,
-          4.001908,
-          4.001777
+          4.011986,
+          4.001479,
+          4.001207,
+          4.003623
         ],
         "carrier_api_start_delay_seconds": 4,
         "delayed_apply_and_both_rollbacks_passed": true,
@@ -99,7 +99,7 @@
       "name": "restored_generation_entry",
       "result": {
         "target": "foreign",
-        "peer": "172.30.0.3"
+        "peer": "192.168.224.3"
       }
     },
     {
@@ -115,7 +115,7 @@
         "status": "ACTIVE",
         "target": {
           "target": "foreign",
-          "peer": "172.30.0.3"
+          "peer": "192.168.224.3"
         }
       }
     },
@@ -132,7 +132,7 @@
         "status": "ACTIVE",
         "target": {
           "target": "foreign",
-          "peer": "172.30.0.3"
+          "peer": "192.168.224.3"
         }
       }
     },
@@ -156,7 +156,7 @@
       "name": "recovered_generation_entry",
       "result": {
         "target": "foreign",
-        "peer": "172.30.0.3"
+        "peer": "192.168.224.3"
       }
     },
     {
@@ -179,7 +179,7 @@
       "name": "reinstalled_software_entry",
       "result": {
         "target": "foreign",
-        "peer": "172.30.0.3"
+        "peer": "192.168.224.3"
       }
     },
     {

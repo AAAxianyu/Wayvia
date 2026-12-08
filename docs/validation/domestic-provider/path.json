@@ -27,6 +27,8 @@
     "validated_node_rotation",
     "last_good_cache_after_restart",
     "revoked_device_blocked",
-    "revocation_survives_restart"
+    "revocation_survives_restart",
+    "published_selector_switches_verified_egress",
+    "revocation_removes_alternate_route"
   ]
 }

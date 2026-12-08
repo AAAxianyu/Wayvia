@@ -1,0 +1,319 @@
+import json
+import subprocess
+import zlib
+from pathlib import Path
+
+import pytest
+
+from wayvia.provider.fleet import Fleet, FleetError, Inventory, main
+
+EXAMPLE = Path(__file__).parents[2] / "deploy/provider/official-inventory.example.json"
+
+
+def pid(name):
+    return zlib.crc32(name.encode()) % 100000 + 2
+
+
+def raw_inventory(tmp_path):
+    raw = json.loads(EXAMPLE.read_text())
+    raw.update(secrets=str(tmp_path / "secrets"), systemd_runtime=str(tmp_path / "run"))
+    return raw
+
+
+def logged_out():
+    return {"logged_in": False, "running": False, "mode": "rule"}
+
+
+def ready(selected, port=29080):
+    nodes = [{"id": f"n{i}", "name": name, "selected": name == selected}
+             for i, name in enumerate(["日本 01", "新加坡 01", "香港 01"])]  # fmt: skip
+    return {
+        "logged_in": True,
+        "running": True,
+        "mode": "global",
+        "allow_lan": False,
+        "transparent": False,
+        "mixed_port": port,
+        "groups": [{"name": "GLOBAL", "selectable": True, "nodes": nodes}],
+    }
+
+
+class FakeSlot:
+    def __init__(self, host, number):
+        self.host, self.number = host, number
+
+    def action(self, action, payload=None):
+        return self.host.client(f"slot{self.number}", action, payload)
+
+
+class FakeHost:
+    def __init__(self, tmp_path):
+        self.tmp = tmp_path
+        self.calls = []
+        self.containers = {}
+        self.networks = {}
+        self.active = set()
+        self.clients = {}
+        self.exits = {}
+        self.fail = {}
+
+    # Docker / systemd -------------------------------------------------------
+    def run(self, *args, check=True, **kwargs):
+        self.calls.append(args)
+        code, out = 0, ""
+        if args[:3] == ("docker", "network", "create"):
+            self.networks[args[-1]] = args[args.index("--subnet") + 1]
+        elif args[:2] == ("docker", "run"):
+            name = args[args.index("--name") + 1]
+            net, ip = args[args.index("--network") + 1], args[args.index("--ip") + 1]
+            self.containers[name] = {"net": net, "ip": ip, "running": True, "ns": name}
+        elif args[:2] == ("docker", "rm"):
+            self.containers.pop(args[-1])
+        elif args[:2] == ("docker", "start"):
+            self.containers[args[-1]]["running"] = True
+        elif args[:2] == ("systemctl", "is-active"):
+            code = 0 if args[-1] in self.active else 3
+        elif args[:2] in {("systemctl", "restart"), ("systemctl", "start")}:
+            self.active.add(args[-1])
+        elif args[:2] == ("systemctl", "stop"):
+            self.active.discard(args[-1])
+        elif args[0] == "nsenter":
+            out = self.exits[args[2]]
+        key = next((k for k in self.fail if k == args[: len(k)]), None)
+        if key:
+            code = 1
+        if code and check:
+            raise subprocess.CalledProcessError(code, list(args), "", "boom")
+        return subprocess.CompletedProcess(args, code, out, "")
+
+    def inspect(self, kind, name):
+        if kind == "network":
+            subnet = self.networks.get(name)
+            return subnet and {"IPAM": {"Config": [{"Subnet": subnet}]}}
+        c = self.containers.get(name)
+        if c is None:
+            return None
+        return {
+            "State": {"Running": c["running"], "Pid": pid(name)},
+            "NetworkSettings": {
+                "Networks": {c["net"]: {"IPAddress": c["ip"]}},
+                "SandboxKey": f"/run/docker/netns/{c['ns']}",
+            },
+        }
+
+    def read(self, path):
+        return Path(path).read_text()
+
+    def exists(self, path):
+        return str(path).startswith("/proc/") or Path(path).exists()
+
+    def write(self, path, text, *, like=None, mode=0o644):
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(text)
+
+    def sleep(self, seconds):
+        pass
+
+    # Official clients -------------------------------------------------------
+    def pid_of(self, control):
+        for name in self.containers:
+            if f"/proc/{pid(name)}/" in str(control):
+                return name
+        raise OSError("no client")
+
+    def operate(self, control, action, payload=None):
+        return self.client(self.pid_of(control), action, payload)
+
+    def client(self, key, action, payload):
+        self.calls.append(("client", key, action, payload))
+        state = self.clients.setdefault(key, logged_out())
+        if action == "login":
+            assert payload == {"email": "a@example.org", "password": "pw"}
+            state.update(ready(None) | {"running": False, "mode": "rule"})
+        elif action == "start":
+            state["running"] = True
+        elif action == "mode":
+            state["mode"] = payload["mode"]
+        elif action == "select":
+            for node in state["groups"][0]["nodes"]:
+                node["selected"] = node["id"] == payload["id"]
+        return json.loads(json.dumps(state))
+
+    def slot(self, relays, number):
+        return FakeSlot(self, number)
+
+
+@pytest.fixture
+def setup(tmp_path):
+    raw = raw_inventory(tmp_path)
+    inv = Inventory.load(raw)
+    secrets = tmp_path / "secrets"
+    secrets.mkdir()
+    for item in inv.fixed:
+        inbound = {"type": "shadowsocks", "listen": item.ip, "listen_port": 28842}
+        (secrets / f"adapter-{item.id}.json").write_text(json.dumps({"inbounds": [inbound]}))
+    host, lines = FakeHost(tmp_path), []
+    return inv, host, lines, Fleet(inv, host, lines.append)
+
+
+def test_inventory_rejects_addresses_outside_the_network(tmp_path):
+    raw = raw_inventory(tmp_path)
+    raw["fixed"][0]["ip"] = "172.17.0.2"
+    with pytest.raises(FleetError, match="outside"):
+        Inventory.load(raw)
+    raw = raw_inventory(tmp_path)
+    raw["probe_url"] = "http://api.ipify.org"
+    with pytest.raises(FleetError, match="HTTPS"):
+        Inventory.load(raw)
+
+
+def test_boot_starts_everything_without_logging_in(setup, tmp_path):
+    inv, host, lines, fleet = setup
+    assert fleet.boot() == 0
+    assert host.networks == {"wayvia-official": "10.89.64.0/24"}
+    assert {n: (c["ip"], c["running"]) for n, c in host.containers.items()} == {
+        "wayvia-yiyunti-trial-a": ("10.89.64.11", True),
+        "wayvia-yiyunti-trial-b": ("10.89.64.12", True),
+    }
+    dropin = tmp_path / "run/wayvia-official-upstream@jp.service.d/netns.conf"
+    assert dropin.read_text() == (
+        "[Service]\nNetworkNamespacePath=/run/docker/netns/wayvia-yiyunti-trial-a\n"
+    )
+    assert ("sh", inv.option("slot_script"), "1") in host.calls
+    assert ("sh", inv.option("slot_script"), "2") in host.calls
+    assert host.active == {
+        "wayvia-official-upstream@jp.service",
+        "wayvia-official-upstream@sg.service",
+    }
+    assert not [c for c in host.calls if c[0] == "client"]
+    assert "--restart=no" in next(c for c in host.calls if c[:2] == ("docker", "run"))
+
+
+def test_second_boot_restarts_only_when_the_namespace_changed(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    host.calls.clear()
+    assert fleet.boot() == 0
+    assert not [c for c in host.calls if c[:2] == ("systemctl", "restart")]
+    host.containers["wayvia-yiyunti-trial-b"]["ns"] = "fresh"
+    host.calls.clear()
+    fleet.boot()
+    assert [c for c in host.calls if c[:2] == ("systemctl", "restart")] == [
+        ("systemctl", "restart", "wayvia-official-upstream@sg.service")
+    ]
+
+
+def test_boot_recreates_a_stopped_misplaced_client_but_never_a_running_one(setup):
+    inv, host, lines, fleet = setup
+    host.containers["wayvia-yiyunti-trial-a"] = {
+        "net": "bridge", "ip": "172.17.0.3", "running": False, "ns": "old"
+    }  # fmt: skip
+    assert fleet.boot() == 0
+    assert host.containers["wayvia-yiyunti-trial-a"]["ip"] == "10.89.64.11"
+
+    host.containers["wayvia-yiyunti-trial-b"] = {
+        "net": "bridge", "ip": "172.17.0.2", "running": True, "ns": "live"
+    }  # fmt: skip
+    assert fleet.boot() == 1
+    assert host.containers["wayvia-yiyunti-trial-b"]["ip"] == "172.17.0.2"
+    assert "wayvia-official-upstream@sg.service" not in host.active
+    assert any("--recreate" in line for line in lines)
+    assert fleet.boot(recreate=True) == 0
+    assert host.containers["wayvia-yiyunti-trial-b"]["ip"] == "10.89.64.12"
+
+
+def test_boot_keeps_other_clients_going_and_refuses_unmigrated_bindings(setup, tmp_path):
+    inv, host, lines, fleet = setup
+    adapter = tmp_path / "secrets/adapter-sg.json"
+    adapter.write_text(json.dumps({"inbounds": [{"listen": "172.17.0.3"}]}))
+    host.fail[("sh", inv.option("slot_script"), "1")] = True
+    assert fleet.boot() == 1
+    assert host.active == {"wayvia-official-upstream@jp.service"}
+    assert ("sh", inv.option("slot_script"), "2") in host.calls
+    assert any("sg" in line and "migrate" in line for line in lines)
+    assert any(line.startswith("error slot 1") for line in lines)
+
+
+def test_boot_rejects_a_namespace_outside_docker(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    host.containers["wayvia-yiyunti-trial-a"]["ns"] = "../../../proc/1/ns/net"
+    assert fleet.boot() == 1
+    assert "wayvia-official-upstream@jp.service" not in host.active
+
+
+def test_signin_asks_once_pins_nodes_and_verifies_exits(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    for item in inv.fixed:
+        host.exits[str(pid(item.container))] = item.exit + "\n"
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 0
+    for item in inv.fixed:
+        assert fleet.pinned(host.clients[item.container], item.node)
+    assert host.clients["slot1"]["logged_in"] and host.clients["slot2"]["mode"] == "global"
+    assert ("systemctl", "restart", "wayvia-route-pool") in host.calls
+    assert fleet.status() == 0
+
+
+def test_signin_closes_a_fixed_route_whose_exit_moved(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    jp, sg = inv.fixed
+    host.exits[str(pid(jp.container))] = "198.51.100.1"
+    host.exits[str(pid(sg.container))] = sg.exit
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 1
+    assert "wayvia-official-upstream@jp.service" not in host.active
+    assert "wayvia-official-upstream@sg.service" in host.active
+    assert ("systemctl", "restart", "wayvia-route-pool") not in host.calls
+
+
+def test_status_reports_signin_needed_without_side_effects(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    host.calls.clear()
+    assert fleet.status() == 3
+    assert lines[-4:] == ["jp: needs signin", "sg: needs signin",
+                          "slot 1: needs signin", "slot 2: needs signin"]  # fmt: skip
+    mutating = {"login", "start", "mode", "select"}
+    assert not [c for c in host.calls if c[0] == "client" and c[2] in mutating]
+    assert not [c for c in host.calls if c[0] in {"docker"} or c[1:2] == ("restart",)]
+
+
+def test_migrate_moves_bindings_and_rolls_back_on_failure(setup, tmp_path):
+    inv, host, lines, fleet = setup
+    secrets = tmp_path / "secrets"
+    for name, item in zip(["172.17.0.2", "172.17.0.3"], inv.fixed, strict=True):
+        (secrets / f"adapter-{item.id}.json").write_text(
+            json.dumps({"inbounds": [{"type": "shadowsocks", "listen": name}]})
+        )
+    proxies = [{"name": "legacy", "type": "ss", "server": "127.0.0.1"},
+               {"name": "jp", "type": "ss", "server": "172.17.0.2"},
+               {"name": "sg", "type": "ss", "server": "172.17.0.3"}]  # fmt: skip
+    for ref in inv.bindings:
+        (secrets / ref).write_text(json.dumps({"proxies": proxies}))
+    before = {p.name: p.read_text() for p in secrets.iterdir()}
+
+    host.fail[("runuser",)] = True
+    with pytest.raises(subprocess.CalledProcessError):
+        fleet.migrate(tmp_path / "backup-1")
+    assert {p.name: p.read_text() for p in secrets.iterdir()} == before
+
+    host.fail.clear()
+    assert fleet.migrate(tmp_path / "backup-2") == 0
+    doc = json.loads((secrets / "local-lines").read_text())
+    assert [p["server"] for p in doc["proxies"]] == ["127.0.0.1", "10.89.64.11", "10.89.64.12"]
+    assert json.loads((secrets / "adapter-sg.json").read_text())["inbounds"][0]["listen"] == (
+        "10.89.64.12"
+    )
+    assert len(list((tmp_path / "backup-2").iterdir())) == 4
+    assert fleet.migrate(tmp_path / "backup-3") == 0
+    assert not (tmp_path / "backup-3").exists()
+
+
+def test_cli_requires_root(monkeypatch, capsys):
+    monkeypatch.setattr("os.geteuid", lambda: 1000)
+    with pytest.raises(SystemExit):
+        main(["--inventory", str(EXAMPLE), "status"])
+    assert "root" in capsys.readouterr().err

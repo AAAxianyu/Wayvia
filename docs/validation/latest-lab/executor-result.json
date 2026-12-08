@@ -62,7 +62,7 @@
         "group": "default",
         "txqlen": 1000,
         "link_type": "ether",
-        "address": "62:20:9c:3b:50:23",
+        "address": "46:3d:e2:92:a2:01",
         "broadcast": "ff:ff:ff:ff:ff:ff",
         "link_netnsid": 0,
         "addr_info": [
@@ -77,7 +77,7 @@
           },
           {
             "family": "inet6",
-            "local": "fe80::6020:9cff:fe3b:5023",
+            "local": "fe80::443d:e2ff:fe92:a201",
             "prefixlen": 64,
             "scope": "link",
             "tentative": true,
@@ -100,8 +100,8 @@
     ],
     "counter_after": [
       [
-        8,
-        552
+        7,
+        476
       ]
     ],
     "counter_only_baseline_unchanged": true,

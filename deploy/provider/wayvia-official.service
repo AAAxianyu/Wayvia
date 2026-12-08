@@ -1,0 +1,16 @@
+[Unit]
+Description=Start Wayvia official clients and relays after boot (no credentials; routes stay closed until signin)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+Before=wayvia-route-pool.service
+ConditionPathExists=/etc/wayvia-official.json
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=240
+ExecStart=/opt/wayvia-provider/.venv/bin/python -m wayvia.provider.fleet boot
+
+[Install]
+WantedBy=multi-user.target

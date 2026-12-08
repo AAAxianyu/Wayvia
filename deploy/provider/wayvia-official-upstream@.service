@@ -1,0 +1,17 @@
+[Unit]
+Description=Private Wayvia upstream %i inside its official client network namespace
+# wayvia-official.service writes the namespace drop-in and starts this unit. Without the
+# drop-in the adapter would run in the host namespace, so the unit refuses to start.
+ConditionPathExists=/run/systemd/system/wayvia-official-upstream@%i.service.d/netns.conf
+
+[Service]
+User=wayvia-provider
+Group=wayvia-provider
+ExecStart=/usr/local/bin/sing-box run -c /var/lib/wayvia-provider/secrets/adapter-%i.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict

@@ -20,36 +20,41 @@ class OperatorConnection(http.client.HTTPConnection):
         self.sock.connect(self.path)
 
 
+def operate(control, action, payload=None):
+    """Run one official operator action and wait for its pending job to finish."""
+    deadline = time.monotonic() + 150
+    while time.monotonic() < deadline:
+        conn = OperatorConnection(control)
+        try:
+            conn.request(
+                "POST",
+                "/" + action,
+                json.dumps(payload or {}).encode(),
+                {"Content-Type": "application/json", "Connection": "close"},
+            )
+            response = conn.getresponse()
+            body = response.read(2 * 1024 * 1024 + 1)
+            if response.status != 200 or len(body) > 2 * 1024 * 1024:
+                raise OSError("official control request failed")
+            data = json.loads(body)
+        finally:
+            conn.close()
+        if not data.get("ok"):
+            raise OSError("official client rejected " + action)
+        if not data.get("pending"):
+            return data["state"]
+        action, payload = "state", {"job": data["job"]}
+        time.sleep(0.25)
+    raise TimeoutError("official control operation timed out")
+
+
 class OfficialSlot:
     def __init__(self, directory, number):
         self.control = Path(directory) / f"{number}-control.sock"
         self.data = Path(directory) / f"{number}-data.sock"
 
     def action(self, action, payload=None):
-        deadline = time.monotonic() + 150
-        while time.monotonic() < deadline:
-            conn = OperatorConnection(self.control)
-            try:
-                conn.request(
-                    "POST",
-                    "/" + action,
-                    json.dumps(payload or {}).encode(),
-                    {"Content-Type": "application/json", "Connection": "close"},
-                )
-                response = conn.getresponse()
-                body = response.read(2 * 1024 * 1024 + 1)
-                if response.status != 200 or len(body) > 2 * 1024 * 1024:
-                    raise OSError("official control request failed")
-                data = json.loads(body)
-            finally:
-                conn.close()
-            if not data.get("ok"):
-                raise OSError("official client rejected " + action)
-            if not data.get("pending"):
-                return data["state"]
-            action, payload = "state", {"job": data["job"]}
-            time.sleep(0.25)
-        raise TimeoutError("official control operation timed out")
+        return operate(self.control, action, payload)
 
     @staticmethod
     def choices(state):

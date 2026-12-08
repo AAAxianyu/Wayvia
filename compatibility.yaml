@@ -1,4 +1,15 @@
 schema_version: 1
+official_boot_recovery_2026_12_07:
+  status: repository_implemented_software_and_isolated_systemd_verified_production_pending
+  branch: codex/domestic-provider
+  software: {python: 3.12.12, uv: 0.9.7, pytest: 8.4.2, tests_passed: 670, warnings: 3}
+  software_gates: {check: passed, demo: passed, test_configs: passed, test_lab: passed}
+  isolated_systemd: {image: wayvia-lab-systemd:locked, systemd: "255.4-1ubuntu8.17", docker_engine: "29.5.2 arm64", dropin_netns: passed, missing_dropin_refused: passed}
+  real_official_image_boot: unverified
+  production_migration: not_performed
+  production_reboot_exercised: false
+  credentials_persisted: false
+  evidence: docs/validation/official-boot-2026-12-07/README.md
 tokyo_166_exit_2026_12_01:
   role: exit
   production_scope: independent_exit_deployed_and_confirmed
