@@ -50,7 +50,9 @@ wayvia --system device history-prune
 }
 ```
 
-这些阈值只决定告警展示，不修改健康判定或恢复策略。可选 `usage_database` 指向同机私有 control.db，只读检查统计心跳，不执行迁移。audit/peer 默认为可选；若该部署承诺这些来源，可加入 required_sources。每个 watch 必须配置两个角色，共最多 16 个 watch。改变 watch 合约须使用新状态库，不能静默改变旧告警范围。
+这些阈值只决定告警展示，不修改健康判定或恢复策略。可选 `usage_database` 指向同机私有 control.db，只读检查统计心跳，不执行迁移。
+
+另有三组阈值默认关闭，不配即不判断（ADR 018）：`min_memory_available_bytes` 与 `max_memory_pressure_avg60`（主机可用内存与 PSI `memory.some.avg60`，只看新鲜样本）；`official_status_file` 与 `official_status_max_age_seconds`（默认 900，读 `wayvia provider fleet status --write-status` 写出的 0600 状态文件，告警器自己不执行任何客户端操作）；`subscription_expiry_warning_days`（需要同时声明 `usage_database`，只读未撤销订阅的最早到期时间）。audit/peer 默认为可选；若该部署承诺这些来源，可加入 required_sources。每个 watch 必须配置两个角色，共最多 16 个 watch。改变 watch 合约须使用新状态库，不能静默改变旧告警范围。
 
 ```sh
 wayvia alerts evaluate /PRIVATE/config.json /PRIVATE/alerts/alerts.db
@@ -71,6 +73,11 @@ wayvia alerts watchdog /PRIVATE/alerts/alerts.db --max-age 60
 | `evidence_persistence_failed` / `evidence_source_unreadable` | 核对 state 原因、权限/源绑定、SQLite 错误；源不可读期间完整性与业务状态分别未知 |
 | `incident_evidence_expired` | 证据超过原保留期；已清理的证据不能凭空恢复，核对是否有此前授权导出 |
 | `clock_*` / `reported_ntp_offset_spread_excessive` | 核对时间同步和测量来源；偏移差是报告估计值，不是精确跨机误差 |
+| `host_memory_pressure` | 查该角色主机的内存与 PSI 走势；样本缺字段时只记 `host_memory_unknown`，不当作健康 |
+| `official_signin_required` / `official_route_unavailable` | 到出口主机运行 `wayvia provider fleet status` 核对线路，需要登录时由管理员执行一次登录；告警器不代为操作 |
+| `official_status_stale` / `official_status_unreadable` | 核对写状态文件的定时任务与文件权限；这是"不知道"，不是线路正常 |
+| `subscription_expiring` / `subscription_expired` | 查控制库确认是哪些订阅到期并与用户确认续期；已撤销的订阅不计入 |
+| `subscription_state_unreadable` | 核对控制库路径、权限与表结构；期间到期状态未知 |
 
 事件里有 role/run/revision/generation 和 incident ID、时间窗、coverage 与 uncertainty；用配置里的对应 source 路径运行 `wayvia diagnostics timeline --source ... --source ... --incident INCIDENT_ID` 查看证据。没有 incident 的完整性事件用给出的时窗查询。时间相邻不证明共同根因；管理 SSH、探针传输错误也不等于业务故障。
 
@@ -79,6 +86,8 @@ wayvia alerts watchdog /PRIVATE/alerts/alerts.db --max-age 60
 ## 投递是独立显式动作
 
 配置省略 channel 时不能发送。可设 `{"kind":"directory","destination":"/PRIVATE_NEW_CHANNEL"}`，或 `{"kind":"https","destination":"https://EXPLICIT_RECEIVER/PATH","authorization_file":"/PRIVATE/channel-secret.json"}`。秘密文件 0600，只含 `bearer_token`；URL 不允许内嵌认证、query 或 fragment。这里没有真实渠道配置。
+
+邮件渠道为 `{"kind":"smtp","destination":"ONE_RECIPIENT@EXAMPLE","authorization_file":"/PRIVATE/mail.json"}`（ADR 018）。私有文件 0600，含 `host`、`port`（465 隐式 TLS 或 587 STARTTLS，明文 25 永不使用）、`sender`、`username`、`password`；配置里只有收件地址，账号与授权码不进仓库和日志。证书按系统信任库校验。正文只含看守名、原因、时间窗、降级角色、证据年龄与采样覆盖率，不含订阅链接、密码或连接目标；`Message-ID` 与 `X-Wayvia-Event` 都是事件 id，接收方按它去重。建议从出口主机发送：阿里云默认封锁出站 25，入口卡死时入口自己也发不出去。
 
 ```sh
 wayvia alerts deliver /PRIVATE/config.json /PRIVATE/alerts/alerts.db --authorize-send

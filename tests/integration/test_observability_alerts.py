@@ -41,8 +41,8 @@ def row(store, at, kind=None, **values):
     }
 
 
-@pytest.fixture
-def setup(tmp_path):
+def build(tmp_path):
+    """Two synthetic rolling stores, one watch over both roles and a fresh alert store."""
     stores, sources = [], []
     for role in ("ingress", "exit"):
         directory = tmp_path / role
@@ -79,6 +79,11 @@ def setup(tmp_path):
         return SimpleNamespace(free=10000000)
 
     return config, stores, state, disk
+
+
+@pytest.fixture
+def setup(tmp_path):
+    return build(tmp_path)
 
 
 def evaluate(setup, now=NOW):

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-08T07:23:50.878392+00:00",
+  "local_date": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "source": {
+    "base_commit": "474f6bf56c5af4afc894ec0583d7e90edee713d1",
+    "branch": "main",
+    "revision_scope": "working tree changes delivered with this evidence: carrier profiles, paced carrier, per-route congestion control, alert causes and smtp delivery"
+  },
+  "software_delivery": "passed",
+  "isolated_validation": "passed_software_gates_only_no_carrier_mode_comparison",
+  "real_deployment_acceptance": "not_executed",
+  "commands": [
+    {
+      "command": "make check",
+      "exit_code": 0,
+      "log": "make-check.txt",
+      "log_sha256": "fd94fbf8e58dcb8e79769f0f72ba137daa7b13a5e615083d33694286cce5d087",
+      "result": "756 passed, 3 existing deprecation warnings"
+    },
+    {
+      "command": "make demo",
+      "exit_code": 0,
+      "log": "make-demo.txt",
+      "log_sha256": "b434fbb5016c493e1e30588627ee8713ec4e8429f812995472c7031bb8df17f2",
+      "result": "simulated control plane only"
+    },
+    {
+      "command": "make test-configs",
+      "exit_code": 0,
+      "log": "make-test-configs.txt",
+      "log_sha256": "1e1f2009fe0dcd374df63467913b9cc39a9df0cdd5a3e4cd444281804a153acc",
+      "result": "11 real artifacts validated"
+    },
+    {
+      "command": "make test-lab",
+      "exit_code": 0,
+      "log": "make-test-lab.txt",
+      "log_sha256": "c8dd4b6b21b78b2a511ad2a7e2c4ef0fe3ffdc89cde47726ee757d90150c7fab",
+      "result": "disposable aarch64 Linux containers, transactions and recovery passed"
+    }
+  ],
+  "new_tests": {
+    "tests/unit/test_carrier_profiles.py": 23,
+    "tests/contract/test_carrier_route_plan.py": 3,
+    "tests/integration/test_alert_host_and_email.py": 33,
+    "tests/unit/test_official_fleet.py": 3,
+    "total": 62
+  },
+  "environment": {
+    "host": "macOS arm64 development machine",
+    "python": "3.12.12",
+    "uv": "0.9.7",
+    "pytest": "8.4.2",
+    "docker_engine": "29.5.2 arm64"
+  },
+  "not_verified": [
+    "paced_hysteria2_not_compared_on_the_current_166_line",
+    "per_route_bbr_not_applied_on_a_real_kernel",
+    "carrier_profile_switch_not_exercised_through_plan_apply_confirm",
+    "no_mail_sent_to_any_real_address",
+    "exit_host_ingress_probe_timer_not_implemented"
+  ],
+  "production_changes": "none"
+}

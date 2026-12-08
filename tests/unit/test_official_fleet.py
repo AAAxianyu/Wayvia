@@ -312,6 +312,48 @@ def test_migrate_moves_bindings_and_rolls_back_on_failure(setup, tmp_path):
     assert not (tmp_path / "backup-3").exists()
 
 
+def test_status_writes_an_owner_private_file_for_the_alert_evaluator(setup, tmp_path):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    path = tmp_path / "official-status.json"
+    assert fleet.status(write_status=path) == 3
+    report = json.loads(path.read_text())
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert report["schema_version"] == 1 and report["code"] == 3
+    assert report["items"] == [
+        {"id": "jp", "state": "needs_signin"},
+        {"id": "sg", "state": "needs_signin"},
+        {"id": "slot-1", "state": "needs_signin"},
+        {"id": "slot-2", "state": "needs_signin"},
+    ]
+    # Route names and their state only: no credentials, container names or exits.
+    text = path.read_text()
+    for secret in ("10.89.64", "wayvia-yiyunti", "example.org", str(inv.option("secrets"))):
+        assert secret not in text
+
+
+def test_a_signed_in_fleet_reports_every_route_ready(setup, tmp_path):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    for item in inv.fixed:
+        host.exits[str(pid(item.container))] = item.exit + "\n"
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 0
+    path = tmp_path / "official-status.json"
+    assert fleet.status(write_status=path) == 0
+    report = json.loads(path.read_text())
+    assert {item["state"] for item in report["items"]} == {"ready"}
+    assert len(report["items"]) == 4
+
+
+def test_status_without_the_flag_writes_nothing(setup, tmp_path):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    before = set(tmp_path.rglob("*"))
+    assert fleet.status() == 3
+    assert set(tmp_path.rglob("*")) == before
+
+
 def test_cli_requires_root(monkeypatch, capsys):
     monkeypatch.setattr("os.geteuid", lambda: 1000)
     with pytest.raises(SystemExit):

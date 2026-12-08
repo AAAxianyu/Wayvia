@@ -88,7 +88,7 @@
             },
             {
               "family": "inet6",
-              "local": "fe80::8af:86d8:f552:d9d4",
+              "local": "fe80::5140:7a35:70b7:13f4",
               "prefixlen": 64,
               "scope": "link",
               "stable-privacy": true,
@@ -154,7 +154,7 @@
             },
             {
               "family": "inet6",
-              "local": "fe80::8af:86d8:f552:d9d4",
+              "local": "fe80::5140:7a35:70b7:13f4",
               "prefixlen": 64,
               "scope": "link",
               "stable-privacy": true,
@@ -220,7 +220,7 @@
             },
             {
               "family": "inet6",
-              "local": "fe80::8af:86d8:f552:d9d4",
+              "local": "fe80::5140:7a35:70b7:13f4",
               "prefixlen": 64,
               "scope": "link",
               "stable-privacy": true,
@@ -254,7 +254,7 @@
       ],
       "selected_source": "172.28.0.1",
       "stage": "complete_policy",
-      "elapsed_ms": 133,
+      "elapsed_ms": 139,
       "observations": 4
     }
   ],

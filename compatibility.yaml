@@ -1,4 +1,21 @@
 schema_version: 1
+carrier_profiles_and_alert_email_2026_12_07:
+  status: repository_implemented_software_gates_passed_production_pending
+  branch: main
+  adr: [017, 018]
+  software: {python: 3.12.12, uv: 0.9.7, pytest: 8.4.2, tests_passed: 756, tests_added: 62, warnings: 3}
+  software_gates: {check: passed, demo: passed, test_configs: passed_11_artifacts, test_lab: passed}
+  carrier_profiles: {named_profiles: true, active_profile_must_match_running_fields: true, automatic_failover: false}
+  paced_hysteria2: {implemented: true, rates_pairwise_required: true, compared_on_166_line: false}
+  per_route_congestion_control: {action: wayvia_carrier_route, derived_from_sealed_manifest: true, rollback_restores_previous_route: true, applied_on_real_kernel: false}
+  removed: deploy/hysteria2 (8 files, including wayvia-carrier-bbr-route.service)
+  alert_causes_added: [host_memory_pressure, official_signin_required, official_route_unavailable, official_status_stale, official_status_unreadable, subscription_expiring, subscription_expired, subscription_state_unreadable]
+  alert_thresholds_default: disabled_unset_means_not_judged
+  smtp_channel: {ports: [465, 587], plain_25: never_used, account_file_mode: "0600", mail_sent_to_real_address: false}
+  fleet_status_file: {written_by: wayvia provider fleet status --write-status, mode: "0600", contents: route_names_and_state_only}
+  exit_host_ingress_probe_timer: not_implemented
+  production_changes: none
+  evidence: docs/validation/carrier-profiles-2026-12-07/README.md
 official_boot_recovery_2026_12_07:
   status: repository_implemented_software_and_isolated_systemd_verified_production_pending
   branch: codex/domestic-provider

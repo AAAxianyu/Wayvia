@@ -6,16 +6,20 @@ Unknown evidence cannot resolve health alerts. No raw log text reaches notificat
 
 import json
 import os
+import re
 import shutil
+import smtplib
 import sqlite3
+import ssl
 import time
 from contextlib import contextmanager
+from email.message import EmailMessage
 from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 import httpx
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from wayvia import __version__
 from wayvia.evidence import producer_digest, token
@@ -48,6 +52,13 @@ class Watch(BaseModel):
     path_id: ID
     sources: Annotated[list[Source], Field(min_length=1, max_length=2)]
     usage_database: Path | None = None
+    # Private status file written by a separate `wayvia provider fleet status` run.
+    official_status_file: Path | None = None
+    official_status_max_age_seconds: Annotated[int, Field(ge=60, le=86400)] = 900
+    # Unset means the evaluator does not judge host memory or subscription expiry.
+    min_memory_available_bytes: Annotated[int, Field(ge=0)] | None = None
+    max_memory_pressure_avg60: Annotated[float, Field(gt=0, le=100)] | None = None
+    subscription_expiry_warning_days: Annotated[int, Field(ge=1, le=365)] | None = None
     required_sources: list[
         Literal["tcp", "interfaces", "host", "clock", "journal", "audit", "peer"]
     ] = ["tcp", "interfaces", "host", "clock", "journal"]
@@ -64,17 +75,27 @@ class Watch(BaseModel):
     def both_roles(self):
         if {s.role for s in self.sources} != {"ingress", "exit"}:
             raise ValueError("Configure both expected roles, including unavailable sources")
+        if self.subscription_expiry_warning_days and not self.usage_database:
+            raise ValueError("Subscription expiry needs the declared control database")
         return self
 
 
 class Channel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    kind: Literal["directory", "https"]
+    kind: Literal["directory", "https", "smtp"]
     destination: str
     authorization_file: Path | None = None
 
     @model_validator(mode="after")
     def endpoint(self):
+        if self.kind == "smtp":
+            # One ordinary recipient address; the server and account live in the
+            # private authorization file so they never appear in this config.
+            if not self.authorization_file:
+                raise ValueError("Email delivery requires a private authorization file")
+            if not re.fullmatch(r"[^@\s,;<>\"']{1,64}@[a-zA-Z0-9.-]{1,191}", self.destination):
+                raise ValueError("Email delivery requires one plain recipient address")
+            return self
         if self.kind == "https":
             value = urlsplit(self.destination)
             if (
@@ -260,6 +281,27 @@ def inspect_source(source, watch, now, *, disk_usage=shutil.disk_usage):
             ):
                 if now - created > watch.evidence_fresh_seconds:
                     result["causes"].append("health_evidence_expired")
+            if latest and now - timestamp(latest["observed_at"]) <= watch.stale_seconds:
+                # Memory pressure on the host this role runs on. A missing or stale
+                # sample stays unknown; heartbeat causes already report that.
+                host = latest.get("host") or {}
+                available = host.get("memory_available_bytes")
+                pressure = ((host.get("pressure") or {}).get("memory") or {}).get("some") or {}
+                sustained = pressure.get("avg60")
+                if (
+                    watch.min_memory_available_bytes is not None
+                    and isinstance(available, int | float)
+                    and available < watch.min_memory_available_bytes
+                ) or (
+                    watch.max_memory_pressure_avg60 is not None
+                    and isinstance(sustained, int | float)
+                    and sustained > watch.max_memory_pressure_avg60
+                ):
+                    result["causes"].append("host_memory_pressure")
+                elif watch.min_memory_available_bytes is not None and not isinstance(
+                    available, int | float
+                ):
+                    result["uncertainty"].append("host_memory_unknown")
             if latest:
                 if latest["clock_sync"] == "unsynchronized":
                     result["causes"].append("clock_unsynchronized")
@@ -302,6 +344,132 @@ def inspect_source(source, watch, now, *, disk_usage=shutil.disk_usage):
         result["reference"] = None
         result["events"] = []
     return result
+
+
+class MailSettings(BaseModel):
+    """Private sending account for alert email. Never written to logs or events."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    host: Annotated[str, Field(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9.-]{0,254}$")]
+    # Implicit TLS on 465, or STARTTLS on 587. Plain 25 is never used: hosting
+    # providers commonly block it, and it would offer no transport protection.
+    port: Literal[465, 587] = 465
+    sender: Annotated[str, Field(pattern=r"^[^@\s,;<>\"']{1,64}@[a-zA-Z0-9.-]{1,191}$")]
+    username: Annotated[str, Field(min_length=1, max_length=320)]
+    password: Annotated[str, Field(min_length=1, max_length=1024)]
+
+
+def mail_settings(channel):
+    try:
+        return MailSettings.model_validate(read_private(channel.authorization_file))
+    except (ValidationError, TypeError) as exc:
+        raise EvidenceError("ALERT_CHANNEL_INVALID") from exc
+
+
+def mail_message(event_id, data, settings, recipient):
+    """A short readable notice: role, cause, time and evidence age only.
+
+    Subscription links, credentials, connection targets and raw log text are not
+    part of an alert event and are not added here.
+    """
+    causes = data.get("causes") or []
+    body = [
+        f"watch: {data.get('watch_id')} ({data.get('path_id')})",
+        f"category: {data.get('category')}",
+        "causes: " + (", ".join(causes) if causes else "none"),
+        f"window ends: {(data.get('window') or {}).get('end')}",
+    ]
+    if data.get("degraded_roles"):
+        body.append("degraded roles: " + ", ".join(data["degraded_roles"]))
+    for role, evidence in sorted((data.get("last_health_evidence") or {}).items()):
+        age = evidence.get("age_seconds")
+        body.append(
+            f"{role} health evidence: {evidence.get('observed_at')} "
+            f"({'fresh' if evidence.get('fresh') else 'stale'}"
+            + (f", {int(age)}s old" if isinstance(age, int | float) else "")
+            + ")"
+        )
+    for role, value in sorted((data.get("coverage") or {}).items()):
+        fraction = (value or {}).get("fraction")
+        body.append(
+            f"{role} sample coverage: "
+            + (f"{fraction:.2f}" if isinstance(fraction, int | float) else "unknown")
+        )
+    if data.get("next_action"):
+        body += ["", "next action: " + str(data["next_action"])]
+    body += ["", f"event id: {event_id}", f"wayvia {data.get('software_version')}"]
+    message = EmailMessage()
+    message["From"] = settings.sender
+    message["To"] = recipient
+    subject = "Wayvia " + str(data.get("category") or "alert")
+    message["Subject"] = subject + (": " + ", ".join(causes[:3]) if causes else ": resolved")
+    # Receivers deduplicate by event id; the same event always reuses this value.
+    message["Message-ID"] = f"<{event_id}@wayvia.invalid>"
+    message["X-Wayvia-Event"] = event_id
+    message.set_content("\n".join(body) + "\n")
+    return message
+
+
+def send_mail(settings, message, *, factory=None):
+    context = ssl.create_default_context()
+    if factory is not None:
+        client = factory(settings, context)
+    elif settings.port == 465:
+        client = smtplib.SMTP_SSL(settings.host, settings.port, timeout=10, context=context)
+    else:
+        client = smtplib.SMTP(settings.host, settings.port, timeout=10)
+    with client:
+        if settings.port != 465 and factory is None:
+            client.starttls(context=context)
+        client.login(settings.username, settings.password)
+        client.send_message(message)
+
+
+def official_causes(watch, now):
+    """Read the declared official-client status file; never run a client operation."""
+    try:
+        report = read_private(secure_path(watch.official_status_file))
+        if report.get("schema_version") != 1:
+            raise EvidenceError()
+        observed = timestamp(report["observed_at"])
+        states = [str(item.get("state")) for item in report["items"]]
+        if not states or len(states) > 64:
+            raise EvidenceError()
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        ObservationError,
+        EvidenceError,
+    ):
+        return ["official_status_unreadable"]
+    causes = []
+    if observed > now + 5 or now - observed > watch.official_status_max_age_seconds:
+        causes.append("official_status_stale")
+    # A stale file still shows which routes were waiting at the time it was written.
+    if "needs_signin" in states:
+        causes.append("official_signin_required")
+    if {s for s in states} - {"ready", "needs_signin"}:
+        causes.append("official_route_unavailable")
+    return causes
+
+
+def entitlement_causes(watch, now):
+    """Earliest subscription expiry from the declared control database, read-only."""
+    try:
+        with read_entitlements(watch.usage_database) as rows:
+            earliest = rows["earliest_expiry"]
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, EvidenceError):
+        return ["subscription_state_unreadable"]
+    if earliest is None:
+        return []
+    if earliest <= now:
+        return ["subscription_expired"]
+    if earliest - now <= watch.subscription_expiry_warning_days * 86400:
+        return ["subscription_expiring"]
+    return []
 
 
 class AlertStore:
@@ -451,6 +619,10 @@ class AlertStore:
                                 causes.append("usage_observation_stale")
                     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, EvidenceError):
                         causes.append("usage_observation_unreadable")
+                if active and watch.subscription_expiry_warning_days:
+                    causes += entitlement_causes(watch, now)
+                if active and watch.official_status_file:
+                    causes += official_causes(watch, now)
                 for source in sources:
                     for incident in source["incidents"]:
                         conn.execute(
@@ -692,11 +864,12 @@ class AlertStore:
             if not previous or previous[0] != expected:
                 raise EvidenceError("ALERT_CONTRACT_CHANGED")
 
-    def deliver(self, channel, *, authorized, now, transport=None):
+    def deliver(self, channel, *, authorized, now, transport=None, mail_factory=None):
         if not authorized or channel is None:
             raise EvidenceError("ALERT_SEND_NOT_AUTHORIZED")
         headers = {"Content-Type": "application/json"}
-        if channel.authorization_file:
+        settings = mail_settings(channel) if channel.kind == "smtp" else None
+        if channel.kind != "smtp" and channel.authorization_file:
             secret = read_private(channel.authorization_file).get("bearer_token")
             if (
                 not isinstance(secret, str)
@@ -726,6 +899,14 @@ class AlertStore:
                                 raise EvidenceError()
                         else:
                             export_json(json.loads(row["data"]), destination)
+                    elif channel.kind == "smtp":
+                        send_mail(
+                            settings,
+                            mail_message(
+                                row["id"], json.loads(row["data"]), settings, channel.destination
+                            ),
+                            factory=mail_factory,
+                        )
                     else:
                         with (
                             httpx.Client(
@@ -749,7 +930,15 @@ class AlertStore:
                         (now, row["id"]),
                     )
                     sent += 1
-                except (OSError, ValueError, ObservationError, EvidenceError, httpx.HTTPError):
+                except (
+                    OSError,
+                    ValueError,
+                    ObservationError,
+                    EvidenceError,
+                    httpx.HTTPError,
+                    smtplib.SMTPException,
+                    ssl.SSLError,
+                ):
                     conn.execute("UPDATE outbox SET attempts=attempts+1 WHERE id=?", (row["id"],))
                     failed += 1
         expired = self.report(now=now)["outbox_expired"]
@@ -778,6 +967,24 @@ class AlertStore:
                 (str(count + (int(old[0]) if old else 0)),),
             )
         return {"status": "expired_notifications_discarded", "count": count}
+
+
+@contextmanager
+def read_entitlements(path):
+    """Earliest expiry among subscriptions that are neither revoked nor already gone."""
+    path = secure_path(path)
+    conn = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=2)
+    try:
+        conn.execute("PRAGMA query_only=ON")
+        row = conn.execute(
+            "SELECT min(expires_at) FROM subscriptions WHERE revoked_at IS NULL"
+        ).fetchone()
+        value = row[0] if row else None
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int | float)):
+            raise EvidenceError("SUBSCRIPTION_EXPIRY_INVALID")
+        yield {"earliest_expiry": float(value) if value is not None else None}
+    finally:
+        conn.close()
 
 
 @contextmanager

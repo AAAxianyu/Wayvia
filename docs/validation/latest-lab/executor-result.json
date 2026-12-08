@@ -10,7 +10,8 @@
       "namespace": null,
       "interface": null,
       "subnet": null,
-      "shaping": null
+      "shaping": null,
+      "route": null
     },
     {
       "kind": "guard",
@@ -20,7 +21,8 @@
       "namespace": "wayvia-egress",
       "interface": null,
       "subnet": null,
-      "shaping": null
+      "shaping": null,
+      "route": null
     },
     {
       "kind": "veth",
@@ -30,7 +32,8 @@
       "namespace": null,
       "interface": null,
       "subnet": null,
-      "shaping": null
+      "shaping": null,
+      "route": null
     },
     {
       "kind": "guard",
@@ -40,7 +43,8 @@
       "namespace": null,
       "interface": null,
       "subnet": null,
-      "shaping": null
+      "shaping": null,
+      "route": null
     }
   ],
   "observed": {
@@ -62,7 +66,7 @@
         "group": "default",
         "txqlen": 1000,
         "link_type": "ether",
-        "address": "6a:fc:e2:83:ef:84",
+        "address": "9a:ae:e2:bb:78:e9",
         "broadcast": "ff:ff:ff:ff:ff:ff",
         "link_netnsid": 0,
         "addr_info": [
@@ -77,7 +81,7 @@
           },
           {
             "family": "inet6",
-            "local": "fe80::68fc:e2ff:fe83:ef84",
+            "local": "fe80::98ae:e2ff:febb:78e9",
             "prefixlen": 64,
             "scope": "link",
             "tentative": true,

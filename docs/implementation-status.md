@@ -1,5 +1,9 @@
 # Wayvia 实现与验收状态
 
+## 2026-12-07 承载方案由配置选择，告警新增三类原因与邮件投递（仓库已实现，生产未部署）
+
+同一份配置里可以列出多个具名承载方案并指明生效的那个，`wayvia carrier list` / `carrier use` 读取与切换，切换仍走 plan、apply、confirm，不做自动切换。Hysteria2 新增定速（Brutal）模式，上下行速率成对声明；TCP 承载的入口侧 BBR 从外挂单元改为网络事务动作 `wayvia_carrier_route`，由 agent 从密封 manifest 自行重新推导，应用和回滚都有主人。过渡用的 `deploy/hysteria2/` 已删除。告警新增主机内存压力、官方线路需要登录、订阅即将到期三组原因（阈值默认关闭，不配即不判断），`fleet status --write-status` 写出 0600 的线路状态文件供告警器只读，并新增 `smtp` 投递渠道（465/587 加密发信，账号与授权码在 0600 私有文件里）。756 项软件测试、演示、11 项配置检查和完整隔离实验均通过；定速模式未在 166 线路上对比，按路由 BBR 未在真实内核上执行，邮件未向任何真实地址发送。[实现与门禁记录](validation/carrier-profiles-2026-12-07/README.md) · [ADR 017](adr/017-carrier-profiles-and-paced-carrier.md) · [ADR 018](adr/018-alert-causes-and-email-delivery.md)
+
 ## 2026-12-07 官方客户端开机自愈（仓库已实现，生产未部署）
 
 开机服务 `wayvia-official` 会自动拉起固定客户端、按需槽位及其中转，不需要凭据。固定客户端改用专用 docker 网络和固定地址，命名空间由 `/run` 下的 drop-in 提供，不再写死在单元里。重启后只需执行一次 `fleet signin`，账号密码只问一次；它会登录、选节点并核对出口。`fleet status` 只读，不改动任何状态。登录前所有官方线路保持关闭。670 项软件测试、演示、11 项配置检查、完整隔离实验和隔离 systemd 探针均已通过；生产迁移和整机重启演练尚未执行。[实现与验证记录](validation/official-boot-2026-12-07/README.md)

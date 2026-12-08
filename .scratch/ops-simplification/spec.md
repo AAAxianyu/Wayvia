@@ -1,7 +1,7 @@
 # Wayvia 收束与减负：设计与规划
 
 Status: accepted
-Scope: S1 done; other steps planned
+Scope: S1 done; §2.3 1–4 implemented (ADR 017); S6 的告警与邮件已实现（ADR 018），出口侧探测定时任务未做；S2–S5、S7 planned
 Date: 2026-12-07（第三版）
 Branch: main
 
@@ -110,6 +110,8 @@ wayvia-control    非特权，一个 Python 进程：订阅 API、统计、上�
 
 166 保持第二行：线路上是 UDP 443 的 Hysteria2，里面走 OpenVPN TCP。ADR 016 实测过第三行（OpenVPN 也改 UDP）在这条线上更慢，所以没有采用。
 
+**进展（2026-12-07）。** 下面四项已在 `main` 实现并通过四个门禁，见 [ADR 017](../../docs/adr/017-carrier-profiles-and-paced-carrier.md) 与[门禁记录](../../docs/validation/carrier-profiles-2026-12-07/README.md)。定速模式的隔离对比和承载切换的生产演练仍未做。
+
 还需要补的：
 
 1. **Hysteria2 定速模式（Brutal）。** 现在只有 BBR。Brutal 按设定速率发送，丢包也不退让，ADR 015 的单流实测比 BBR 快 10% 到 20%，是更激进的抢带宽方式。它需要配置里新增上下行速率两个字段。风险是设高了会自己堵自己，166 的可用带宽波动很大，所以默认仍用 BBR，Brutal 作为可选项并先在隔离环境对比。
@@ -201,6 +203,8 @@ wayvia-control    非特权，一个 Python 进程：订阅 API、统计、上�
 ### S6 监测与提醒（不新增常驻进程）
 
 收束之后再做，且只用定时任务。
+
+**进展（2026-12-07）。** 三类新原因、`fleet status --write-status` 的状态文件和 `smtp` 投递渠道已实现并通过四个门禁，见 [ADR 018](../../docs/adr/018-alert-causes-and-email-delivery.md)。出口主机上每分钟探测入口的定时任务还没做。邮件尚未启用：还需要用户提供收件地址，并自己把发信账号与授权码写入服务器上的 0600 文件。
 
 - 出口主机上加一个每分钟运行的定时任务，从公网探测阿里云入口。入口卡死时由它发现。
 - 复用现有 `wayvia alerts`，增加三类原因：主机可用内存低、官方线路需要登录、订阅或证书即将到期。

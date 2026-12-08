@@ -21,6 +21,7 @@ import sys
 import tempfile
 import time
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 
 from wayvia.provider.official import OfficialSlot, operate
@@ -386,9 +387,10 @@ class Fleet:
             self.out(f"error {line}")
         return 1 if errors else 0
 
-    def status(self, probe=False):
+    def status(self, probe=False, write_status=None):
         """Read-only. 0 all ready, 3 something needs signin, 1 something is broken."""
         code = 0
+        states = {}
         for item in self.inv.fixed:
             unit = UNIT.format(item.id)
             try:
@@ -396,6 +398,7 @@ class Fleet:
                 state = self.host.operate(control, "state")
                 if not state.get("logged_in"):
                     self.out(f"{item.id}: needs signin")
+                    states[item.id] = "needs_signin"
                     code = max(code, 3)
                     continue
                 if not self.pinned(state, item.node):
@@ -409,22 +412,51 @@ class Fleet:
                         raise FleetError(f"exit {seen} is not the registered {item.exit}")
                     note = f" via {seen}"
                 self.out(f"{item.id}: ready{note}")
+                states[item.id] = "ready"
             except (FleetError, OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
                 self.out(f"{item.id}: broken ({describe(e)})")
+                states[item.id] = "broken"
                 code = 1
         for number in self.inv.slots:
             try:
                 state = self.host.slot(self.inv.option("relays"), number).action("state")
                 if not state.get("logged_in"):
                     self.out(f"slot {number}: needs signin")
+                    states[f"slot-{number}"] = "needs_signin"
                     code = max(code, 3)
                     continue
                 OfficialSlot.choices(state)
                 self.out(f"slot {number}: ready")
+                states[f"slot-{number}"] = "ready"
             except (OSError, ValueError) as error:
                 self.out(f"slot {number}: broken ({describe(error)})")
+                states[f"slot-{number}"] = "broken"
                 code = 1
+        if write_status:
+            self.report_status(write_status, code, states)
         return code
+
+    def report_status(self, path, code, states):
+        """Write an owner-private status file for the independent alert evaluator.
+
+        Only route names and their state: no credentials, node names or exits.
+        """
+        report = {
+            "schema_version": 1,
+            "observed_at": datetime.now(UTC).isoformat(),
+            "code": code,
+            "items": [{"id": name, "state": states[name]} for name in sorted(states)],
+        }
+        path = Path(path)
+        with tempfile.NamedTemporaryFile(
+            "w", dir=path.parent, delete=False, encoding="utf-8"
+        ) as handle:
+            json.dump(report, handle)
+            os.fchmod(handle.fileno(), 0o600)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(handle.name, path)
+        return report
 
     # ----- one-time move to stable addresses ----------------------------------
 
@@ -493,6 +525,10 @@ def main(argv=None):
     sub.add_parser("signin", help="log in, pin and verify every official client")
     status = sub.add_parser("status", help="read-only readiness report")
     status.add_argument("--probe", action="store_true", help="also check fixed exit IPv4")
+    status.add_argument(
+        "--write-status",
+        help="also write an owner-private JSON report for the alert evaluator",
+    )
     migrate = sub.add_parser("migrate", help="move fixed adapters to inventory addresses")
     migrate.add_argument("--backup-dir", required=True)
     args = parser.parse_args(argv)
@@ -506,7 +542,7 @@ def main(argv=None):
         if args.command == "signin":
             return fleet.signin()
         if args.command == "status":
-            return fleet.status(args.probe)
+            return fleet.status(args.probe, args.write_status)
         return fleet.migrate(args.backup_dir)
     except (FleetError, OSError, ValueError) as error:
         print(f"error {describe(error)}", file=sys.stderr)

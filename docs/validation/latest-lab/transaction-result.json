@@ -22,7 +22,7 @@
     {
       "name": "api_pending_device",
       "result": {
-        "id": "2a16dd8fea9a4c47893c612a867fa222",
+        "id": "ee84488b90e741debf513c70e69a0cb0",
         "status": "pending",
         "api_cli_same_store": true
       }
@@ -30,26 +30,26 @@
     {
       "name": "exit_apply_confirm",
       "result": {
-        "id": "6bdc13a7402440118f9f6850435924ec",
+        "id": "d7bc58f994d446c29708bc544766e81b",
         "state": "ACTIVE",
         "role": "exit",
-        "revision": "a798f5225e872caa9b996a11c0bdd1108ef841f2fe581ace4e11c9a690382b45"
+        "revision": "0c110d3bad94e416b23fcbbcafd307b17f7841ae18e91aa39519599ef15a2f5a"
       }
     },
     {
       "name": "ingress_apply_confirm",
       "result": {
-        "id": "8f6b0d62dbd342d1adc234b46a93c5db",
+        "id": "594df2764d5d430c9fb296aa4f63bc08",
         "state": "ACTIVE",
         "role": "ingress",
-        "revision": "a798f5225e872caa9b996a11c0bdd1108ef841f2fe581ace4e11c9a690382b45"
+        "revision": "0c110d3bad94e416b23fcbbcafd307b17f7841ae18e91aa39519599ef15a2f5a"
       }
     },
     {
       "name": "confirmed_publication",
       "result": {
         "status": "published_and_fetched",
-        "revision": "a798f5225e872caa9b996a11c0bdd1108ef841f2fe581ace4e11c9a690382b45",
+        "revision": "0c110d3bad94e416b23fcbbcafd307b17f7841ae18e91aa39519599ef15a2f5a",
         "no_store": true
       }
     },
@@ -63,18 +63,18 @@
     {
       "name": "exit_successive_generation_rollback",
       "result": {
-        "predecessor": "6bdc13a7402440118f9f6850435924ec",
-        "successor": "f350f900e6864665aa0ba70ac1f263a1",
-        "third": "70d8c814666b4845b4ea870591fd76e2",
+        "predecessor": "d7bc58f994d446c29708bc544766e81b",
+        "successor": "ef4000ef2b194f9685e11d065cff1fe4",
+        "third": "50c78f45d57243f8860dd22a3560198c",
         "both_predecessors_restored_active": true
       }
     },
     {
       "name": "ingress_successive_generation_rollback",
       "result": {
-        "predecessor": "8f6b0d62dbd342d1adc234b46a93c5db",
-        "successor": "5d66061a01664a0b94f6bd52af9031d8",
-        "third": "543bffee1b8c4f7798f68c1841407038",
+        "predecessor": "594df2764d5d430c9fb296aa4f63bc08",
+        "successor": "4f0f06bacd1e4ae99c16de12b8b48381",
+        "third": "d0c5f55a08694ef59a25d54b9ccb55b6",
         "listener_sequence": [
           443,
           8443,
@@ -83,10 +83,10 @@
           443
         ],
         "observed_start_delays_seconds": [
-          4.001025,
-          4.001684,
-          4.002123,
-          4.003385
+          4.006467,
+          4.000829,
+          4.008216,
+          4.001048
         ],
         "carrier_api_start_delay_seconds": 4,
         "delayed_apply_and_both_rollbacks_passed": true,
