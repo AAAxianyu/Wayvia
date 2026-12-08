@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-12-08T07:26:47.090807+00:00",
+  "scope": "import cost only; no server started, no socket opened, no configuration loaded",
+  "caveat": "one sample on one machine; request-time rule loading is not included",
+  "environment": {
+    "python": "3.12.12",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "targets": [
+    {
+      "target": "agent",
+      "modules": [
+        "wayvia.agent"
+      ],
+      "resident_after_import_mib": 9.66,
+      "max_rss_mib": 58.12,
+      "resident_after_import_bytes": 10132259,
+      "traced_peak_bytes": 10342274,
+      "max_rss_bytes": 60948480,
+      "module_count": 240,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 5406050,
+          "mib": 5.16
+        },
+        {
+          "file": "python3.12/typing.py",
+          "bytes": 847248,
+          "mib": 0.81
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 438339,
+          "mib": 0.42
+        },
+        {
+          "file": "python3.12/dataclasses.py",
+          "bytes": 407015,
+          "mib": 0.39
+        },
+        {
+          "file": "<frozen abc>",
+          "bytes": 358730,
+          "mib": 0.34
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 152734,
+          "mib": 0.15
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/typing_extensions.py",
+          "bytes": 140239,
+          "mib": 0.13
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/pydantic/types.py",
+          "bytes": 121054,
+          "mib": 0.12
+        }
+      ],
+      "import_time": {
+        "total_ms": 78.7,
+        "slowest": [
+          {
+            "module": "pydantic_core",
+            "cumulative_ms": 9.8
+          },
+          {
+            "module": "dataclasses",
+            "cumulative_ms": 5.7
+          },
+          {
+            "module": "zoneinfo",
+            "cumulative_ms": 5.0
+          },
+          {
+            "module": "inspect",
+            "cumulative_ms": 4.8
+          },
+          {
+            "module": "pathlib",
+            "cumulative_ms": 4.7
+          },
+          {
+            "module": "re",
+            "cumulative_ms": 4.3
+          },
+          {
+            "module": "subprocess",
+            "cumulative_ms": 3.7
+          },
+          {
+            "module": "fnmatch",
+            "cumulative_ms": 3.2
+          }
+        ]
+      }
+    },
+    {
+      "target": "cli",
+      "modules": [
+        "wayvia.cli"
+      ],
+      "resident_after_import_mib": 20.19,
+      "max_rss_mib": 98.28,
+      "resident_after_import_bytes": 21167231,
+      "traced_peak_bytes": 23301456,
+      "max_rss_bytes": 103055360,
+      "module_count": 434,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 11140141,
+          "mib": 10.62
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 1364791,
+          "mib": 1.3
+        },
+        {
+          "file": "python3.12/typing.py",
+          "bytes": 1128389,
+          "mib": 1.08
+        },
+        {
+          "file": "<frozen abc>",
+          "bytes": 623939,
+          "mib": 0.6
+        },
+        {
+          "file": "python3.12/dataclasses.py",
+          "bytes": 443462,
+          "mib": 0.42
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 348268,
+          "mib": 0.33
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/pydantic/fields.py",
+          "bytes": 254667,
+          "mib": 0.24
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/rich/cells.py",
+          "bytes": 212008,
+          "mib": 0.2
+        }
+      ],
+      "import_time": {
+        "total_ms": 165.4,
+        "slowest": [
+          {
+            "module": "httpx",
+            "cumulative_ms": 47.1
+          },
+          {
+            "module": "click",
+            "cumulative_ms": 23.8
+          },
+          {
+            "module": "inspect",
+            "cumulative_ms": 10.9
+          },
+          {
+            "module": "pydantic_core",
+            "cumulative_ms": 9.2
+          },
+          {
+            "module": "smtplib",
+            "cumulative_ms": 4.9
+          },
+          {
+            "module": "annotated_types",
+            "cumulative_ms": 3.7
+          },
+          {
+            "module": "linecache",
+            "cumulative_ms": 3.5
+          },
+          {
+            "module": "dis",
+            "cumulative_ms": 3.2
+          }
+        ]
+      }
+    },
+    {
+      "target": "log_collector",
+      "modules": [
+        "wayvia.telemetry.collector"
+      ],
+      "resident_after_import_mib": 10.09,
+      "max_rss_mib": 59.16,
+      "resident_after_import_bytes": 10580038,
+      "traced_peak_bytes": 10609034,
+      "max_rss_bytes": 62029824,
+      "module_count": 253,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 5711609,
+          "mib": 5.45
+        },
+        {
+          "file": "python3.12/typing.py",
+          "bytes": 844659,
+          "mib": 0.81
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 558528,
+          "mib": 0.53
+        },
+        {
+          "file": "python3.12/dataclasses.py",
+          "bytes": 407431,
+          "mib": 0.39
+        },
+        {
+          "file": "<frozen abc>",
+          "bytes": 346607,
+          "mib": 0.33
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 143020,
+          "mib": 0.14
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/typing_extensions.py",
+          "bytes": 140422,
+          "mib": 0.13
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/pydantic/types.py",
+          "bytes": 121243,
+          "mib": 0.12
+        }
+      ],
+      "import_time": {
+        "total_ms": 58.0,
+        "slowest": [
+          {
+            "module": "pydantic_core",
+            "cumulative_ms": 7.8
+          },
+          {
+            "module": "re",
+            "cumulative_ms": 7.1
+          },
+          {
+            "module": "dataclasses",
+            "cumulative_ms": 4.5
+          },
+          {
+            "module": "inspect",
+            "cumulative_ms": 3.8
+          },
+          {
+            "module": "enum",
+            "cumulative_ms": 2.7
+          },
+          {
+            "module": "zoneinfo",
+            "cumulative_ms": 2.7
+          },
+          {
+            "module": "subprocess",
+            "cumulative_ms": 2.0
+          },
+          {
+            "module": "functools",
+            "cumulative_ms": 1.4
+          }
+        ]
+      }
+    },
+    {
+      "target": "official_fleet",
+      "modules": [
+        "wayvia.provider.fleet"
+      ],
+      "resident_after_import_mib": 5.0,
+      "max_rss_mib": 37.55,
+      "resident_after_import_bytes": 5239938,
+      "traced_peak_bytes": 5317600,
+      "max_rss_bytes": 39370752,
+      "module_count": 154,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 2876344,
+          "mib": 2.74
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 614877,
+          "mib": 0.59
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 260175,
+          "mib": 0.25
+        },
+        {
+          "file": "<frozen abc>",
+          "bytes": 98735,
+          "mib": 0.09
+        },
+        {
+          "file": "python3.12/argparse.py",
+          "bytes": 98177,
+          "mib": 0.09
+        },
+        {
+          "file": "python3.12/ipaddress.py",
+          "bytes": 97734,
+          "mib": 0.09
+        },
+        {
+          "file": "python3.12/collections/__init__.py",
+          "bytes": 87106,
+          "mib": 0.08
+        },
+        {
+          "file": "python3.12/inspect.py",
+          "bytes": 68545,
+          "mib": 0.07
+        }
+      ],
+      "import_time": {
+        "total_ms": 21.0,
+        "slowest": [
+          {
+            "module": "enum",
+            "cumulative_ms": 3.2
+          },
+          {
+            "module": "dis",
+            "cumulative_ms": 1.9
+          },
+          {
+            "module": "ssl",
+            "cumulative_ms": 1.8
+          },
+          {
+            "module": "functools",
+            "cumulative_ms": 1.7
+          },
+          {
+            "module": "collections",
+            "cumulative_ms": 1.2
+          },
+          {
+            "module": "linecache",
+            "cumulative_ms": 1.2
+          },
+          {
+            "module": "socket",
+            "cumulative_ms": 1.0
+          },
+          {
+            "module": "ast",
+            "cumulative_ms": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "target": "recovery_monitor",
+      "modules": [
+        "wayvia.agent.recovery"
+      ],
+      "resident_after_import_mib": 10.42,
+      "max_rss_mib": 61.27,
+      "resident_after_import_bytes": 10929865,
+      "traced_peak_bytes": 14300027,
+      "max_rss_bytes": 64241664,
+      "module_count": 253,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 5764070,
+          "mib": 5.5
+        },
+        {
+          "file": "python3.12/typing.py",
+          "bytes": 845528,
+          "mib": 0.81
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 685121,
+          "mib": 0.65
+        },
+        {
+          "file": "python3.12/dataclasses.py",
+          "bytes": 407015,
+          "mib": 0.39
+        },
+        {
+          "file": "<frozen abc>",
+          "bytes": 358557,
+          "mib": 0.34
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 152558,
+          "mib": 0.15
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/typing_extensions.py",
+          "bytes": 140302,
+          "mib": 0.13
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/pydantic/types.py",
+          "bytes": 121169,
+          "mib": 0.12
+        }
+      ],
+      "import_time": {
+        "total_ms": 88.9,
+        "slowest": [
+          {
+            "module": "pydantic",
+            "cumulative_ms": 13.0
+          },
+          {
+            "module": "pydantic_core",
+            "cumulative_ms": 8.7
+          },
+          {
+            "module": "dataclasses",
+            "cumulative_ms": 5.3
+          },
+          {
+            "module": "json",
+            "cumulative_ms": 4.6
+          },
+          {
+            "module": "inspect",
+            "cumulative_ms": 4.4
+          },
+          {
+            "module": "annotated_types",
+            "cumulative_ms": 3.8
+          },
+          {
+            "module": "re",
+            "cumulative_ms": 3.6
+          },
+          {
+            "module": "subprocess",
+            "cumulative_ms": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "target": "route_pool",
+      "modules": [
+        "wayvia.provider.route_pool"
+      ],
+      "resident_after_import_mib": 6.51,
+      "max_rss_mib": 43.03,
+      "resident_after_import_bytes": 6826116,
+      "traced_peak_bytes": 6890737,
+      "max_rss_bytes": 45121536,
+      "module_count": 191,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 3913450,
+          "mib": 3.73
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 591332,
+          "mib": 0.56
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 285120,
+          "mib": 0.27
+        },
+        {
+          "file": "python3.12/typing.py",
+          "bytes": 190527,
+          "mib": 0.18
+        },
+        {
+          "file": "<frozen abc>",
+          "bytes": 110959,
+          "mib": 0.11
+        },
+        {
+          "file": "python3.12/ipaddress.py",
+          "bytes": 99174,
+          "mib": 0.09
+        },
+        {
+          "file": "python3.12/collections/__init__.py",
+          "bytes": 91576,
+          "mib": 0.09
+        },
+        {
+          "file": "python3.12/logging/__init__.py",
+          "bytes": 86750,
+          "mib": 0.08
+        }
+      ],
+      "import_time": {
+        "total_ms": 50.2,
+        "slowest": [
+          {
+            "module": "logging",
+            "cumulative_ms": 9.3
+          },
+          {
+            "module": "inspect",
+            "cumulative_ms": 3.3
+          },
+          {
+            "module": "re",
+            "cumulative_ms": 3.0
+          },
+          {
+            "module": "traceback",
+            "cumulative_ms": 2.9
+          },
+          {
+            "module": "ssl",
+            "cumulative_ms": 2.3
+          },
+          {
+            "module": "subprocess",
+            "cumulative_ms": 2.1
+          },
+          {
+            "module": "collections",
+            "cumulative_ms": 1.7
+          },
+          {
+            "module": "enum",
+            "cumulative_ms": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "target": "subscription_api",
+      "modules": [
+        "wayvia.api",
+        "uvicorn"
+      ],
+      "resident_after_import_mib": 19.78,
+      "max_rss_mib": 96.67,
+      "resident_after_import_bytes": 20741840,
+      "traced_peak_bytes": 21178071,
+      "max_rss_bytes": 101367808,
+      "module_count": 435,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 10396271,
+          "mib": 9.91
+        },
+        {
+          "file": "python3.12/typing.py",
+          "bytes": 1297780,
+          "mib": 1.24
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 1035245,
+          "mib": 0.99
+        },
+        {
+          "file": "<frozen abc>",
+          "bytes": 646447,
+          "mib": 0.62
+        },
+        {
+          "file": "python3.12/dataclasses.py",
+          "bytes": 496655,
+          "mib": 0.47
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 382935,
+          "mib": 0.37
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/pydantic/fields.py",
+          "bytes": 267907,
+          "mib": 0.26
+        },
+        {
+          "file": ".venv/lib/python3.12/site-packages/pydantic_core/core_schema.py",
+          "bytes": 259775,
+          "mib": 0.25
+        }
+      ],
+      "import_time": {
+        "total_ms": 122.7,
+        "slowest": [
+          {
+            "module": "pydantic",
+            "cumulative_ms": 25.3
+          },
+          {
+            "module": "pydantic_core",
+            "cumulative_ms": 21.1
+          },
+          {
+            "module": "asyncio",
+            "cumulative_ms": 10.9
+          },
+          {
+            "module": "dataclasses",
+            "cumulative_ms": 4.4
+          },
+          {
+            "module": "re",
+            "cumulative_ms": 3.7
+          },
+          {
+            "module": "annotated_types",
+            "cumulative_ms": 3.7
+          },
+          {
+            "module": "inspect",
+            "cumulative_ms": 3.4
+          },
+          {
+            "module": "ssl",
+            "cumulative_ms": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "target": "usage_collector",
+      "modules": [
+        "wayvia.services.usage"
+      ],
+      "resident_after_import_mib": 0.07,
+      "max_rss_mib": 19.27,
+      "resident_after_import_bytes": 73827,
+      "traced_peak_bytes": 718754,
+      "max_rss_bytes": 20201472,
+      "module_count": 77,
+      "largest_files": [
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "bytes": 29132,
+          "mib": 0.03
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "bytes": 28687,
+          "mib": 0.03
+        },
+        {
+          "file": "python3.12/enum.py",
+          "bytes": 6072,
+          "mib": 0.01
+        },
+        {
+          "file": "src/wayvia/services/usage.py",
+          "bytes": 4488,
+          "mib": 0.0
+        },
+        {
+          "file": "src/wayvia/errors.py",
+          "bytes": 2448,
+          "mib": 0.0
+        },
+        {
+          "file": "src/wayvia/services/usage_history.py",
+          "bytes": 2376,
+          "mib": 0.0
+        },
+        {
+          "file": "python3.12/tracemalloc.py",
+          "bytes": 624,
+          "mib": 0.0
+        }
+      ],
+      "import_time": {
+        "total_ms": 9.5,
+        "slowest": [
+          {
+            "module": "re",
+            "cumulative_ms": 3.7
+          },
+          {
+            "module": "enum",
+            "cumulative_ms": 2.5
+          },
+          {
+            "module": "functools",
+            "cumulative_ms": 1.3
+          },
+          {
+            "module": "collections",
+            "cumulative_ms": 0.9
+          },
+          {
+            "module": "operator",
+            "cumulative_ms": 0.3
+          },
+          {
+            "module": "types",
+            "cumulative_ms": 0.2
+          },
+          {
+            "module": "_operator",
+            "cumulative_ms": 0.1
+          },
+          {
+            "module": "itertools",
+            "cumulative_ms": 0.1
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "resident_after_import_mib": 81.72,
+    "note": "a sum across processes, not the memory one merged process would use"
+  }
+}
