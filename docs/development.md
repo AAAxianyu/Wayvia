@@ -244,6 +244,8 @@ dns:
   bootstrap_resolver_ref: bootstrap-dns
 ```
 
+同一台服务器可以在同一份配置里列出多个承载方案并指定当前使用哪个（ADR 017）：`carrier_profiles` 下每个具名方案含 `carrier`、`vpn` 和可选 `shaping`，`carrier_profile` 指出生效的名字，校验要求生效字段与所指方案逐字段相同。`wayvia carrier list` 列出方案，`wayvia carrier use NAME` 只重写配置，切换仍走 plan、apply、confirm，不做自动切换。Hysteria2 可选定速（`carrier.up_mbps`、`carrier.down_mbps` 同时出现，按入口方向声明）；TCP 承载可选 `carrier.route_congestion_control: bbr`，只作用于去往出口的那条主机路由，由网络事务应用与回滚。
+
 同一份逻辑配置按 role 编译为阿里云与日本的不同部署产物。终端配置是第三类产物，只包含阿里云入口及设备凭据。渲染器检查角色隔离，防止把服务器私钥或日本节点凭据写入手机订阅。
 
 配置错误返回字段路径和错误码。未知字段、无效协议组合、冲突网段、失效证书引用和缺失的必填输入应在 apply 前拒绝。

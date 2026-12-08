@@ -26,6 +26,8 @@ rules_app = typer.Typer(no_args_is_help=True)
 provider_app = typer.Typer(no_args_is_help=True)
 app.add_typer(provider_app, name="provider")
 config_app = typer.Typer(no_args_is_help=True)
+carrier_app = typer.Typer(no_args_is_help=True, help="Declared carrier profiles for this exit")
+app.add_typer(carrier_app, name="carrier")
 app.add_typer(device_app, name="device")
 app.add_typer(subscription_app, name="subscription")
 app.add_typer(policy_app, name="policy")
@@ -150,6 +152,52 @@ def configuration(ctx):
     from wayvia.config import load_config
 
     return load_config(ctx.obj["config"])
+
+
+@carrier_app.command("list")
+@guarded
+def list_carrier_profiles(ctx: typer.Context):
+    """Show the carrier profiles this configuration offers and which one is in force."""
+    from wayvia.config import describe_carrier_profiles
+
+    output(describe_carrier_profiles(configuration(ctx)))
+
+
+@carrier_app.command("use")
+@guarded
+def use_carrier_profile(ctx: typer.Context, name: str):
+    """Make a declared carrier profile the active one in the configuration file.
+
+    This only rewrites the file after validating the result. Apply it to the hosts
+    with the usual plan, apply and confirm steps; nothing switches on its own.
+    """
+    import yaml
+
+    from wayvia.adapters.linux import atomic_write
+    from wayvia.config import _UniqueLoader, select_carrier_profile
+
+    path = Path(ctx.obj["config"])
+    configuration(ctx)  # Reject an unusable file before rewriting it.
+    data = yaml.load(path.read_text(encoding="utf-8"), Loader=_UniqueLoader)
+    updated = select_carrier_profile(data, name)
+    atomic_write(
+        path,
+        yaml.dump(
+            updated,
+            Dumper=getattr(yaml, "CSafeDumper", yaml.SafeDumper),
+            allow_unicode=True,
+            sort_keys=False,
+        ),
+        mode=path.stat().st_mode & 0o777,
+    )
+    output(
+        {
+            "status": "carrier_profile_selected",
+            "active": name,
+            "config": str(path),
+            "next_action": "Render, plan, apply and confirm both roles to put it in force.",
+        }
+    )
 
 
 @config_app.command("publish")

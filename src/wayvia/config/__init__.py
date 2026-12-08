@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import ipaddress
 import json
@@ -109,6 +110,28 @@ class Carrier(Entry):
     credential_ref: SecretRef
     # ADR 016: hysteria2 carries OpenVPN UDP as QUIC datagrams (needs vpn.transport udp).
     protocol: Literal["trojan", "hysteria2"] = "trojan"
+    # ADR 017. Declared rates switch Hysteria2 from BBR to Brutal, which keeps sending
+    # at that rate through loss. Only for a measured link: too high congests itself.
+    up_mbps: Annotated[int, Field(ge=1, le=10000)] | None = None
+    down_mbps: Annotated[int, Field(ge=1, le=10000)] | None = None
+    # ADR 017. Loss-tolerant congestion control for this host's route to the carrier
+    # endpoint only, instead of the host-wide default. Used by a TCP carrier.
+    route_congestion_control: Literal["bbr"] | None = None
+
+    @model_validator(mode="after")
+    def brutal_rates(self) -> Carrier:
+        if (self.up_mbps is None) != (self.down_mbps is None):
+            raise ValueError("carrier_rates_go_together")
+        if self.up_mbps is not None and self.protocol != "hysteria2":
+            raise ValueError("carrier_rates_require_hysteria2")
+        if self.route_congestion_control and self.protocol != "trojan":
+            raise ValueError("carrier_route_congestion_control_is_for_a_tcp_carrier")
+        return self
+
+    @property
+    def paced(self) -> bool:
+        """True when the carrier sends at a declared rate instead of reacting to loss."""
+        return self.up_mbps is not None
 
 
 class VPN(StrictModel):
@@ -368,6 +391,28 @@ class Provider(ProviderNode):
         return self
 
 
+class CarrierProfile(StrictModel):
+    """One named way to carry this deployment's VPN, kept beside the active one.
+
+    ADR 017. A profile holds the carrier, VPN and shaping settings that belong
+    together for one exit link, so alternatives travel with the configuration
+    instead of living in files placed side by side on the server. Selecting a
+    profile only rewrites those fields; the change still goes through the normal
+    plan, apply and confirm steps, and nothing switches on its own.
+    """
+
+    label: Annotated[str, Field(min_length=1, max_length=64)]
+    carrier: Carrier
+    vpn: VPN
+    shaping: Shaping | None = None
+
+    @model_validator(mode="after")
+    def transport_matches(self) -> CarrierProfile:
+        if self.vpn.transport == "udp" and self.carrier.protocol != "hysteria2":
+            raise ValueError("carrier_transport_mismatch")
+        return self
+
+
 class WayviaConfig(StrictModel):
     model_config = ConfigDict(
         json_schema_extra={
@@ -402,6 +447,9 @@ class WayviaConfig(StrictModel):
     dns: DNS
     rulesets: dict[SecretRef, RuleSet]
     shaping: Shaping | None = None
+    # ADR 017: named alternatives for this exit link, and which one is in use.
+    carrier_profiles: dict[SecretRef, CarrierProfile] = Field(default_factory=dict)
+    carrier_profile: SecretRef | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def references_and_conflicts(self) -> WayviaConfig:
@@ -441,7 +489,7 @@ class WayviaConfig(StrictModel):
                 raise ValueError("websocket_requires_distinct_loopback_listeners")
             if ipaddress.ip_address(self.entry.listen).version != 4:
                 raise ValueError("provider_requires_ipv4_listener")
-            if self.carrier or self.vpn or self.shaping:
+            if self.carrier or self.vpn or self.shaping or self.carrier_profiles:
                 raise ValueError("provider_conflicts_with_self_hosted_exit")
             refs = {
                 self.provider.subscription_ref,
@@ -464,6 +512,20 @@ class WayviaConfig(StrictModel):
                 raise ValueError("credential_roles_must_use_distinct_references")
             if self.entry.endpoint == self.carrier.endpoint:
                 raise ValueError("entry_and_carrier_endpoints_must_differ")
+            # The named profile must be the settings actually in force, so the file
+            # cannot claim one carrier while running another.
+            if bool(self.carrier_profiles) != bool(self.carrier_profile):
+                raise ValueError("carrier_profiles_require_the_active_profile_name")
+            if self.carrier_profile:
+                if self.carrier_profile not in self.carrier_profiles:
+                    raise ValueError("missing_carrier_profile_reference")
+                active = self.carrier_profiles[self.carrier_profile]
+                if (
+                    active.carrier != self.carrier
+                    or active.vpn != self.vpn
+                    or active.shaping != self.shaping
+                ):
+                    raise ValueError("active_carrier_does_not_match_the_named_profile")
         explicit = {rule.domain for rule in self.policy.explicit_rules if rule.domain}
         if explicit & set(self.policy.proxy_domains):
             raise ValueError("proxy_domain_conflicts_with_explicit_rule")
@@ -555,12 +617,9 @@ def _unique_mapping(loader: _UniqueLoader, node: yaml.MappingNode, deep: bool = 
 _UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
 
 
-def load_config(path: str | Path) -> WayviaConfig:
+def validate_config(data) -> WayviaConfig:
+    """Validate a parsed configuration mapping, reporting field paths without inputs."""
     try:
-        source = Path(path).read_text(encoding="utf-8")
-        if len(source) > 8 * 1024 * 1024:
-            raise ValueError("config_too_large")
-        data = yaml.load(source, Loader=_UniqueLoader)
         return WayviaConfig.model_validate(data)
     except ValidationError as exc:
         # Pydantic inputs/context may contain passwords supplied to rejected fields.
@@ -575,13 +634,71 @@ def load_config(path: str | Path) -> WayviaConfig:
         raise WayviaError(
             "invalid_config", "Configuration validation failed", details={"errors": errors}
         ) from None
+
+
+def load_config(path: str | Path) -> WayviaConfig:
+    try:
+        source = Path(path).read_text(encoding="utf-8")
+        if len(source) > 8 * 1024 * 1024:
+            raise ValueError("config_too_large")
+        data = yaml.load(source, Loader=_UniqueLoader)
     except (OSError, ValueError, TypeError, yaml.YAMLError) as exc:
         code = "config_not_readable" if isinstance(exc, OSError) else "invalid_yaml"
         raise WayviaError(code, "Configuration could not be read or parsed") from None
+    return validate_config(data)
 
 
 class ConfigLoader:
     load = staticmethod(load_config)
+
+
+def describe_carrier_profiles(config: WayviaConfig) -> dict:
+    """Which carrier profiles this configuration offers, and which one is in force."""
+    return {
+        "active": config.carrier_profile,
+        "profiles": [
+            {
+                "name": name,
+                "label": profile.label,
+                "active": name == config.carrier_profile,
+                "carrier_protocol": profile.carrier.protocol,
+                "carrier_endpoint": profile.carrier.endpoint,
+                "vpn_transport": profile.vpn.transport,
+                "paced_carrier": profile.carrier.paced,
+                "route_congestion_control": profile.carrier.route_congestion_control,
+                "shaping": profile.shaping.model_dump(mode="json") if profile.shaping else None,
+            }
+            for name, profile in sorted(config.carrier_profiles.items())
+        ],
+    }
+
+
+def select_carrier_profile(data: dict, name: str) -> dict:
+    """Return the mapping with the named profile's carrier, VPN and shaping in force.
+
+    Validation runs before the caller writes anything, so an unusable combination
+    never reaches a configuration file. Switching still needs plan, apply and confirm.
+    """
+    profiles = data.get("carrier_profiles") or {}
+    if not isinstance(profiles, dict) or name not in profiles:
+        raise WayviaError(
+            "unknown_carrier_profile",
+            "The configuration does not declare that carrier profile",
+            details={"available": sorted(profiles) if isinstance(profiles, dict) else []},
+        )
+    profile = copy.deepcopy(profiles[name])
+    if not isinstance(profile, dict):
+        raise WayviaError("unknown_carrier_profile", "Carrier profile is not a mapping")
+    updated = dict(data)
+    updated["carrier"] = profile.get("carrier")
+    updated["vpn"] = profile.get("vpn")
+    if profile.get("shaping") is None:
+        updated.pop("shaping", None)
+    else:
+        updated["shaping"] = profile["shaping"]
+    updated["carrier_profile"] = name
+    validate_config(updated)
+    return updated
 
 
 def example_config(*, provider=False) -> dict:

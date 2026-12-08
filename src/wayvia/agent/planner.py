@@ -22,11 +22,18 @@ def build_plan(
         for name, content in sorted(artifacts.items())
     ]
     if role == "ingress":
+        manifest = json.loads(artifacts["manifest.json"])
         actions += [
             Action(kind="namespace", resource="wayvia-egress"),
             Action(kind="guard", resource="wayvia_guard", namespace="wayvia-egress"),
             Action(kind="veth", resource="wayvia-host"),
             Action(kind="guard", resource="wayvia_guard"),
+            # Always present so removing it from the configuration removes the route.
+            Action(
+                kind="carrier_route",
+                resource="wayvia_carrier_route",
+                route=manifest.get("carrier_route"),
+            ),
             Action(kind="service", resource="wayvia-carrier.service", operation="restart"),
             Action(kind="service", resource="wayvia-vpn-client.service", operation="restart"),
             Action(kind="service", resource="wayvia-bridge.service", operation="restart"),

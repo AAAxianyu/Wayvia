@@ -546,6 +546,21 @@ class ServerRenderer:
             # The planner derives the shaping action from the sealed manifest.
             _, carrier_port = split_endpoint(config.carrier.endpoint)
             manifest["shaping"] = {**config.shaping.model_dump(), "carrier_port": carrier_port}
+        if role == "ingress" and config.carrier.route_congestion_control:
+            # ADR 017: only the route to this carrier endpoint, never the host default.
+            # A hostname has no single stable address, so the endpoint must be literal.
+            carrier_host, _ = split_endpoint(config.carrier.endpoint)
+            try:
+                destination = str(ipaddress.IPv4Address(carrier_host))
+            except ValueError as exc:
+                raise WayviaError(
+                    "carrier_route_requires_ipv4_endpoint",
+                    "Per-route congestion control needs a literal IPv4 carrier endpoint",
+                ) from exc
+            manifest["carrier_route"] = {
+                "destination": destination,
+                "congestion_control": config.carrier.route_congestion_control,
+            }
         files["manifest.json"] = _json(manifest)
         return files
 
@@ -740,6 +755,16 @@ class ServerRenderer:
                             "server_name": config.carrier.server_name,
                             "alpn": ["h3"],
                         },
+                        # ADR 017: declared rates (from this host's view) select Brutal;
+                        # without them the carrier stays on BBR and reacts to loss.
+                        **(
+                            {
+                                "up_mbps": config.carrier.up_mbps,
+                                "down_mbps": config.carrier.down_mbps,
+                            }
+                            if config.carrier.paced
+                            else {}
+                        ),
                     }
                 ],
                 "route": {
@@ -834,4 +859,8 @@ class ServerRenderer:
             inbound["type"] = "hysteria2"
             inbound["obfs"] = {"type": "salamander", "password": _hysteria2_obfs(carrier_password)}
             inbound["tls"]["alpn"] = ["h3"]
+            if config.carrier.paced:
+                # Rates are declared from the ingress side, so they swap direction here.
+                inbound["up_mbps"] = config.carrier.down_mbps
+                inbound["down_mbps"] = config.carrier.up_mbps
         return {"exit.json": _json(exit_config), "vpn-server.conf": "\n".join(lines) + "\n"}

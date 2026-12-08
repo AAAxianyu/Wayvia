@@ -599,6 +599,8 @@ class TransactionManager:
                     "veth": 3,
                     "exit_nat": 4,
                     "shaping": 5,
+                    # In place before the carrier service dials out through it.
+                    "carrier_route": 5,
                     "service": 6,
                 }[a.kind],
             )

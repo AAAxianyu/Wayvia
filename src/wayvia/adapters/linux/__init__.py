@@ -213,6 +213,17 @@ class LinuxExecutor:
                     ["sysctl", "-n", "net.ipv4.tcp_notsent_lowat"]
                 ).stdout.strip(),
             }
+        if action.kind == "carrier_route":
+            state = self._carrier_route_state()
+            destination = action.route.destination if action.route else state.get("destination")
+            existing = self._host_route(destination) if destination else None
+            return {
+                "exists": existing is not None,
+                "destination": destination,
+                # The exact route present before, so rollback restores it verbatim.
+                "route": existing,
+                "applied": state.get("route"),
+            }
         if action.kind == "service":
             result = self._cmd(["systemctl", "is-active", action.resource], check=False)
             unit_path = self.unit_dir / action.resource
@@ -452,6 +463,8 @@ class LinuxExecutor:
                 continue
             if action.kind == "shaping" and action.shaping is None:
                 continue  # Ensuring absence never touches a discipline Wayvia does not own.
+            if action.kind == "carrier_route" and action.route is None:
+                continue  # Likewise, absence never removes a route Wayvia did not add.
             before = self.inspect_action(action)
             if before["exists"] and self._key(action) not in self._owners():
                 raise AdapterError(
@@ -704,6 +717,11 @@ class LinuxExecutor:
                 self._shape(action.interface, action.shaping.model_dump())
             elif self._shaping_state():
                 self._unshape(action.interface, self._shaping_state().get("original_notsent_lowat"))
+        elif action.kind == "carrier_route":
+            if action.route:
+                self._route_carrier(action.route.model_dump())
+            elif self._carrier_route_state():
+                self._unroute_carrier()
         elif action.kind == "service":
             atomic_write(
                 self.unit_dir / action.resource,
@@ -766,6 +784,8 @@ class LinuxExecutor:
                 self._shape(action.interface, before["applied"])
             elif self._shaping_state():
                 self._unshape(action.interface, before.get("notsent_lowat"))
+        elif action.kind == "carrier_route":
+            self._restore_carrier_route(before)
         elif action.kind in {"guard", "exit_nat"}:
             present = self.inspect_action(action)["exists"]
             batch = (f"delete table inet {action.resource}\n" if present else "") + (
@@ -792,6 +812,108 @@ class LinuxExecutor:
     def _shaping_state(self):
         path = self.state_dir / "shaping.json"
         return json.loads(path.read_text()) if path.exists() else {}
+
+    def _carrier_route_state(self):
+        path = self.state_dir / "carrier-route.json"
+        return json.loads(path.read_text()) if path.exists() else {}
+
+    def _host_route(self, destination):
+        """The explicit host route for one address, or None when only a wider one exists."""
+        host = str(ipaddress.IPv4Address(destination)) + "/32"
+        result = self._cmd(["ip", "-j", "route", "show", host], check=False)
+        if result.returncode:
+            return None
+        rows = [r for r in json.loads(result.stdout or "[]") if isinstance(r, dict)]
+        return next((r for r in rows if r.get("dst") in {destination, host}), None)
+
+    def _route_argv(self, operation, route):
+        """Fixed `ip route` arguments; every value comes from the kernel or the plan."""
+        argv = ["ip", "route", operation, str(ipaddress.IPv4Address(route["dst"])) + "/32"]
+        if route.get("gateway"):
+            argv += ["via", str(ipaddress.IPv4Address(route["gateway"]))]
+        if route.get("dev"):
+            if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_.-]{0,14}", route["dev"]):
+                raise AdapterError("ROUTE_INVALID", "The kernel reported an unusable interface")
+            argv += ["dev", route["dev"]]
+        if route.get("prefsrc"):
+            argv += ["src", str(ipaddress.IPv4Address(route["prefsrc"]))]
+        if route.get("metric") is not None:
+            metric = route["metric"]
+            if isinstance(metric, bool) or not isinstance(metric, int) or not 0 <= metric < 2**32:
+                raise AdapterError("ROUTE_INVALID", "The kernel reported an unusable metric")
+            argv += ["metric", str(metric)]
+        if route.get("congctl"):
+            if route["congctl"] not in {"bbr"}:
+                raise AdapterError("ROUTE_INVALID", "Unsupported route congestion control")
+            argv += ["congctl", route["congctl"]]
+        return argv
+
+    def _route_carrier(self, spec):
+        """Pin congestion control for the carrier address only, keeping the host path.
+
+        The gateway, interface and source address come from the route the kernel
+        already resolves for that address, so this narrows one destination instead
+        of changing how the host reaches anything else.
+        """
+        destination = str(ipaddress.IPv4Address(spec["destination"]))
+        resolved = self._cmd(["ip", "-j", "route", "get", destination], check=False)
+        if resolved.returncode:
+            raise AdapterError("ROUTE_UNRESOLVED", "The host has no route to the carrier endpoint")
+        rows = [r for r in json.loads(resolved.stdout or "[]") if isinstance(r, dict)]
+        path = next((r for r in rows if r.get("dst") in {destination, destination + "/32"}), None)
+        if not path or not path.get("dev"):
+            raise AdapterError("ROUTE_UNRESOLVED", "The carrier route has no usable interface")
+        previous = self._host_route(destination)
+        self._cmd(["modprobe", "tcp_" + spec["congestion_control"]], check=False)
+        wanted = {
+            "dst": destination,
+            "gateway": path.get("gateway"),
+            "dev": path["dev"],
+            "prefsrc": path.get("prefsrc"),
+            "congctl": spec["congestion_control"],
+        }
+        self._cmd(self._route_argv("replace", wanted))
+        atomic_write(
+            self.state_dir / "carrier-route.json",
+            json.dumps(
+                {
+                    "destination": destination,
+                    "route": wanted,
+                    # None means Wayvia added this route and rollback removes it.
+                    "previous": previous,
+                }
+            ),
+        )
+
+    def _unroute_carrier(self):
+        """Drop Wayvia's override, putting back the route that preceded it."""
+        state = self._carrier_route_state()
+        self._restore_carrier_route(
+            {"destination": state.get("destination"), "route": state.get("previous")}
+        )
+
+    def _restore_carrier_route(self, before):
+        """Put back exactly what was there, or remove a route Wayvia added."""
+        destination = before.get("destination") or self._carrier_route_state().get("destination")
+        if not destination:
+            return
+        previous, applied = before.get("route"), before.get("applied")
+        if previous and previous.get("dev"):
+            # A route the kernel reported without its congestion control still
+            # belongs to an earlier Wayvia generation; keep that setting.
+            if not previous.get("congctl") and applied and applied.get("congctl"):
+                previous = {**previous, "congctl": applied["congctl"]}
+            self._cmd(self._route_argv("replace", {**previous, "dst": destination}))
+        elif self._host_route(destination) is not None:
+            self._cmd(["ip", "route", "del", str(ipaddress.IPv4Address(destination)) + "/32"])
+        path = self.state_dir / "carrier-route.json"
+        if applied and applied.get("dev"):
+            atomic_write(
+                path,
+                json.dumps({"destination": destination, "route": applied, "previous": previous}),
+            )
+        else:
+            path.unlink(missing_ok=True)
 
     def _shape(self, interface, spec):
         """Rebuild the exit discipline from scratch so repeated application cannot stack."""

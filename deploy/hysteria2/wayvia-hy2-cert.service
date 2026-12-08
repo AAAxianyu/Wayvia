@@ -1,5 +1,0 @@
-[Unit]
-Description=Reload Wayvia Hysteria2 after certificate renewal
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/systemctl try-restart wayvia-hy2.service

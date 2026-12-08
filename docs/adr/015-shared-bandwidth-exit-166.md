@@ -33,7 +33,7 @@
 | 阿里云 → 166，64 字节包 | 2000 包/秒（1 Mbit/s）全部送达，QUIC 的确认包不受影响 |
 | 166 → 阿里云 | 2.9、7.7、19 Mbit/s 下都稳定丢约 13%，19 Mbit/s 时实际送达 16.8 Mbit/s，没有看到限速 |
 
-下载方向（主要用量）适合 UDP，于是在两端各加一层 sing-box（`deploy/hysteria2/`），把现有 Trojan TCP 承载放进 Hysteria2 里传输，不改 Wayvia 程序和阿里云旧版本。不经 VPN 的 Hysteria2 单流下载：BBR 2.6–2.9 MB/s，Brutal 3.1–3.5 MB/s；同期裸 TCP 约 1.3 MB/s。
+下载方向（主要用量）适合 UDP，于是在两端各加一层 sing-box（过渡单元，已被 ADR 016 的集成版取代并从仓库删除），把现有 Trojan TCP 承载放进 Hysteria2 里传输，不改 Wayvia 程序和阿里云旧版本。不经 VPN 的 Hysteria2 单流下载：BBR 2.6–2.9 MB/s，Brutal 3.1–3.5 MB/s；同期裸 TCP 约 1.3 MB/s。
 
 经过 Wayvia 隧道之后，提升小于预期：4 路并发合计 265–608 KB/s（TCP 承载时约 300 KB/s），单路 60–417 KB/s，波动主要来自 166 自身带宽。推测里层 TCP 的确认包经 OpenVPN 封装后走被限速的上行 UDP，会拖慢下载；两端 OpenVPN 队列都已放大到 4096。切换后入口 32 轮、出口 44 轮自检都没有降级，事务验证在 19–23 秒内完成（TCP 承载时 31 秒以上）。
 

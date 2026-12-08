@@ -73,8 +73,34 @@ class ShapingSpec(Frozen):
         return self.carrier_kbit is not None
 
 
+class RouteSpec(Frozen):
+    """Congestion control for this host's route to one carrier endpoint (ADR 017).
+
+    Host-wide defaults stay untouched: only traffic to this single address is
+    affected, and rollback restores whatever route was there before.
+    """
+
+    destination: str
+    congestion_control: Literal["bbr"]
+
+    @model_validator(mode="after")
+    def host_address(self):
+        if ipaddress.ip_address(self.destination).version != 4:
+            raise ValueError("a carrier route needs one IPv4 address")
+        return self
+
+
 class Action(Frozen):
-    kind: Literal["install_config", "namespace", "veth", "guard", "service", "exit_nat", "shaping"]
+    kind: Literal[
+        "install_config",
+        "namespace",
+        "veth",
+        "guard",
+        "service",
+        "exit_nat",
+        "shaping",
+        "carrier_route",
+    ]
     resource: str
     content: str | None = None
     operation: Literal["ensure", "restart", "stop"] = "ensure"
@@ -83,6 +109,8 @@ class Action(Frozen):
     subnet: str | None = None
     # None on a shaping action means "ensure no Wayvia shaping remains".
     shaping: ShapingSpec | None = None
+    # None on a carrier_route action means "ensure no Wayvia route override remains".
+    route: RouteSpec | None = None
 
     @model_validator(mode="after")
     def restrict(self):
@@ -94,6 +122,7 @@ class Action(Frozen):
             "service": UNITS,
             "exit_nat": {"wayvia_exit"},
             "shaping": {"wayvia_shaping"},
+            "carrier_route": {"wayvia_carrier_route"},
         }
         if self.resource not in allowed[self.kind]:
             raise ValueError("resource is outside Wayvia ownership")
@@ -111,6 +140,10 @@ class Action(Frozen):
             raise ValueError("shaping needs the explicit host egress interface")
         if self.kind != "shaping" and self.shaping is not None:
             raise ValueError("shaping parameters belong to a shaping action")
+        if self.kind != "carrier_route" and self.route is not None:
+            raise ValueError("route parameters belong to a carrier route action")
+        if self.kind == "carrier_route" and (self.namespace or self.interface):
+            raise ValueError("a carrier route is a host route to one address")
         if self.kind == "exit_nat":
             network = ipaddress.ip_network(self.subnet or "", strict=True)
             if (

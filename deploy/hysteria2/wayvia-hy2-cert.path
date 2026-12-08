@@ -1,6 +1,0 @@
-[Unit]
-Description=Restart the Wayvia Hysteria2 carrier when the renewed certificate is installed
-[Path]
-PathChanged=/etc/wayvia/secrets/carrier-tls.crt
-[Install]
-WantedBy=multi-user.target
