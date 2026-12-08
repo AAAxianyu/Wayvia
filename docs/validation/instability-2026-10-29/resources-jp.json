@@ -1,0 +1,225 @@
+{
+  "observed_utc": "2026-10-30T05:24:02.776528+00:00",
+  "uptime": "854725.26",
+  "memory": {
+    "MemTotal": 984716,
+    "MemAvailable": 521852,
+    "SwapTotal": 0,
+    "SwapFree": 0
+  },
+  "load": "0.25 0.15 0.10 2/129 1191321",
+  "filesystem": {
+    "exit": 0,
+    "stdout": "Filesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/vda1      51835101184 7227183104 44591140864  14% /\n"
+  },
+  "units": {
+    "exit": 0,
+    "stdout": "NRestarts=0\nId=wayvia-agent.service\nLoadState=loaded\nActiveState=active\nSubState=running\nActiveEnterTimestamp=Mon 2026-10-26 10:30:54 UTC\n\nNRestarts=0\nId=wayvia-exit.service\nLoadState=loaded\nActiveState=active\nSubState=running\nActiveEnterTimestamp=Tue 2026-10-27 03:46:11 UTC\n\nNRestarts=0\nId=wayvia-vpn-server.service\nLoadState=loaded\nActiveState=active\nSubState=running\nActiveEnterTimestamp=Tue 2026-10-27 03:46:11 UTC\n\nId=wayvia-monitor.timer\nLoadState=loaded\nActiveState=active\nSubState=waiting\nActiveEnterTimestamp=Mon 2026-10-26 10:30:54 UTC\n\nNRestarts=0\nId=wayvia-log.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nActiveEnterTimestamp=\n"
+  },
+  "log_dirs": {
+    "/var/log/sysstat": [],
+    "/var/lib/wayvia/diagnostics": null,
+    "/var/lib/wayvia/observations": [
+      {
+        "name": "preflight-20261020",
+        "mtime": 1792552149.2630374,
+        "size": 4096,
+        "directory": true
+      },
+      {
+        "name": "bin-20261020",
+        "mtime": 1792552075.3364074,
+        "size": 4096,
+        "directory": true
+      },
+      {
+        "name": "bin-220d551082c5",
+        "mtime": 1792552162.7541525,
+        "size": 4096,
+        "directory": true
+      },
+      {
+        "name": "stability-20261020",
+        "mtime": 1792638561.6803477,
+        "size": 4096,
+        "directory": true
+      }
+    ],
+    "/var/lib/wayvia-observer": null
+  },
+  "source_commit": {
+    "exit": 0,
+    "stdout": "c98141f83668182733e0989a7b0d54a461adff39\n"
+  },
+  "kernel": {
+    "exit": 0,
+    "counts": {},
+    "events": []
+  },
+  "memory_events": {
+    "wayvia-agent.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "wayvia-exit.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "wayvia-vpn-server.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "old_observer_files": [
+    {
+      "name": "samples.jsonl",
+      "bytes": 39167419,
+      "mtime": 1792638557.3633127
+    },
+    {
+      "name": "result.json",
+      "bytes": 117,
+      "mtime": 1792638561.6803477
+    }
+  ],
+  "qdisc": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "dev": "lo",
+      "root": true,
+      "refcnt": 2,
+      "options": {},
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    },
+    {
+      "kind": "fq_codel",
+      "handle": "0:",
+      "dev": "ens17",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "limit": 10240,
+        "flows": 1024,
+        "quantum": 1464,
+        "target": 4999,
+        "interval": 99999,
+        "memory_limit": 33554432,
+        "ecn": true,
+        "drop_batch": 64
+      },
+      "bytes": 36742163023,
+      "packets": 61572726,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0,
+      "maxpacket": 0,
+      "drop_overlimit": 0,
+      "new_flow_count": 0,
+      "ecn_mark": 0,
+      "new_flows_len": 0,
+      "old_flows_len": 0
+    },
+    {
+      "kind": "fq_codel",
+      "handle": "0:",
+      "dev": "tun0",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "limit": 10240,
+        "flows": 1024,
+        "quantum": 1400,
+        "target": 4999,
+        "interval": 99999,
+        "memory_limit": 33554432,
+        "ecn": true,
+        "drop_batch": 64
+      },
+      "bytes": 1584104834,
+      "packets": 2360684,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0,
+      "maxpacket": 0,
+      "drop_overlimit": 0,
+      "new_flow_count": 0,
+      "ecn_mark": 0,
+      "new_flows_len": 0,
+      "old_flows_len": 0
+    }
+  ],
+  "interfaces": [
+    {
+      "ifname": "lo",
+      "mtu": 65536,
+      "operstate": "UNKNOWN",
+      "stats64": {
+        "rx": {
+          "bytes": 37374972719,
+          "packets": 57061335,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 37374972719,
+          "packets": 57061335,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    },
+    {
+      "ifname": "ens17",
+      "mtu": 1450,
+      "operstate": "UP",
+      "stats64": {
+        "rx": {
+          "bytes": 37176445845,
+          "packets": 53184650,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 36070960747,
+          "packets": 51404978,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    },
+    {
+      "ifname": "tun0",
+      "mtu": 1400,
+      "operstate": "UNKNOWN",
+      "stats64": {
+        "rx": {
+          "bytes": 3257035965,
+          "packets": 3574805,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 1584104834,
+          "packets": 2973719,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    }
+  ],
+  "source_commit_caveat": "Repository checkout only; not a fresh installed-wheel integrity verification."
+}

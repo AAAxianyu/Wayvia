@@ -1,0 +1,37 @@
+[
+  {
+    "degraded_utc": "2026-10-27T04:03:34.957729+00:00",
+    "degraded_los_angeles": "2026-10-26T21:03:34.957729-07:00",
+    "trigger": "access: HTTP_TIMEOUT",
+    "degraded_to_recovered_seconds": 9.700487,
+    "ingress_stopping_to_started_seconds": 7.804359
+  },
+  {
+    "degraded_utc": "2026-10-27T04:05:19.569397+00:00",
+    "degraded_los_angeles": "2026-10-26T21:05:19.569397-07:00",
+    "trigger": "egress: HTTP_TIMEOUT",
+    "degraded_to_recovered_seconds": 7.526855,
+    "ingress_stopping_to_started_seconds": 5.931073
+  },
+  {
+    "degraded_utc": "2026-10-28T08:50:54.844114+00:00",
+    "degraded_los_angeles": "2026-10-28T01:50:54.844114-07:00",
+    "trigger": "access: HTTP_TLS_TRANSPORT_FAILED; egress: HTTP_TIMEOUT",
+    "degraded_to_recovered_seconds": 9.597636,
+    "ingress_stopping_to_started_seconds": 7.242114
+  },
+  {
+    "degraded_utc": "2026-10-28T20:53:32.498926+00:00",
+    "degraded_los_angeles": "2026-10-28T13:53:32.498926-07:00",
+    "trigger": "dns: COMMAND_TIMEOUT",
+    "degraded_to_recovered_seconds": 10.794456,
+    "ingress_stopping_to_started_seconds": 9.030586
+  },
+  {
+    "degraded_utc": "2026-10-29T01:03:30.345169+00:00",
+    "degraded_los_angeles": "2026-10-28T18:03:30.345169-07:00",
+    "trigger": "carrier: vpn_handshake failed (no error code)",
+    "degraded_to_recovered_seconds": 19.615794,
+    "ingress_stopping_to_started_seconds": 17.758081
+  }
+]

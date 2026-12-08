@@ -1,4 +1,47 @@
 schema_version: 1
+tokyo_166_exit_2026_12_01:
+  role: exit
+  production_scope: independent_exit_deployed_and_confirmed
+  architecture: amd64
+  ubuntu: "24.04"
+  openvpn: "2.6.19"
+  sing_box: "1.14.3"
+  uv: "0.9.7"
+  software_gates: {check: passed, demo: passed, test_configs: passed, test_lab: passed}
+  external_acceptance: {public_tcp_443: passed, authenticated_vpn: passed, initial_https_verified: 3, after_recovery_https_verified: 6}
+  observed_degraded_and_automatic_recovery: true
+  production_ingress_switched: false
+  evidence: docs/validation/tokyo166-exit-2026-12-01/acceptance.json
+japan_sol_cohost_review_2026_11_30:
+  production_scope: read_only_service_and_market_window_observation
+  observed_utc: "2026-12-01T07:37:00Z/2026-12-01T07:43:00Z"
+  japan:
+    os: Ubuntu 24.04.1 LTS
+    systemd: "255.4-1ubuntu8.18"
+    wayvia: "0.1.0"
+    openvpn: "2.6.19-0ubuntu0.24.04.5"
+    sing_box: "1.14.3"
+    role_state: ACTIVE
+    egress_kbit: {total: 1800, carrier_guaranteed: 1600, default_guaranteed: 200, tunnel_max: 1450}
+    paper_service: sol-flow-paper.service
+    observed_paper_mode: agreement_five
+    paper_route_device: ens17
+  ingress: {os: Ubuntu 24.04.3 LTS, role_state: ACTIVE}
+  full_strategy_3_on_server: unverified
+  production_reboot_exercised: false
+  local_software:
+    uv: "0.9.7"
+    python: "3.12.12"
+    check: {passed: 659, warnings: 3}
+    demo: passed_simulated
+  disposable_linux:
+    arch: arm64
+    docker_engine: "29.5.2"
+    config_checks_passed: 11
+    test_lab: passed
+    path_cases_passed: 23
+    transaction_cases_passed: 23
+  evidence: docs/validation/japan-sol-cohost-2026-11-30/README.md
 clashmi_ios_2026_11_30:
   mihomo: "1.19.32 linux arm64"
   fixture_nodes: 77

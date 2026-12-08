@@ -1,0 +1,378 @@
+{
+  "window_utc": [
+    "2026-10-29T04:00:00Z",
+    "2026-10-30T04:00:00Z"
+  ],
+  "japan_72h_states": {
+    "ACTIVE": 16291
+  },
+  "japan_24h_states": {
+    "ACTIVE": 5434
+  },
+  "japan_24h_egress": {
+    "count": 5434,
+    "median_ms": 352.0,
+    "p95_ms": 421,
+    "max_ms": 915,
+    "over_3_seconds": 0
+  },
+  "japan_selected_http_attempt_range_ms": [
+    64,
+    162
+  ],
+  "alignment": [
+    {
+      "ali_at": "2026-10-29T04:25:44.779733+00:00",
+      "ali_at_los_angeles": "2026-10-28T21:25:44.779733-07:00",
+      "ali_layer": "access",
+      "ali_duration_ms": 10020,
+      "japan_nearby": [
+        {
+          "at": "2026-10-29T04:25:48.498785+00:00",
+          "offset_from_ali_start_seconds": 3.719052,
+          "duration_ms": 379,
+          "status": "healthy",
+          "http_attempt_ms": [
+            97
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": true
+        },
+        {
+          "at": "2026-10-29T04:25:32.681572+00:00",
+          "offset_from_ali_start_seconds": -12.098161,
+          "duration_ms": 380,
+          "status": "healthy",
+          "http_attempt_ms": [
+            86
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-29T04:25:55.593091+00:00",
+      "ali_at_los_angeles": "2026-10-28T21:25:55.593091-07:00",
+      "ali_layer": "egress",
+      "ali_duration_ms": 5227,
+      "japan_nearby": [
+        {
+          "at": "2026-10-29T04:25:48.498785+00:00",
+          "offset_from_ali_start_seconds": -7.094306,
+          "duration_ms": 379,
+          "status": "healthy",
+          "http_attempt_ms": [
+            97
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-29T04:26:04.649415+00:00",
+          "offset_from_ali_start_seconds": 9.056324,
+          "duration_ms": 398,
+          "status": "healthy",
+          "http_attempt_ms": [
+            105
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-29T04:26:02.504307+00:00",
+      "ali_at_los_angeles": "2026-10-28T21:26:02.504307-07:00",
+      "ali_layer": "access",
+      "ali_duration_ms": 3748,
+      "japan_nearby": [
+        {
+          "at": "2026-10-29T04:26:04.649415+00:00",
+          "offset_from_ali_start_seconds": 2.145108,
+          "duration_ms": 398,
+          "status": "healthy",
+          "http_attempt_ms": [
+            105
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": true
+        },
+        {
+          "at": "2026-10-29T04:25:48.498785+00:00",
+          "offset_from_ali_start_seconds": -14.005522,
+          "duration_ms": 379,
+          "status": "healthy",
+          "http_attempt_ms": [
+            97
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-29T07:45:31.232379+00:00",
+      "ali_at_los_angeles": "2026-10-29T00:45:31.232379-07:00",
+      "ali_layer": "access",
+      "ali_duration_ms": 5064,
+      "japan_nearby": [
+        {
+          "at": "2026-10-29T07:45:29.451426+00:00",
+          "offset_from_ali_start_seconds": -1.780953,
+          "duration_ms": 371,
+          "status": "healthy",
+          "http_attempt_ms": [
+            98
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-29T07:45:45.534100+00:00",
+          "offset_from_ali_start_seconds": 14.301721,
+          "duration_ms": 363,
+          "status": "healthy",
+          "http_attempt_ms": [
+            71
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-29T10:46:28.781904+00:00",
+      "ali_at_los_angeles": "2026-10-29T03:46:28.781904-07:00",
+      "ali_layer": "access",
+      "ali_duration_ms": 5457,
+      "japan_nearby": [
+        {
+          "at": "2026-10-29T10:46:25.804748+00:00",
+          "offset_from_ali_start_seconds": -2.977156,
+          "duration_ms": 309,
+          "status": "healthy",
+          "http_attempt_ms": [
+            65
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-29T10:46:41.439347+00:00",
+          "offset_from_ali_start_seconds": 12.657443,
+          "duration_ms": 331,
+          "status": "healthy",
+          "http_attempt_ms": [
+            64
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-30T01:52:58.667630+00:00",
+      "ali_at_los_angeles": "2026-10-29T18:52:58.667630-07:00",
+      "ali_layer": "egress",
+      "ali_duration_ms": 4233,
+      "japan_nearby": [
+        {
+          "at": "2026-10-30T01:52:55.892466+00:00",
+          "offset_from_ali_start_seconds": -2.775164,
+          "duration_ms": 492,
+          "status": "healthy",
+          "http_attempt_ms": [
+            136
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-30T01:53:11.812584+00:00",
+          "offset_from_ali_start_seconds": 13.144954,
+          "duration_ms": 471,
+          "status": "healthy",
+          "http_attempt_ms": [
+            125
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-30T01:54:16.227662+00:00",
+      "ali_at_los_angeles": "2026-10-29T18:54:16.227662-07:00",
+      "ali_layer": "egress",
+      "ali_duration_ms": 3451,
+      "japan_nearby": [
+        {
+          "at": "2026-10-30T01:54:15.821018+00:00",
+          "offset_from_ali_start_seconds": -0.406644,
+          "duration_ms": 508,
+          "status": "healthy",
+          "http_attempt_ms": [
+            137
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": true
+        },
+        {
+          "at": "2026-10-30T01:54:31.650066+00:00",
+          "offset_from_ali_start_seconds": 15.422404,
+          "duration_ms": 458,
+          "status": "healthy",
+          "http_attempt_ms": [
+            115
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-30T01:54:48.317390+00:00",
+      "ali_at_los_angeles": "2026-10-29T18:54:48.317390-07:00",
+      "ali_layer": "egress",
+      "ali_duration_ms": 3493,
+      "japan_nearby": [
+        {
+          "at": "2026-10-30T01:54:47.616059+00:00",
+          "offset_from_ali_start_seconds": -0.701331,
+          "duration_ms": 442,
+          "status": "healthy",
+          "http_attempt_ms": [
+            121
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-30T01:55:03.734055+00:00",
+          "offset_from_ali_start_seconds": 15.416665,
+          "duration_ms": 497,
+          "status": "healthy",
+          "http_attempt_ms": [
+            162
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-30T03:19:10.185146+00:00",
+      "ali_at_los_angeles": "2026-10-29T20:19:10.185146-07:00",
+      "ali_layer": "egress",
+      "ali_duration_ms": 4242,
+      "japan_nearby": [
+        {
+          "at": "2026-10-30T03:19:12.665071+00:00",
+          "offset_from_ali_start_seconds": 2.479925,
+          "duration_ms": 442,
+          "status": "healthy",
+          "http_attempt_ms": [
+            94
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": true
+        },
+        {
+          "at": "2026-10-30T03:18:56.698383+00:00",
+          "offset_from_ali_start_seconds": -13.486763,
+          "duration_ms": 441,
+          "status": "healthy",
+          "http_attempt_ms": [
+            108
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-30T03:20:28.900402+00:00",
+      "ali_at_los_angeles": "2026-10-29T20:20:28.900402-07:00",
+      "ali_layer": "access",
+      "ali_duration_ms": 3161,
+      "japan_nearby": [
+        {
+          "at": "2026-10-30T03:20:32.833627+00:00",
+          "offset_from_ali_start_seconds": 3.933225,
+          "duration_ms": 461,
+          "status": "healthy",
+          "http_attempt_ms": [
+            140
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-30T03:20:16.878460+00:00",
+          "offset_from_ali_start_seconds": -12.021942,
+          "duration_ms": 521,
+          "status": "healthy",
+          "http_attempt_ms": [
+            120
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-30T03:48:33.787377+00:00",
+      "ali_at_los_angeles": "2026-10-29T20:48:33.787377-07:00",
+      "ali_layer": "access",
+      "ali_duration_ms": 3212,
+      "japan_nearby": [
+        {
+          "at": "2026-10-30T03:48:30.840605+00:00",
+          "offset_from_ali_start_seconds": -2.946772,
+          "duration_ms": 380,
+          "status": "healthy",
+          "http_attempt_ms": [
+            99
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-30T03:48:46.650321+00:00",
+          "offset_from_ali_start_seconds": 12.862944,
+          "duration_ms": 410,
+          "status": "healthy",
+          "http_attempt_ms": [
+            94
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    },
+    {
+      "ali_at": "2026-10-30T03:50:44.048093+00:00",
+      "ali_at_los_angeles": "2026-10-29T20:50:44.048093-07:00",
+      "ali_layer": "egress",
+      "ali_duration_ms": 8740,
+      "japan_nearby": [
+        {
+          "at": "2026-10-30T03:50:38.625113+00:00",
+          "offset_from_ali_start_seconds": -5.42298,
+          "duration_ms": 364,
+          "status": "healthy",
+          "http_attempt_ms": [
+            103
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        },
+        {
+          "at": "2026-10-30T03:50:54.517479+00:00",
+          "offset_from_ali_start_seconds": 10.469386,
+          "duration_ms": 444,
+          "status": "healthy",
+          "http_attempt_ms": [
+            123
+          ],
+          "overlaps_ali_check_by_recorded_wall_clock": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No historical queue/retransmission series for the incident window.",
+    "Japan sysstat directory empty and old independent observer last sampled 2026-10-22 UTC.",
+    "Both hosts currently report NTP synchronized; monitoring is periodic, not packet-synchronized.",
+    "Current low-load snapshots did not reproduce delay and cannot establish historical queue location.",
+    "Carrier lifetime counters cannot date individual retransmissions or distinguish exact provider hop."
+  ],
+  "input_sha256": {
+    "health-jp.json": "dda4865b0462b484e05182d27eaee36b78eb4a0c15d98d8cd2569a5fdde56261",
+    "current-jp.json": "d5a46f206e83bb838bc12727c029fbe38bb92662b5f4c695728b4e2a73b60023",
+    "logs-jp.json": "3848fe714a05d82236723fc528ae1ccf7eeb18e386103c112c0f5e9e89f9ead5",
+    "vpn-categories-jp.json": "cbe273aa7f6169f83475793958a19d13e7642c9987cdca7fcee0277ea0ad6b8c",
+    "latency-correlation-jp.json": "f7c9c95b778483b5effd2e70c4a72d2429055d1aae4c35a8ad9050b8b45e7bd4",
+    "passive-transport-jp.json": "3693efd9ba76e0cc0f4e1ff93096d57980aa4f2b69c1b6ebc20d2cb7f88b4d5a",
+    "passive-transport-ali.json": "36e9771bafa36a975021491034b17178cfc6cbd36949e4fca4aadf2bb6f9ea60",
+    "clock-alignment.json": "632b96e0c727cf9798cc8221332df925d37673f3588dbc5c465d11e81aab10c3"
+  }
+}

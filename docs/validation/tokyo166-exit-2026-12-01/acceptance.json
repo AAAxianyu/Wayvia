@@ -1,0 +1,165 @@
+{
+  "observed_utc": "2026-12-02T06:39:01.724731+00:00",
+  "server": "165.154.231.166",
+  "role": "exit",
+  "state": "ACTIVE",
+  "revision": "0f97fc0b91774a2ec3c7a5e4c98f869b4c950bee5fe0dc5690b05ac24f52cf47",
+  "verification_scope": "component_readiness",
+  "layers": {
+    "access": "healthy",
+    "carrier": "healthy",
+    "vpn": "healthy",
+    "egress": "healthy",
+    "dns": "healthy",
+    "ipv6": "healthy",
+    "return": "healthy"
+  },
+  "recent_monitor_rounds": [
+    {
+      "at_utc": "2026-12-02T06:36:05.310684+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:36:21.322450+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:36:37.309489+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:36:53.314970+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:37:09.786175+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:37:25.239897+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:37:41.221347+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:37:56.254864+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:38:12.251078+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:38:28.258682+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:38:44.305183+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    },
+    {
+      "at_utc": "2026-12-02T06:39:00.830122+00:00",
+      "state": "ACTIVE",
+      "all_seven_healthy": true
+    }
+  ],
+  "degraded_rounds": [
+    {
+      "at_utc": "2026-12-02T06:34:22.189602+00:00",
+      "state": "DEGRADED",
+      "all_seven_healthy": false
+    }
+  ],
+  "degraded_observed_after_redundancy": true,
+  "latest_service_started": "Wed 2026-12-02 15:34:26 JST",
+  "services": {
+    "wayvia-agent.service": "active",
+    "wayvia-recover.service": "active",
+    "wayvia-monitor.timer": "active",
+    "wayvia-exit.service": "active",
+    "wayvia-vpn-server.service": "active"
+  },
+  "enabled_at_boot": {
+    "wayvia-agent.service": "enabled",
+    "wayvia-recover.service": "enabled",
+    "wayvia-monitor.timer": "enabled"
+  },
+  "default_route_preserved": true,
+  "ssh_rule_preserved": true,
+  "carrier_allowed_source": "8.136.0.78/32",
+  "vpn_listen": "127.0.0.1:1194/tcp",
+  "nat_source": "10.77.0.0/24",
+  "nat_interface": "eth0",
+  "observed_nat_packets": 6,
+  "temporary_source_rule_removed": true,
+  "versions": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.8.0-149-generic",
+    "architecture": "amd64",
+    "openvpn": "2.6.19-0ubuntu0.24.04.5",
+    "python": "Python 3.12.3",
+    "uv": "uv 0.9.7",
+    "wayvia": "0.1.0",
+    "locked_components": {
+      "sing-box": "1.14.3",
+      "mihomo": "1.19.32",
+      "v2raya": "2.5.10",
+      "v2ray": "5.53.0",
+      "v2raya_core": "2.5.10"
+    }
+  },
+  "wheel_sha256": "bf55ebfa335895d6028fea32d1314e38e97b541ae8876600ebecf95347ee1f26",
+  "external_client": {
+    "source": "disposable Linux outside deployment host",
+    "transport": "TCP/443, verified Trojan TLS, certificate-authenticated OpenVPN",
+    "route": "tun0",
+    "first_round_verified_https": 3,
+    "after_automatic_recovery": {
+      "requests": 6,
+      "verified_exit_matches": 6,
+      "sample_span_seconds": 94,
+      "observed_utc": [
+        "2026-12-02T06:37:17Z",
+        "2026-12-02T06:37:35Z",
+        "2026-12-02T06:37:54Z",
+        "2026-12-02T06:38:13Z",
+        "2026-12-02T06:38:32Z",
+        "2026-12-02T06:38:51Z"
+      ]
+    },
+    "expected_ipv4": "165.154.231.166"
+  },
+  "software": {
+    "make_check_passed_tests": 659,
+    "warnings": 3,
+    "make_demo": "passed_simulated",
+    "make_test_configs": "passed",
+    "make_test_lab": "passed_disposable_linux"
+  },
+  "production_ingress_switched": false,
+  "old_exit_contacted_by_operator": false,
+  "signed_in_google_ai_studio": "unverified",
+  "full_host_reboot": "unverified",
+  "observed_incident": {
+    "degraded_at_utc": "2026-12-02T06:34:22Z",
+    "symptoms": [
+      "three rounds with egress verification timeouts across all three configured endpoints",
+      "DNS probe also timed out in one round"
+    ],
+    "cause_of_external_timeouts": "undetermined",
+    "automatic_rebuild": true
+  }
+}

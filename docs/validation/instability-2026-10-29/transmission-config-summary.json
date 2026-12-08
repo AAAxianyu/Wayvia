@@ -1,0 +1,751 @@
+{
+  "scope": "Read-only configuration and process audit; not a loss/queue experiment or change acceptance. Infrastructure addresses and unrelated interfaces omitted.",
+  "hosts": {
+    "ingress": {
+      "observed_utc": "2026-10-30T05:44:59.480866+00:00",
+      "configuration_projection": {
+        "ingress.json": {
+          "sha256": "aa527eb9fa64a56a7cce6f662f94ac5d476bd3c65a2172a84427b825fd714d30",
+          "log": {
+            "level": "warn"
+          },
+          "route": {
+            "rules": [
+              {
+                "ip_version": 6,
+                "action": "reject"
+              }
+            ],
+            "final": "vpn-business"
+          },
+          "dns": null,
+          "inbounds": [
+            {
+              "type": "trojan",
+              "tag": "entry",
+              "listen": "0.0.0.0",
+              "listen_port": 8443,
+              "user_count": 3,
+              "tls": {
+                "enabled": true
+              }
+            }
+          ],
+          "outbounds": [
+            {
+              "type": "socks",
+              "tag": "vpn-business",
+              "server": "10.89.0.2",
+              "server_port": 1081,
+              "version": "5"
+            }
+          ]
+        },
+        "bridge.json": {
+          "sha256": "06c24c4cc49896b19303dbf414aa8641bc4b5fa62e137994774d659b289d1f77",
+          "log": {
+            "level": "warn"
+          },
+          "route": {
+            "rules": [
+              {
+                "ip_version": 6,
+                "action": "reject"
+              }
+            ],
+            "final": "vpn"
+          },
+          "dns": {
+            "servers": [
+              {
+                "type": "udp",
+                "tag": "exit",
+                "server": "1.1.1.1",
+                "server_port": 53,
+                "bind_interface": "tun0"
+              }
+            ],
+            "final": "exit"
+          },
+          "inbounds": [
+            {
+              "type": "socks",
+              "tag": "business",
+              "listen": "10.89.0.2",
+              "listen_port": 1081
+            }
+          ],
+          "outbounds": [
+            {
+              "type": "direct",
+              "tag": "vpn",
+              "bind_interface": "tun0",
+              "domain_resolver": "exit"
+            }
+          ]
+        },
+        "carrier.json": {
+          "sha256": "2472c7e01a44ec1b762c208d0daf27439fe2e31f4803648968cd54d1fca8a814",
+          "log": {
+            "level": "warn"
+          },
+          "route": {
+            "rules": [
+              {
+                "ip_cidr": [
+                  "127.0.0.1/32"
+                ],
+                "port": 1194,
+                "network": "tcp",
+                "action": "route",
+                "outbound": "japan-carrier"
+              },
+              {
+                "action": "reject"
+              }
+            ]
+          },
+          "dns": {
+            "servers": [
+              {
+                "type": "udp",
+                "tag": "bootstrap",
+                "server": "223.5.5.5",
+                "server_port": 53
+              }
+            ],
+            "final": "bootstrap"
+          },
+          "inbounds": [
+            {
+              "type": "socks",
+              "tag": "vpn-carrier",
+              "listen": "10.89.0.1",
+              "listen_port": 1080
+            }
+          ],
+          "outbounds": [
+            {
+              "type": "trojan",
+              "tag": "japan-carrier",
+              "server": "<japan-carrier>",
+              "server_port": 443,
+              "network": "tcp",
+              "domain_resolver": "bootstrap",
+              "tls": {
+                "enabled": true,
+                "insecure": false
+              }
+            }
+          ]
+        },
+        "vpn-client.conf": {
+          "sha256": "d3def8c0f784febc80c5bbf57fcabd50175bca2de489624c9c911e10060a13be",
+          "options": [
+            [
+              "client"
+            ],
+            [
+              "dev",
+              "tun0"
+            ],
+            [
+              "proto",
+              "tcp-client"
+            ],
+            [
+              "socket-flags",
+              "TCP_NODELAY"
+            ],
+            [
+              "remote",
+              "127.0.0.1",
+              "1194"
+            ],
+            [
+              "socks-proxy",
+              "10.89.0.1",
+              "1080"
+            ],
+            [
+              "nobind"
+            ],
+            [
+              "persist-key"
+            ],
+            [
+              "remote-cert-tls",
+              "server"
+            ],
+            [
+              "data-ciphers",
+              "AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305"
+            ],
+            [
+              "auth",
+              "SHA256"
+            ],
+            [
+              "tls-version-min",
+              "1.2"
+            ],
+            [
+              "allow-compression",
+              "no"
+            ],
+            [
+              "route-nopull"
+            ],
+            [
+              "redirect-gateway",
+              "def1"
+            ],
+            [
+              "route",
+              "10.89.0.0",
+              "255.255.255.252",
+              "net_gateway"
+            ],
+            [
+              "tun-mtu",
+              "1400"
+            ],
+            [
+              "connect-retry",
+              "2",
+              "30"
+            ],
+            [
+              "connect-timeout",
+              "10"
+            ],
+            [
+              "ping",
+              "10"
+            ],
+            [
+              "ping-restart",
+              "60"
+            ],
+            [
+              "verb",
+              "3"
+            ]
+          ]
+        }
+      },
+      "versions": {
+        "sing_box": {
+          "exit": 0,
+          "stdout": "sing-box version 1.14.3\n\nEnvironment: go1.26.8 linux/amd64\nTags: with_gvisor,with_quic,with_dhcp,with_wireguard,with_utls,with_acme,with_clash_api,with_tailscale,with_ccm,with_ocm,with_cloudflared,with_naive_outbound,with_usbip,with_openvpn,with_openconnect,badlinkname,tfogo_checklinkname0,with_purego\nRevision: 7054cac5124465ffdb145870d7c01885566711b1\nCGO: disabled\n",
+          "stderr": ""
+        },
+        "openvpn": [
+          "OpenVPN 2.6.19 x86_64-pc-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] [DCO]",
+          "library versions: OpenSSL 3.0.13 30 Jan 2024, LZO 2.10"
+        ],
+        "kernel": {
+          "exit": 0,
+          "stdout": "6.8.0-79-generic\n",
+          "stderr": ""
+        }
+      },
+      "tcp_sysctl": {
+        "exit": 0,
+        "stdout": "net.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_rmem = 4096\t131072\t6291456\nnet.ipv4.tcp_wmem = 4096\t16384\t4194304\nnet.ipv4.tcp_notsent_lowat = 4294967295\nnet.ipv4.tcp_mtu_probing = 0\nnet.core.default_qdisc = fq_codel\n",
+        "stderr": ""
+      },
+      "links": [
+        {
+          "ifname": "eth0",
+          "mtu": 1500,
+          "qdisc": "fq_codel",
+          "txqlen": 1000
+        },
+        {
+          "ifname": "wayvia-host",
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "txqlen": 1000
+        },
+        {
+          "ifname": "tun0",
+          "mtu": 1400,
+          "qdisc": "fq_codel",
+          "txqlen": 500
+        }
+      ],
+      "source_sha256": {
+        "probe_runtime.py": "fbbd7ddb419b8e7f1438732f540a53003d1561de6d4357fac1a8c9207316dcf2",
+        "http_probe.py": "e6ced3847538d52f0d656b69975ae39f4773f987180e116170510ae9e049e3f2",
+        "transactions.py": "3fd49854f4a25fa82ade70d7ac8b931f1986accb801cec1ef6c3689a4b5584d0"
+      },
+      "unit_limits": {
+        "cpu_quota": "infinity",
+        "memory_max": "infinity",
+        "stdout": "journal",
+        "stderr": "inherit"
+      },
+      "wan_qdisc": [
+        {
+          "kind": "fq_codel",
+          "handle": "0:",
+          "dev": "eth0",
+          "root": true,
+          "refcnt": 2,
+          "options": {
+            "limit": 10240,
+            "flows": 1024,
+            "quantum": 1514,
+            "target": 4999,
+            "interval": 99999,
+            "memory_limit": 33554432,
+            "ecn": true,
+            "drop_batch": 64
+          },
+          "bytes": 6180859778,
+          "packets": 10418913,
+          "drops": 0,
+          "overlimits": 0,
+          "requeues": 0,
+          "backlog": 0,
+          "qlen": 0,
+          "maxpacket": 17054,
+          "drop_overlimit": 0,
+          "new_flow_count": 26986,
+          "ecn_mark": 0,
+          "new_flows_len": 0,
+          "old_flows_len": 0
+        }
+      ],
+      "routing": {
+        "business_target_output_device": "tun0",
+        "carrier_output_device": "eth0",
+        "namespace_output_policy": "drop",
+        "allowed_new_business_output": "IPv4 tun0",
+        "allowed_carrier_output": "host SOCKS TCP 1080",
+        "IPv6_business": "rejected"
+      },
+      "namespace_sysctl": {
+        "exit": 1,
+        "stdout": "net.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_rmem = 4096\t131072\t6291456\nnet.ipv4.tcp_wmem = 4096\t16384\t4194304\nnet.ipv4.tcp_notsent_lowat = 4294967295\nnet.ipv4.tcp_mtu_probing = 0\n",
+        "stderr": "sysctl: cannot stat /proc/sys/net/core/default_qdisc: No such file or directory\n"
+      },
+      "queue_detail": {
+        "observed_utc": "2026-10-30T05:55:12.224860+00:00",
+        "after_natural_ingress_recovery": true,
+        "tun_qdisc": [
+          {
+            "kind": "fq_codel",
+            "handle": "0:",
+            "dev": "tun0",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 10240,
+              "flows": 1024,
+              "quantum": 1400,
+              "target": 4999,
+              "interval": 99999,
+              "memory_limit": 33554432,
+              "ecn": true,
+              "drop_batch": 64
+            },
+            "bytes": 402948,
+            "packets": 809,
+            "drops": 0,
+            "overlimits": 0,
+            "requeues": 0,
+            "backlog": 0,
+            "qlen": 0,
+            "maxpacket": 687,
+            "drop_overlimit": 0,
+            "new_flow_count": 2,
+            "ecn_mark": 0,
+            "new_flows_len": 0,
+            "old_flows_len": 0
+          }
+        ],
+        "classes_filters": {
+          "tun_classes": {
+            "exit": 0,
+            "items": []
+          },
+          "tun_filters": {
+            "exit": 0,
+            "items": []
+          },
+          "wan_classes": {
+            "exit": 0,
+            "items": []
+          },
+          "wan_filters": {
+            "exit": 0,
+            "items": []
+          }
+        }
+      }
+    },
+    "exit": {
+      "observed_utc": "2026-10-30T05:45:00.224646+00:00",
+      "configuration_projection": {
+        "exit.json": {
+          "sha256": "9a1a28a36a52015eb4b4338e8b71eaf01d3c4fa6eb3206142291c80998cb9f17",
+          "log": {
+            "level": "warn"
+          },
+          "route": {
+            "rules": [
+              {
+                "ip_cidr": [
+                  "127.0.0.1/32"
+                ],
+                "port": 1194,
+                "network": "tcp",
+                "action": "route",
+                "outbound": "vpn-only",
+                "override_address": "127.0.0.1",
+                "override_port": 1194
+              },
+              {
+                "action": "reject"
+              }
+            ]
+          },
+          "dns": null,
+          "inbounds": [
+            {
+              "type": "trojan",
+              "tag": "carrier",
+              "listen": "0.0.0.0",
+              "listen_port": 443,
+              "user_count": 1,
+              "tls": {
+                "enabled": true
+              }
+            }
+          ],
+          "outbounds": [
+            {
+              "type": "direct",
+              "tag": "vpn-only"
+            }
+          ]
+        },
+        "vpn-server.conf": {
+          "sha256": "9ece4d22c596d43bfe809e97555ef42485c98ef544173f1f26e5437c95b0574a",
+          "options": [
+            [
+              "local",
+              "127.0.0.1"
+            ],
+            [
+              "port",
+              "1194"
+            ],
+            [
+              "proto",
+              "tcp-server"
+            ],
+            [
+              "socket-flags",
+              "TCP_NODELAY"
+            ],
+            [
+              "dev",
+              "tun0"
+            ],
+            [
+              "topology",
+              "subnet"
+            ],
+            [
+              "server",
+              "10.77.0.0",
+              "255.255.255.0"
+            ],
+            [
+              "verify-client-cert",
+              "require"
+            ],
+            [
+              "remote-cert-tls",
+              "client"
+            ],
+            [
+              "data-ciphers",
+              "AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305"
+            ],
+            [
+              "auth",
+              "SHA256"
+            ],
+            [
+              "tls-version-min",
+              "1.2"
+            ],
+            [
+              "allow-compression",
+              "no"
+            ],
+            [
+              "keepalive",
+              "10",
+              "60"
+            ],
+            [
+              "persist-key"
+            ],
+            [
+              "persist-tun"
+            ],
+            [
+              "tun-mtu",
+              "1400"
+            ],
+            [
+              "verb",
+              "3"
+            ]
+          ]
+        }
+      },
+      "versions": {
+        "sing_box": {
+          "exit": 0,
+          "stdout": "sing-box version 1.14.3\n\nEnvironment: go1.26.8 linux/amd64\nTags: with_gvisor,with_quic,with_dhcp,with_wireguard,with_utls,with_acme,with_clash_api,with_tailscale,with_ccm,with_ocm,with_cloudflared,with_naive_outbound,with_usbip,with_openvpn,with_openconnect,badlinkname,tfogo_checklinkname0,with_purego\nRevision: 7054cac5124465ffdb145870d7c01885566711b1\nCGO: disabled\n",
+          "stderr": ""
+        },
+        "openvpn": [
+          "OpenVPN 2.6.19 x86_64-pc-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] [DCO]",
+          "library versions: OpenSSL 3.0.13 30 Jan 2024, LZO 2.10"
+        ],
+        "kernel": {
+          "exit": 0,
+          "stdout": "6.8.0-48-generic\n",
+          "stderr": ""
+        }
+      },
+      "tcp_sysctl": {
+        "exit": 0,
+        "stdout": "net.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_rmem = 4096\t131072\t6291456\nnet.ipv4.tcp_wmem = 4096\t16384\t4194304\nnet.ipv4.tcp_notsent_lowat = 4294967295\nnet.ipv4.tcp_mtu_probing = 0\nnet.core.default_qdisc = fq_codel\n",
+        "stderr": ""
+      },
+      "links": [
+        {
+          "ifname": "ens17",
+          "mtu": 1450,
+          "qdisc": "fq_codel",
+          "txqlen": 1000
+        },
+        {
+          "ifname": "tun0",
+          "mtu": 1400,
+          "qdisc": "fq_codel",
+          "txqlen": 500
+        }
+      ],
+      "source_sha256": {
+        "http_probe.py": "e6ced3847538d52f0d656b69975ae39f4773f987180e116170510ae9e049e3f2",
+        "transactions.py": "3fd49854f4a25fa82ade70d7ac8b931f1986accb801cec1ef6c3689a4b5584d0",
+        "probe_runtime.py": "fbbd7ddb419b8e7f1438732f540a53003d1561de6d4357fac1a8c9207316dcf2"
+      },
+      "unit_limits": {
+        "cpu_quota": "infinity",
+        "memory_max": "infinity",
+        "stdout": "journal",
+        "stderr": "inherit"
+      },
+      "wan_qdisc": [
+        {
+          "kind": "fq_codel",
+          "handle": "0:",
+          "dev": "ens17",
+          "root": true,
+          "refcnt": 2,
+          "options": {
+            "limit": 10240,
+            "flows": 1024,
+            "quantum": 1464,
+            "target": 4999,
+            "interval": 99999,
+            "memory_limit": 33554432,
+            "ecn": true,
+            "drop_batch": 64
+          },
+          "bytes": 36881993570,
+          "packets": 61824998,
+          "drops": 0,
+          "overlimits": 0,
+          "requeues": 0,
+          "backlog": 0,
+          "qlen": 0,
+          "maxpacket": 0,
+          "drop_overlimit": 0,
+          "new_flow_count": 0,
+          "ecn_mark": 0,
+          "new_flows_len": 0,
+          "old_flows_len": 0
+        }
+      ],
+      "routing": {
+        "target_output_device": "ens17",
+        "NAT": "VPN subnet masquerade via ens17",
+        "carrier_allowed_destination": "TCP loopback 1194 only"
+      },
+      "queue_detail": {
+        "observed_utc": "2026-10-30T05:57:42.594463+00:00",
+        "after_natural_ingress_recovery": true,
+        "tun_qdisc": [
+          {
+            "kind": "fq_codel",
+            "handle": "0:",
+            "dev": "tun0",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 10240,
+              "flows": 1024,
+              "quantum": 1400,
+              "target": 4999,
+              "interval": 99999,
+              "memory_limit": 33554432,
+              "ecn": true,
+              "drop_batch": 64
+            },
+            "bytes": 1632933930,
+            "packets": 2461230,
+            "drops": 0,
+            "overlimits": 0,
+            "requeues": 0,
+            "backlog": 0,
+            "qlen": 0,
+            "maxpacket": 0,
+            "drop_overlimit": 0,
+            "new_flow_count": 0,
+            "ecn_mark": 0,
+            "new_flows_len": 0,
+            "old_flows_len": 0
+          }
+        ],
+        "classes_filters": {
+          "tun_classes": {
+            "exit": 0,
+            "items": []
+          },
+          "tun_filters": {
+            "exit": 0,
+            "items": []
+          },
+          "wan_classes": {
+            "exit": 0,
+            "items": []
+          },
+          "wan_filters": {
+            "exit": 0,
+            "items": []
+          }
+        }
+      }
+    }
+  },
+  "source_consistency": {
+    "probe_runtime.py": {
+      "local_sha256": "fbbd7ddb419b8e7f1438732f540a53003d1561de6d4357fac1a8c9207316dcf2",
+      "both_hosts_match": true
+    },
+    "http_probe.py": {
+      "local_sha256": "e6ced3847538d52f0d656b69975ae39f4773f987180e116170510ae9e049e3f2",
+      "both_hosts_match": true
+    },
+    "transactions.py": {
+      "local_sha256": "3fd49854f4a25fa82ade70d7ac8b931f1986accb801cec1ef6c3689a4b5584d0",
+      "both_hosts_match": true
+    }
+  },
+  "actual_carrier_core": {
+    "observed_utc": "2026-10-30T05:46:27.985059+00:00",
+    "sha256": "5a99fa32386e453a19eca9b76eaf9a128c75244d414e9cce18d0127c733ce519",
+    "log": {
+      "access": "",
+      "error": "none",
+      "loglevel": "info"
+    },
+    "policy": {
+      "levels": {
+        "0": {}
+      },
+      "system": {
+        "statsOutboundUplink": true,
+        "statsOutboundDownlink": true
+      }
+    },
+    "management_version": {
+      "version": "2.5.10",
+      "coreVersion": "2.5.10",
+      "coreVersionValid": true,
+      "serviceValid": true,
+      "variant": "V2rayaCore"
+    },
+    "configuration_path": "/var/lib/wayvia/v2raya/config.json",
+    "actual_executables": [
+      "/usr/local/bin/v2raya",
+      "/usr/local/bin/v2raya_core"
+    ],
+    "socks_inbound": {
+      "protocol": "socks",
+      "tag": "socks",
+      "listen": "0.0.0.0",
+      "port": 1080,
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "metadataOnly": false,
+        "domainsExcluded": null,
+        "routeOnly": false
+      },
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      }
+    },
+    "trojan_outbound": {
+      "protocol": "trojan",
+      "tag": "proxy",
+      "streamSettings": {
+        "security": "tls",
+        "sockopt": {},
+        "tlsSettings": {}
+      },
+      "settings": {
+        "servers": [
+          {
+            "address": "<japan-carrier>",
+            "port": 443
+          }
+        ]
+      }
+    },
+    "explicit_mux_configured": false,
+    "routing_summary": {
+      "carrier_endpoint_direct_exception": true,
+      "final_outbound": "proxy",
+      "domestic_rules_scoped_to_inactive_rule_inbound_tags": true
+    },
+    "config_argument_verified_after_recovery": {
+      "observed_utc": "2026-10-30T05:58:01.123718+00:00",
+      "matches_expected_path": true
+    },
+    "log_generator_source": "https://github.com/v2rayA/v2rayA/blob/v2.5.10/service/kernel/v2ray/template_core.go#L66-L89"
+  },
+  "limits": [
+    "Current configuration and source audit cannot recover historical per-second TCP queues/retransmissions.",
+    "Namespace sysctl returned exit 1 only for unavailable net.core.default_qdisc; TCP values were readable.",
+    "The 05:55 UTC ingress automatic rebuild reset its tunnel/connection counters; do not join snapshots across it as one lifetime.",
+    "Versions are observed runtime versions; source agreement covers three named Python files, not an entire deployed package."
+  ]
+}

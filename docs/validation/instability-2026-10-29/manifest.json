@@ -1,0 +1,44 @@
+{
+  "scope": "read-only production observations; no new deployment or active fault tests",
+  "window_utc": [
+    "2026-10-27T04:00:00Z",
+    "2026-10-30T04:00:00Z"
+  ],
+  "display_timezone": "America/Los_Angeles",
+  "evidence_sha256": {
+    "current-resources-ali.json": "8b7d82c01f34f28ce6f0ed1a203b464ae736033890a1e8a0f23c8e65b6555747",
+    "health-ali.json": "a25ed131cb48cf140026042b789ca96806e73c79f9c25880bc6868e7b307347c",
+    "incidents.json": "dbac88022c80198f8f5e08e6d164065e3d4640abc18fb79fe06f985099a66636",
+    "service-events-ali.json": "512e473b279e27c9359c74689893f76aa975aa5cc54ee23561d5a9ff8140c360",
+    "slow-ali.json": "160706bd20143898370187952f33346e5bf6e1e7c31a6ccc5c329ac35246720f",
+    "sysstat-ali.json": "f7dc39a1ff1eeaab827aa7b02be9cb0bffc78522c99f97d0b582bb4bcc62b487",
+    "latency-analysis.json": "bd404f3a67d875c65dde477b419b3e226d30bd5adf0022f292b51fad5bdb515b",
+    "latency-support-ali.json": "7fd08890853a9be4502daf1c685fb357d161939ef165b13c28fc0e941a9368de",
+    "health-jp.json": "a1d216ac194f04f87c0fde208545d6a9279ae331575c7f1f79c781a686bdc211",
+    "latency-correlation-jp.json": "319bf9f8e0d2b6a1c74ed113a17b002c120a76435bd698327ea2d62a370a7892",
+    "vpn-categories-jp.json": "db1683fd658da6dd77b963b0984f404529cecbdcb8026811f822b1b78aae012e",
+    "clock-alignment.json": "632b96e0c727cf9798cc8221332df925d37673f3588dbc5c465d11e81aab10c3",
+    "resources-jp.json": "e885a286897c688b5647998608a56ed3ce517359f677cd2958defed9b18a545d",
+    "passive-transport-summary.json": "47ef930b05f4d8749231961d5f1c7b5c61fc3471155ca232215fc91d9cd22fcd",
+    "japan-analysis.json": "a47ae1b29c4ffd67e1e67e54668b6e7ca0de1b31a387ee545be5bba60e8a560e",
+    "transmission-config-summary.json": "e78cf8cedff3327e0e694292a4e942672346227a5a3241d04c257858951e293e",
+    "transmission-probe-contrast.json": "9c179c61bde3efbf80cfaf04e872523ca8400ca196a4ae0c56c1a2a287016791",
+    "natural-incident-ali.json": "c1e670fca55c996bb95006a0d65721795b3ca97a3a0b8a1d75baa5feac766b50",
+    "natural-incident-jp.json": "21008b93420e02cdc259f66670d9c4df673796a45a1c6b78c543dbb5f616540d",
+    "natural-incident-usage.json": "33695b5047bb0f00e70a11747e85c6f04ed3588c4fec979648a048e01901cc54"
+  },
+  "local_source_reference": {
+    "path": "src/wayvia/agent/transactions.py",
+    "sha256": "3fd49854f4a25fa82ade70d7ac8b931f1986accb801cec1ef6c3689a4b5584d0"
+  },
+  "version_limit": "Original inspection did not establish a fresh deployed package hash. Later transmission followup verified three named installed Python source files against the local checkout on both hosts; complete package provenance remains unverified.",
+  "transmission_followup": {
+    "report": "transmission-review.md",
+    "natural_incident_window_utc": [
+      "2026-10-30T05:52:00Z",
+      "2026-10-30T05:57:00Z"
+    ],
+    "source_verification": "Three installed Python files match local source on both hosts; see transmission-config-summary.json. This is not a whole-package deployed build verification.",
+    "lifecycle_boundary": "Ingress automatically rebuilt the carrier/VPN/bridge/ingress at 05:55 UTC, after the original 72h window and earlier passive snapshots. Do not calculate connection deltas across that rebuild."
+  }
+}

@@ -1,0 +1,5292 @@
+{
+  "collected_utc": "2026-10-30T05:07:48.583351+00:00",
+  "window_utc": [
+    "2026-10-29 04:00:00 UTC",
+    "2026-10-30 04:00:00 UTC"
+  ],
+  "service_logs": {
+    "rows": 33320,
+    "cap": 60000,
+    "exit": 0,
+    "counts": {
+      "wayvia-vpn-client.service:tls": 50
+    },
+    "hourly": {
+      "2026-10-29T04:00Z:tls": 2,
+      "2026-10-29T05:00Z:tls": 2,
+      "2026-10-29T06:00Z:tls": 2,
+      "2026-10-29T07:00Z:tls": 2,
+      "2026-10-29T08:00Z:tls": 2,
+      "2026-10-29T09:00Z:tls": 2,
+      "2026-10-29T10:00Z:tls": 2,
+      "2026-10-29T11:00Z:tls": 2,
+      "2026-10-29T12:00Z:tls": 2,
+      "2026-10-29T13:00Z:tls": 2,
+      "2026-10-29T14:00Z:tls": 2,
+      "2026-10-29T15:00Z:tls": 2,
+      "2026-10-29T16:00Z:tls": 4,
+      "2026-10-29T17:00Z:tls": 2,
+      "2026-10-29T18:00Z:tls": 2,
+      "2026-10-29T19:00Z:tls": 2,
+      "2026-10-29T20:00Z:tls": 2,
+      "2026-10-29T21:00Z:tls": 2,
+      "2026-10-29T22:00Z:tls": 2,
+      "2026-10-29T23:00Z:tls": 2,
+      "2026-10-30T00:00Z:tls": 2,
+      "2026-10-30T01:00Z:tls": 2,
+      "2026-10-30T02:00Z:tls": 2,
+      "2026-10-30T03:00Z:tls": 2
+    },
+    "events": [
+      {
+        "at_utc": "2026-10-29T04:48:03.911877+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T04:48:03.958791+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T05:44:07.579905+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T05:44:07.627582+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T06:40:12.039874+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T06:40:12.090208+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T07:36:16.810116+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T07:36:16.858063+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T08:32:20.419150+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T08:32:20.465821+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T09:28:24.785552+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T09:28:24.832728+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T10:24:28.808987+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T10:24:28.858741+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T11:20:32.974871+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T11:20:33.036232+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T12:16:38.322627+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T12:16:38.376962+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T13:12:42.912834+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T13:12:42.978365+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T14:08:47.627239+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T14:08:47.674913+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T15:04:51.763511+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T15:04:51.813324+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T16:00:55.561922+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T16:00:55.610698+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T16:56:59.885208+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T16:56:59.934686+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T17:53:03.551256+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T17:53:03.598831+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T18:49:08.006951+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T18:49:08.053510+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T19:45:12.581078+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T19:45:12.627670+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T20:41:16.725342+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T20:41:16.772025+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T21:37:20.627601+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T21:37:20.678444+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T22:33:24.359178+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T22:33:24.405031+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T23:29:28.602667+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-29T23:29:28.650480+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T00:25:32.644189+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T00:25:32.690816+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T01:21:36.419817+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T01:21:36.466239+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T02:17:40.285653+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T02:17:40.332617+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T03:13:44.868553+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      },
+      {
+        "at_utc": "2026-10-30T03:13:44.915182+00:00",
+        "unit": "wayvia-vpn-client.service",
+        "categories": [
+          "tls"
+        ]
+      }
+    ],
+    "event_limit": 1500
+  },
+  "sysstat": [
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "04:00:05",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.57,
+          "nice": 0.0,
+          "system": 1.63,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.72
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 13.28,
+            "txpck": 12.92,
+            "rxkB": 6.04,
+            "txkB": 5.46,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "04:10:05",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.8,
+          "nice": 0.0,
+          "system": 1.65,
+          "iowait": 0.13,
+          "steal": 0.0,
+          "idle": 91.41
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 16.01,
+            "txpck": 14.93,
+            "rxkB": 7.78,
+            "txkB": 7.15,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "04:20:06",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.39,
+          "nice": 0.0,
+          "system": 1.6,
+          "iowait": 0.09,
+          "steal": 0.0,
+          "idle": 91.92
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 15.6,
+            "txpck": 15.1,
+            "rxkB": 7.26,
+            "txkB": 6.61,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "04:30:01",
+        "utc": 1,
+        "interval": 596
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.92,
+          "nice": 0.0,
+          "system": 2.16,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 90.85
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 132.38,
+            "txpck": 124.06,
+            "rxkB": 89.84,
+            "txkB": 88.94,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "04:40:03",
+        "utc": 1,
+        "interval": 602
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.28,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.15
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 7.12,
+            "txpck": 6.61,
+            "rxkB": 3.26,
+            "txkB": 2.7,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "04:50:06",
+        "utc": 1,
+        "interval": 603
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.46,
+          "nice": 0.0,
+          "system": 1.52,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.94
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.92,
+            "txpck": 3.88,
+            "rxkB": 1.47,
+            "txkB": 0.84,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "05:00:08",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.38,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.06
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.94,
+            "txpck": 3.8,
+            "rxkB": 1.48,
+            "txkB": 0.82,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "05:10:09",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.48,
+          "nice": 0.0,
+          "system": 1.57,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.88
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.07,
+            "txpck": 3.96,
+            "rxkB": 1.52,
+            "txkB": 0.84,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "05:20:00",
+        "utc": 1,
+        "interval": 591
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.62,
+          "nice": 0.0,
+          "system": 1.55,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.76
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 8.83,
+            "txpck": 5.99,
+            "rxkB": 1.81,
+            "txkB": 0.96,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "05:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.42,
+          "nice": 0.0,
+          "system": 1.54,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.97
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.26,
+            "txpck": 4.0,
+            "rxkB": 1.48,
+            "txkB": 0.82,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "05:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.45,
+          "nice": 0.0,
+          "system": 1.53,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.95
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.39,
+            "txpck": 4.15,
+            "rxkB": 1.54,
+            "txkB": 0.9,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "05:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.42,
+          "nice": 0.0,
+          "system": 1.55,
+          "iowait": 0.09,
+          "steal": 0.0,
+          "idle": 91.94
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.42,
+            "txpck": 4.21,
+            "rxkB": 1.54,
+            "txkB": 1.02,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "06:00:00",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.29,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.13
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.28,
+            "txpck": 4.09,
+            "rxkB": 1.51,
+            "txkB": 0.83,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "06:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.36,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.06
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.14,
+            "txpck": 4.07,
+            "rxkB": 1.53,
+            "txkB": 0.87,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "06:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.21,
+          "nice": 0.0,
+          "system": 1.48,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.24
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.91,
+            "txpck": 3.94,
+            "rxkB": 1.45,
+            "txkB": 0.82,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "06:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.58,
+          "nice": 0.0,
+          "system": 1.71,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.64
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.05,
+            "txpck": 4.07,
+            "rxkB": 1.49,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "06:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.35,
+          "nice": 0.0,
+          "system": 1.53,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.04
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.12,
+            "txpck": 4.06,
+            "rxkB": 1.53,
+            "txkB": 0.89,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "06:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.3,
+          "nice": 0.0,
+          "system": 1.47,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.15
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.39,
+            "txpck": 4.12,
+            "rxkB": 1.55,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "07:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.3,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.11
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.2,
+            "txpck": 4.06,
+            "rxkB": 1.51,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "07:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.74,
+          "nice": 0.0,
+          "system": 1.8,
+          "iowait": 0.09,
+          "steal": 0.0,
+          "idle": 91.37
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 52.12,
+            "txpck": 39.84,
+            "rxkB": 27.22,
+            "txkB": 27.27,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "07:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 7.26,
+          "nice": 0.0,
+          "system": 2.87,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 89.79
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 417.18,
+            "txpck": 223.62,
+            "rxkB": 238.06,
+            "txkB": 227.61,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "07:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.79,
+          "nice": 0.0,
+          "system": 2.23,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 90.9
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 235.13,
+            "txpck": 120.86,
+            "rxkB": 122.6,
+            "txkB": 128.82,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "07:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.57,
+          "nice": 0.0,
+          "system": 1.68,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.68
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 37.33,
+            "txpck": 30.54,
+            "rxkB": 19.16,
+            "txkB": 19.17,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "07:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.47,
+          "nice": 0.0,
+          "system": 1.65,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.8
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 32.71,
+            "txpck": 28.76,
+            "rxkB": 16.6,
+            "txkB": 16.48,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "08:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.41,
+          "nice": 0.0,
+          "system": 1.61,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.9
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 31.56,
+            "txpck": 25.36,
+            "rxkB": 15.61,
+            "txkB": 15.27,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "08:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.44,
+          "nice": 0.0,
+          "system": 1.81,
+          "iowait": 0.1,
+          "steal": 0.0,
+          "idle": 91.66
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 70.72,
+            "txpck": 59.45,
+            "rxkB": 41.53,
+            "txkB": 40.74,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "08:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.07,
+          "nice": 0.0,
+          "system": 1.46,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.39
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 31.2,
+            "txpck": 25.78,
+            "rxkB": 16.88,
+            "txkB": 16.24,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "08:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 5.81,
+          "nice": 0.0,
+          "system": 1.39,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.73
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 18.28,
+            "txpck": 16.64,
+            "rxkB": 9.03,
+            "txkB": 8.5,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "08:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.24,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.18
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 19.47,
+            "txpck": 17.7,
+            "rxkB": 9.4,
+            "txkB": 8.94,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "08:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.25,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.17
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 13.98,
+            "txpck": 12.39,
+            "rxkB": 6.32,
+            "txkB": 5.73,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "09:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.41,
+          "nice": 0.0,
+          "system": 1.58,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.92
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 17.55,
+            "txpck": 15.75,
+            "rxkB": 8.71,
+            "txkB": 8.1,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "09:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.57,
+          "nice": 0.0,
+          "system": 1.65,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.7
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 30.99,
+            "txpck": 25.36,
+            "rxkB": 16.32,
+            "txkB": 15.56,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "09:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.32,
+          "nice": 0.0,
+          "system": 1.63,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.97
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 15.0,
+            "txpck": 13.41,
+            "rxkB": 6.78,
+            "txkB": 6.17,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "09:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.44,
+          "nice": 0.0,
+          "system": 1.59,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.9
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 19.45,
+            "txpck": 16.0,
+            "rxkB": 10.24,
+            "txkB": 9.16,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "09:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.52,
+          "nice": 0.0,
+          "system": 1.61,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.79
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.72,
+            "txpck": 4.34,
+            "rxkB": 1.66,
+            "txkB": 1.01,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "09:50:00",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.44,
+          "nice": 0.0,
+          "system": 1.53,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.94
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.27,
+            "txpck": 4.23,
+            "rxkB": 1.59,
+            "txkB": 0.94,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "10:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.24,
+          "nice": 0.0,
+          "system": 1.47,
+          "iowait": 0.18,
+          "steal": 0.0,
+          "idle": 92.11
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 10.61,
+            "txpck": 8.94,
+            "rxkB": 5.36,
+            "txkB": 1.45,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "10:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.2,
+          "nice": 0.0,
+          "system": 1.45,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.28
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.02,
+            "txpck": 3.91,
+            "rxkB": 1.5,
+            "txkB": 0.83,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "10:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.21,
+          "nice": 0.0,
+          "system": 1.45,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.26
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.02,
+            "txpck": 3.9,
+            "rxkB": 1.46,
+            "txkB": 0.83,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "10:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.52,
+          "nice": 0.0,
+          "system": 1.54,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.87
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.25,
+            "txpck": 4.15,
+            "rxkB": 1.52,
+            "txkB": 0.87,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "10:40:00",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.49,
+          "nice": 0.0,
+          "system": 1.55,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.88
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.16,
+            "txpck": 4.07,
+            "rxkB": 1.53,
+            "txkB": 0.87,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "10:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.38,
+          "nice": 0.0,
+          "system": 1.48,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.06
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.14,
+            "txpck": 4.05,
+            "rxkB": 1.49,
+            "txkB": 0.86,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "11:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.41,
+          "nice": 0.0,
+          "system": 1.53,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.98
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.78,
+            "txpck": 4.6,
+            "rxkB": 1.58,
+            "txkB": 0.96,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "11:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.23,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.18
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.15,
+            "txpck": 4.06,
+            "rxkB": 1.51,
+            "txkB": 0.91,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "11:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.26,
+          "nice": 0.0,
+          "system": 1.48,
+          "iowait": 0.1,
+          "steal": 0.0,
+          "idle": 92.17
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.19,
+            "txpck": 4.19,
+            "rxkB": 1.6,
+            "txkB": 0.99,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "11:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 5.99,
+          "nice": 0.0,
+          "system": 1.44,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.5
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.15,
+            "txpck": 4.13,
+            "rxkB": 1.51,
+            "txkB": 0.91,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "11:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 5.98,
+          "nice": 0.0,
+          "system": 1.47,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.47
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.0,
+            "txpck": 3.96,
+            "rxkB": 1.5,
+            "txkB": 0.88,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "11:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.23,
+          "nice": 0.0,
+          "system": 1.46,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.23
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.99,
+            "txpck": 3.94,
+            "rxkB": 1.47,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "12:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.38,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.11,
+          "steal": 0.0,
+          "idle": 92.02
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 6.46,
+            "txpck": 5.58,
+            "rxkB": 2.88,
+            "txkB": 2.33,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "12:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.37,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.11,
+          "steal": 0.0,
+          "idle": 92.03
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 13.83,
+            "txpck": 10.16,
+            "rxkB": 7.38,
+            "txkB": 6.7,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "12:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.36,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.06
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 12.14,
+            "txpck": 8.84,
+            "rxkB": 6.83,
+            "txkB": 6.13,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "12:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.67,
+          "nice": 0.0,
+          "system": 1.65,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.6
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 10.29,
+            "txpck": 7.75,
+            "rxkB": 5.54,
+            "txkB": 4.84,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "12:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.41,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.0
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.58,
+            "txpck": 4.57,
+            "rxkB": 1.6,
+            "txkB": 1.09,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "12:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.72,
+          "nice": 0.0,
+          "system": 1.62,
+          "iowait": 0.14,
+          "steal": 0.0,
+          "idle": 91.52
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.35,
+            "txpck": 4.27,
+            "rxkB": 1.56,
+            "txkB": 1.06,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "13:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.58,
+          "nice": 0.0,
+          "system": 1.62,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.72
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.21,
+            "txpck": 4.13,
+            "rxkB": 1.54,
+            "txkB": 0.95,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "13:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.72,
+          "nice": 0.0,
+          "system": 1.73,
+          "iowait": 0.11,
+          "steal": 0.0,
+          "idle": 91.44
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.37,
+            "txpck": 4.22,
+            "rxkB": 1.57,
+            "txkB": 1.02,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "13:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.23,
+          "nice": 0.0,
+          "system": 1.47,
+          "iowait": 0.12,
+          "steal": 0.0,
+          "idle": 92.18
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.92,
+            "txpck": 3.84,
+            "rxkB": 1.48,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "13:30:00",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.09,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.34
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.78,
+            "txpck": 3.77,
+            "rxkB": 1.45,
+            "txkB": 0.81,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "13:40:00",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.41,
+          "nice": 0.0,
+          "system": 1.52,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.0
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.61,
+            "txpck": 4.32,
+            "rxkB": 1.59,
+            "txkB": 0.97,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "13:50:00",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.5,
+          "nice": 0.0,
+          "system": 1.67,
+          "iowait": 0.09,
+          "steal": 0.0,
+          "idle": 91.74
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.26,
+            "txpck": 4.11,
+            "rxkB": 1.51,
+            "txkB": 0.93,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "14:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.28,
+          "nice": 0.0,
+          "system": 1.46,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.18
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.96,
+            "txpck": 3.88,
+            "rxkB": 1.49,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "14:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.43,
+          "nice": 0.0,
+          "system": 1.63,
+          "iowait": 0.09,
+          "steal": 0.0,
+          "idle": 91.84
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.17,
+            "txpck": 3.98,
+            "rxkB": 1.51,
+            "txkB": 0.83,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "14:20:00",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.48,
+          "nice": 0.0,
+          "system": 1.67,
+          "iowait": 0.06,
+          "steal": 0.0,
+          "idle": 91.79
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.22,
+            "txpck": 4.14,
+            "rxkB": 1.5,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "14:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.54,
+          "nice": 0.0,
+          "system": 1.58,
+          "iowait": 0.06,
+          "steal": 0.0,
+          "idle": 91.81
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 3.81,
+            "txpck": 3.77,
+            "rxkB": 1.48,
+            "txkB": 0.84,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "14:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.31,
+          "nice": 0.0,
+          "system": 1.53,
+          "iowait": 0.06,
+          "steal": 0.0,
+          "idle": 92.1
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 6.08,
+            "txpck": 5.33,
+            "rxkB": 2.4,
+            "txkB": 1.78,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "14:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.39,
+          "nice": 0.0,
+          "system": 1.6,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.94
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 11.03,
+            "txpck": 8.98,
+            "rxkB": 5.72,
+            "txkB": 5.07,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "15:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.29,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.14
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 11.07,
+            "txpck": 9.08,
+            "rxkB": 5.99,
+            "txkB": 5.33,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "15:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.46,
+          "nice": 0.0,
+          "system": 1.57,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.89
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 11.61,
+            "txpck": 9.46,
+            "rxkB": 6.16,
+            "txkB": 5.54,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "15:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.45,
+          "nice": 0.0,
+          "system": 1.57,
+          "iowait": 0.09,
+          "steal": 0.0,
+          "idle": 91.88
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 10.87,
+            "txpck": 8.89,
+            "rxkB": 5.86,
+            "txkB": 5.21,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "15:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.61,
+          "nice": 0.0,
+          "system": 1.6,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.73
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 10.44,
+            "txpck": 8.68,
+            "rxkB": 5.7,
+            "txkB": 5.04,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "15:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.38,
+          "nice": 0.0,
+          "system": 1.54,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.01
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 9.56,
+            "txpck": 7.96,
+            "rxkB": 4.76,
+            "txkB": 4.15,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "15:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.24,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.2
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 8.43,
+            "txpck": 7.03,
+            "rxkB": 4.18,
+            "txkB": 3.49,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "16:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.78,
+          "nice": 0.0,
+          "system": 1.68,
+          "iowait": 0.16,
+          "steal": 0.0,
+          "idle": 91.39
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 8.22,
+            "txpck": 6.94,
+            "rxkB": 3.97,
+            "txkB": 3.34,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "16:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.9,
+          "nice": 0.0,
+          "system": 1.62,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.41
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 7.78,
+            "txpck": 6.67,
+            "rxkB": 3.85,
+            "txkB": 3.18,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "16:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.92,
+          "nice": 0.0,
+          "system": 1.63,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.38
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.61,
+            "txpck": 4.39,
+            "rxkB": 1.79,
+            "txkB": 1.14,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "16:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.8,
+          "nice": 0.0,
+          "system": 1.63,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.49
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.14,
+            "txpck": 4.66,
+            "rxkB": 1.85,
+            "txkB": 1.16,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "16:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.67,
+          "nice": 0.0,
+          "system": 1.56,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.7
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.81,
+            "txpck": 4.49,
+            "rxkB": 1.76,
+            "txkB": 1.16,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "17:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.69,
+          "nice": 0.0,
+          "system": 1.57,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.67
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.85,
+            "txpck": 4.53,
+            "rxkB": 1.79,
+            "txkB": 1.15,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "17:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.72,
+          "nice": 0.0,
+          "system": 1.59,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.62
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.66,
+            "txpck": 4.46,
+            "rxkB": 1.79,
+            "txkB": 1.13,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "17:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.7,
+          "nice": 0.0,
+          "system": 1.55,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.67
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.57,
+            "txpck": 4.38,
+            "rxkB": 1.77,
+            "txkB": 1.14,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "17:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.21,
+          "nice": 0.0,
+          "system": 1.47,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.25
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.61,
+            "txpck": 4.44,
+            "rxkB": 1.75,
+            "txkB": 1.13,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "17:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.5,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.92
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.92,
+            "txpck": 4.64,
+            "rxkB": 1.83,
+            "txkB": 1.17,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "17:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.16,
+          "nice": 0.0,
+          "system": 1.43,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.34
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.83,
+            "txpck": 4.62,
+            "rxkB": 1.82,
+            "txkB": 1.16,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "18:00:03",
+        "utc": 1,
+        "interval": 602
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.27,
+          "nice": 0.0,
+          "system": 1.46,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.2
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.94,
+            "txpck": 4.78,
+            "rxkB": 1.83,
+            "txkB": 1.22,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "18:10:01",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.51,
+          "nice": 0.0,
+          "system": 1.53,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.89
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.8,
+            "txpck": 4.63,
+            "rxkB": 1.83,
+            "txkB": 1.17,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "18:20:00",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.29,
+          "nice": 0.0,
+          "system": 1.46,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.18
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.52,
+            "txpck": 4.33,
+            "rxkB": 1.76,
+            "txkB": 1.13,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "18:30:04",
+        "utc": 1,
+        "interval": 603
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.45,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.97
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.56,
+            "txpck": 4.43,
+            "rxkB": 1.75,
+            "txkB": 1.12,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "18:40:05",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.41,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.01
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.77,
+            "txpck": 4.6,
+            "rxkB": 1.78,
+            "txkB": 1.15,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "18:50:04",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.51,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.94
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.8,
+            "txpck": 4.56,
+            "rxkB": 1.83,
+            "txkB": 1.18,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "19:00:00",
+        "utc": 1,
+        "interval": 596
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.43,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.99
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.31,
+            "txpck": 4.75,
+            "rxkB": 1.85,
+            "txkB": 1.21,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "19:10:01",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.52,
+          "nice": 0.0,
+          "system": 1.54,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.88
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.58,
+            "txpck": 4.42,
+            "rxkB": 1.81,
+            "txkB": 1.15,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "19:20:02",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.27,
+          "nice": 0.0,
+          "system": 1.52,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.14
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.83,
+            "txpck": 4.56,
+            "rxkB": 1.79,
+            "txkB": 1.23,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "19:30:04",
+        "utc": 1,
+        "interval": 602
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.11,
+          "nice": 0.0,
+          "system": 1.45,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.36
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.28,
+            "txpck": 4.85,
+            "rxkB": 1.83,
+            "txkB": 1.24,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "19:40:07",
+        "utc": 1,
+        "interval": 602
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.36,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.06
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.83,
+            "txpck": 4.56,
+            "rxkB": 1.82,
+            "txkB": 1.16,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "19:50:07",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.32,
+          "nice": 0.0,
+          "system": 1.52,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.07
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.77,
+            "txpck": 4.58,
+            "rxkB": 1.81,
+            "txkB": 1.16,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "20:00:00",
+        "utc": 1,
+        "interval": 594
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.4,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.03
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.72,
+            "txpck": 4.58,
+            "rxkB": 1.79,
+            "txkB": 1.14,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "20:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.06,
+          "nice": 0.0,
+          "system": 1.47,
+          "iowait": 0.11,
+          "steal": 0.0,
+          "idle": 92.35
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.89,
+            "txpck": 4.7,
+            "rxkB": 1.82,
+            "txkB": 1.2,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "20:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.2,
+          "nice": 0.0,
+          "system": 1.48,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.25
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.62,
+            "txpck": 4.55,
+            "rxkB": 1.76,
+            "txkB": 1.13,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "20:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.35,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.07
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.66,
+            "txpck": 4.48,
+            "rxkB": 1.8,
+            "txkB": 1.14,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "20:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.23,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.21
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.53,
+            "txpck": 4.91,
+            "rxkB": 1.86,
+            "txkB": 1.17,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "20:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.18,
+          "nice": 0.0,
+          "system": 1.46,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.28
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.43,
+            "txpck": 5.16,
+            "rxkB": 1.86,
+            "txkB": 1.41,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "21:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.16,
+          "nice": 0.0,
+          "system": 1.46,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.3
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.24,
+            "txpck": 4.93,
+            "rxkB": 1.84,
+            "txkB": 1.27,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "21:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.32,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.11
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.7,
+            "txpck": 4.47,
+            "rxkB": 1.78,
+            "txkB": 1.12,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "21:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.13,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.29
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.21,
+            "txpck": 4.85,
+            "rxkB": 1.85,
+            "txkB": 1.26,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "21:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.07,
+          "nice": 0.0,
+          "system": 1.43,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.42
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.82,
+            "txpck": 4.65,
+            "rxkB": 1.79,
+            "txkB": 1.18,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "21:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 5.87,
+          "nice": 0.0,
+          "system": 1.37,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.68
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.93,
+            "txpck": 4.67,
+            "rxkB": 1.83,
+            "txkB": 1.17,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "21:50:09",
+        "utc": 1,
+        "interval": 608
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 5.92,
+          "nice": 0.0,
+          "system": 1.39,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.61
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.78,
+            "txpck": 4.57,
+            "rxkB": 1.79,
+            "txkB": 1.15,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "22:00:00",
+        "utc": 1,
+        "interval": 592
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 5.96,
+          "nice": 0.0,
+          "system": 1.38,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.59
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.07,
+            "txpck": 4.71,
+            "rxkB": 1.86,
+            "txkB": 1.19,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "22:10:03",
+        "utc": 1,
+        "interval": 603
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 5.84,
+          "nice": 0.0,
+          "system": 1.38,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.71
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.83,
+            "txpck": 4.6,
+            "rxkB": 1.81,
+            "txkB": 1.21,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "22:20:00",
+        "utc": 1,
+        "interval": 597
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.29,
+          "nice": 0.0,
+          "system": 1.55,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.09
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.59,
+            "txpck": 4.41,
+            "rxkB": 1.76,
+            "txkB": 1.11,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "22:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.39,
+          "nice": 0.13,
+          "system": 1.49,
+          "iowait": 0.11,
+          "steal": 0.0,
+          "idle": 91.88
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.6,
+            "txpck": 4.43,
+            "rxkB": 1.78,
+            "txkB": 1.19,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "22:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.33,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.1
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.85,
+            "txpck": 4.53,
+            "rxkB": 1.83,
+            "txkB": 1.15,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "22:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.19,
+          "nice": 0.0,
+          "system": 1.43,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.3
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.94,
+            "txpck": 4.51,
+            "rxkB": 1.83,
+            "txkB": 1.16,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "23:00:00",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.07,
+          "nice": 0.0,
+          "system": 1.44,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.42
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.72,
+            "txpck": 4.41,
+            "rxkB": 1.71,
+            "txkB": 1.07,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "23:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.13,
+          "nice": 0.0,
+          "system": 1.45,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.34
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.91,
+            "txpck": 5.1,
+            "rxkB": 1.94,
+            "txkB": 1.3,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "23:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.21,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.22
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.99,
+            "txpck": 4.67,
+            "rxkB": 1.81,
+            "txkB": 1.17,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "23:30:00",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.08,
+          "nice": 0.0,
+          "system": 1.45,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.4
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.57,
+            "txpck": 4.4,
+            "rxkB": 1.76,
+            "txkB": 1.13,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "23:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.18,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.25
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.74,
+            "txpck": 5.33,
+            "rxkB": 1.96,
+            "txkB": 1.43,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-29",
+        "time": "23:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.07,
+          "nice": 0.0,
+          "system": 1.45,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.4
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 5.09,
+            "txpck": 4.69,
+            "rxkB": 1.79,
+            "txkB": 1.23,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "00:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.22,
+          "nice": 0.0,
+          "system": 1.5,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.21
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.63,
+            "txpck": 4.41,
+            "rxkB": 1.67,
+            "txkB": 1.01,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "00:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.45,
+          "nice": 0.0,
+          "system": 1.54,
+          "iowait": 0.1,
+          "steal": 0.0,
+          "idle": 91.91
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.78,
+            "txpck": 4.55,
+            "rxkB": 1.61,
+            "txkB": 1.02,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "00:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.29,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.15
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.22,
+            "txpck": 4.17,
+            "rxkB": 1.5,
+            "txkB": 0.9,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "00:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.3,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 92.12
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.03,
+            "txpck": 3.98,
+            "rxkB": 1.5,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "00:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.29,
+          "nice": 0.0,
+          "system": 1.58,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.06
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.52,
+            "txpck": 4.09,
+            "rxkB": 1.52,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "00:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.43,
+          "nice": 0.0,
+          "system": 1.56,
+          "iowait": 0.1,
+          "steal": 0.0,
+          "idle": 91.91
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 14.15,
+            "txpck": 10.18,
+            "rxkB": 7.41,
+            "txkB": 6.8,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "01:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.35,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.07
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 14.42,
+            "txpck": 9.81,
+            "rxkB": 7.73,
+            "txkB": 6.97,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "01:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.23,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.22
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 13.09,
+            "txpck": 9.47,
+            "rxkB": 7.14,
+            "txkB": 6.53,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "01:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.41,
+          "nice": 0.0,
+          "system": 1.6,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.91
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 10.63,
+            "txpck": 7.46,
+            "rxkB": 5.17,
+            "txkB": 4.51,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "01:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.55,
+          "nice": 0.0,
+          "system": 1.57,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.8
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.14,
+            "txpck": 3.98,
+            "rxkB": 1.5,
+            "txkB": 0.86,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "01:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.59,
+          "nice": 0.0,
+          "system": 1.59,
+          "iowait": 0.1,
+          "steal": 0.0,
+          "idle": 91.73
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.77,
+            "txpck": 4.3,
+            "rxkB": 1.57,
+            "txkB": 0.88,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "01:50:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.76,
+          "nice": 0.0,
+          "system": 2.08,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.08
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 135.41,
+            "txpck": 89.15,
+            "rxkB": 83.94,
+            "txkB": 78.71,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "02:00:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 7.35,
+          "nice": 0.0,
+          "system": 2.9,
+          "iowait": 0.09,
+          "steal": 0.0,
+          "idle": 89.66
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 432.42,
+            "txpck": 204.49,
+            "rxkB": 263.63,
+            "txkB": 235.88,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "02:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.55,
+          "nice": 0.0,
+          "system": 1.83,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.54
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 97.81,
+            "txpck": 45.31,
+            "rxkB": 35.22,
+            "txkB": 60.4,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "02:20:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.44,
+          "nice": 0.0,
+          "system": 1.57,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.92
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.27,
+            "txpck": 4.13,
+            "rxkB": 1.51,
+            "txkB": 0.88,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "02:30:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.28,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.16
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.3,
+            "txpck": 4.0,
+            "rxkB": 1.51,
+            "txkB": 0.84,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "02:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.38,
+          "nice": 0.0,
+          "system": 1.49,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.06
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.61,
+            "txpck": 4.05,
+            "rxkB": 1.55,
+            "txkB": 0.85,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "02:50:02",
+        "utc": 1,
+        "interval": 602
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.26,
+          "nice": 0.01,
+          "system": 1.51,
+          "iowait": 0.1,
+          "steal": 0.0,
+          "idle": 92.11
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.21,
+            "txpck": 4.03,
+            "rxkB": 1.47,
+            "txkB": 0.91,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "03:00:00",
+        "utc": 1,
+        "interval": 598
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.36,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.05
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.42,
+            "txpck": 4.1,
+            "rxkB": 1.52,
+            "txkB": 0.86,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "03:10:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.52,
+          "nice": 0.0,
+          "system": 1.51,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.89
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.01,
+            "txpck": 3.87,
+            "rxkB": 1.51,
+            "txkB": 0.82,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "03:20:00",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 7.0,
+          "nice": 0.0,
+          "system": 2.38,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 90.55
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 267.81,
+            "txpck": 139.13,
+            "rxkB": 174.74,
+            "txkB": 139.81,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "03:30:00",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.33,
+          "nice": 0.0,
+          "system": 1.73,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 91.87
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 72.94,
+            "txpck": 37.69,
+            "rxkB": 25.03,
+            "txkB": 49.79,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "03:40:00",
+        "utc": 1,
+        "interval": 600
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.02,
+          "nice": 0.0,
+          "system": 1.41,
+          "iowait": 0.07,
+          "steal": 0.0,
+          "idle": 92.5
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 4.15,
+            "txpck": 4.06,
+            "rxkB": 1.52,
+            "txkB": 0.86,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "03:50:00",
+        "utc": 1,
+        "interval": 599
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 6.39,
+          "nice": 0.0,
+          "system": 1.81,
+          "iowait": 0.08,
+          "steal": 0.0,
+          "idle": 91.72
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 136.35,
+            "txpck": 86.85,
+            "rxkB": 88.79,
+            "txkB": 62.65,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "at": {
+        "date": "2026-10-30",
+        "time": "04:00:01",
+        "utc": 1,
+        "interval": 601
+      },
+      "cpu": [
+        {
+          "cpu": "all",
+          "user": 7.8,
+          "nice": 0.36,
+          "system": 3.04,
+          "iowait": 0.69,
+          "steal": 0.0,
+          "idle": 88.11
+        }
+      ],
+      "network": {
+        "net-dev": [
+          {
+            "iface": "eth0",
+            "rxpck": 421.8,
+            "txpck": 265.65,
+            "rxkB": 237.11,
+            "txkB": 226.37,
+            "rxcmp": 0.0,
+            "txcmp": 0.0,
+            "rxmcst": 0.0,
+            "ifutil-percent": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}

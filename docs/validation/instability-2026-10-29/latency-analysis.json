@@ -1,0 +1,475 @@
+{
+  "window_utc": [
+    "2026-10-29T04:00:00Z",
+    "2026-10-30T04:00:00Z"
+  ],
+  "collected_utc": "2026-10-30T05:06:20.672001+00:00",
+  "scope": "read-only existing records; no active probes or new persistent sampling",
+  "probe_config": [
+    {
+      "layer": "access",
+      "kind": "trojan_http",
+      "timeout": 12,
+      "namespace": null,
+      "targets": [
+        {
+          "host": "1.1.1.1",
+          "path": "/cdn-cgi/trace"
+        },
+        {
+          "host": "1.0.0.1",
+          "path": "/cdn-cgi/trace"
+        }
+      ]
+    },
+    {
+      "layer": "egress",
+      "kind": "http",
+      "timeout": 12,
+      "namespace": "wayvia-egress",
+      "targets": [
+        {
+          "host": "1.1.1.1",
+          "path": "/cdn-cgi/trace"
+        },
+        {
+          "host": "1.0.0.1",
+          "path": "/cdn-cgi/trace"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "minutes": 1440,
+    "min_device_covered_seconds": 60.0,
+    "monitor_rounds": 5443,
+    "http_checks": 10886
+  },
+  "load_groups": [
+    {
+      "combined_payload_mbps": "<0.1",
+      "checks": 10070,
+      "over_3000ms": 1,
+      "over_3000ms_percent": 0.0099,
+      "median_ms": 423.0,
+      "p95_ms": 493
+    },
+    {
+      "combined_payload_mbps": "0.1–0.5",
+      "checks": 395,
+      "over_3000ms": 1,
+      "over_3000ms_percent": 0.2532,
+      "median_ms": 429,
+      "p95_ms": 752
+    },
+    {
+      "combined_payload_mbps": "0.5–1",
+      "checks": 66,
+      "over_3000ms": 2,
+      "over_3000ms_percent": 3.0303,
+      "median_ms": 508.0,
+      "p95_ms": 2348
+    },
+    {
+      "combined_payload_mbps": "1–1.5",
+      "checks": 80,
+      "over_3000ms": 3,
+      "over_3000ms_percent": 3.75,
+      "median_ms": 524.0,
+      "p95_ms": 2932
+    },
+    {
+      "combined_payload_mbps": ">=1.5",
+      "checks": 275,
+      "over_3000ms": 5,
+      "over_3000ms_percent": 1.8182,
+      "median_ms": 515,
+      "p95_ms": 2064
+    }
+  ],
+  "slow_checks": [
+    {
+      "observed_utc": "2026-10-29T04:25:44.779733+00:00",
+      "observed_los_angeles": "2026-10-28T21:25:44.779733-07:00",
+      "layer": "access",
+      "duration_ms": 10020,
+      "same_minute_upload_bytes": 3214628,
+      "same_minute_download_bytes": 6587425,
+      "combined_payload_mbps": 1.30694,
+      "max_device_connections": 40,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "HTTP_TIMEOUT",
+          "duration_ms": 5757,
+          "termination": "process_deadline",
+          "connect_scope": "local_relay",
+          "metrics_source": "unknown",
+          "failure_stage": "observer_deadline",
+          "local_entry_tls_cumulative_ms": 16.983,
+          "target_https_ready_cumulative_ms": null
+        },
+        {
+          "endpoint": 1,
+          "result": "healthy",
+          "duration_ms": 4019,
+          "termination": "completed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.055,
+          "local_entry_tls_cumulative_ms": 14.021,
+          "target_https_ready_cumulative_ms": 3179.1
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-29T04:25:55.593091+00:00",
+      "observed_los_angeles": "2026-10-28T21:25:55.593091-07:00",
+      "layer": "egress",
+      "duration_ms": 5227,
+      "same_minute_upload_bytes": 3214628,
+      "same_minute_download_bytes": 6587425,
+      "combined_payload_mbps": 1.30694,
+      "max_device_connections": 40,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 4973,
+          "termination": "completed",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.046,
+          "connect_including_any_preconnect_ms": 1568.311,
+          "tls_after_tcp_ms": 1993.568,
+          "first_byte_after_tls_ms": 1397.46
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-29T04:26:02.504307+00:00",
+      "observed_los_angeles": "2026-10-28T21:26:02.504307-07:00",
+      "layer": "access",
+      "duration_ms": 3748,
+      "same_minute_upload_bytes": 5148821,
+      "same_minute_download_bytes": 7757951,
+      "combined_payload_mbps": 1.720903,
+      "max_device_connections": 38,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 3501,
+          "termination": "completed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.033,
+          "local_entry_tls_cumulative_ms": 17.262,
+          "target_https_ready_cumulative_ms": 3283.886
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-29T07:45:31.232379+00:00",
+      "observed_los_angeles": "2026-10-29T00:45:31.232379-07:00",
+      "layer": "access",
+      "duration_ms": 5064,
+      "same_minute_upload_bytes": 368064,
+      "same_minute_download_bytes": 1930659,
+      "combined_payload_mbps": 0.306496,
+      "max_device_connections": 36,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 4829,
+          "termination": "completed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 1.188,
+          "local_entry_tls_cumulative_ms": 17.2,
+          "target_https_ready_cumulative_ms": 4586.864
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-29T10:46:28.781904+00:00",
+      "observed_los_angeles": "2026-10-29T03:46:28.781904-07:00",
+      "layer": "access",
+      "duration_ms": 5457,
+      "same_minute_upload_bytes": 0,
+      "same_minute_download_bytes": 0,
+      "combined_payload_mbps": 0.0,
+      "max_device_connections": 0,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "HTTP_TLS_TRANSPORT_FAILED",
+          "duration_ms": 5036,
+          "termination": "completed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "tls",
+          "local_entry_tls_cumulative_ms": 17.878,
+          "target_https_ready_cumulative_ms": null
+        },
+        {
+          "endpoint": 1,
+          "result": "healthy",
+          "duration_ms": 184,
+          "termination": "completed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.038,
+          "local_entry_tls_cumulative_ms": 14.34,
+          "target_https_ready_cumulative_ms": 111.982
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-30T01:52:58.667630+00:00",
+      "observed_los_angeles": "2026-10-29T18:52:58.667630-07:00",
+      "layer": "egress",
+      "duration_ms": 4233,
+      "same_minute_upload_bytes": 11633431,
+      "same_minute_download_bytes": 1068326,
+      "combined_payload_mbps": 1.693568,
+      "max_device_connections": 35,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 3953,
+          "termination": "completed",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.038,
+          "connect_including_any_preconnect_ms": 848.751,
+          "tls_after_tcp_ms": 1276.94,
+          "first_byte_after_tls_ms": 1814.011
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-30T01:54:16.227662+00:00",
+      "observed_los_angeles": "2026-10-29T18:54:16.227662-07:00",
+      "layer": "egress",
+      "duration_ms": 3451,
+      "same_minute_upload_bytes": 3667316,
+      "same_minute_download_bytes": 1453488,
+      "combined_payload_mbps": 0.682774,
+      "max_device_connections": 33,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 3204,
+          "termination": "completed",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.035,
+          "connect_including_any_preconnect_ms": 817.909,
+          "tls_after_tcp_ms": 1308.131,
+          "first_byte_after_tls_ms": 1066.614
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-30T01:54:48.317390+00:00",
+      "observed_los_angeles": "2026-10-29T18:54:48.317390-07:00",
+      "layer": "egress",
+      "duration_ms": 3493,
+      "same_minute_upload_bytes": 3667316,
+      "same_minute_download_bytes": 1453488,
+      "combined_payload_mbps": 0.682774,
+      "max_device_connections": 33,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 3229,
+          "termination": "completed",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.04,
+          "connect_including_any_preconnect_ms": 941.212,
+          "tls_after_tcp_ms": 1089.735,
+          "first_byte_after_tls_ms": 1185.878
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-30T03:19:10.185146+00:00",
+      "observed_los_angeles": "2026-10-29T20:19:10.185146-07:00",
+      "layer": "egress",
+      "duration_ms": 4242,
+      "same_minute_upload_bytes": 9514783,
+      "same_minute_download_bytes": 4015269,
+      "combined_payload_mbps": 1.804007,
+      "max_device_connections": 21,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 3968,
+          "termination": "completed",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.039,
+          "connect_including_any_preconnect_ms": 759.562,
+          "tls_after_tcp_ms": 2189.876,
+          "first_byte_after_tls_ms": 1004.839
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-30T03:20:28.900402+00:00",
+      "observed_los_angeles": "2026-10-29T20:20:28.900402-07:00",
+      "layer": "access",
+      "duration_ms": 3161,
+      "same_minute_upload_bytes": 7702410,
+      "same_minute_download_bytes": 3112168,
+      "combined_payload_mbps": 1.441944,
+      "max_device_connections": 18,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 2920,
+          "termination": "completed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.042,
+          "local_entry_tls_cumulative_ms": 20.318,
+          "target_https_ready_cumulative_ms": 2320.952
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-30T03:48:33.787377+00:00",
+      "observed_los_angeles": "2026-10-29T20:48:33.787377-07:00",
+      "layer": "access",
+      "duration_ms": 3212,
+      "same_minute_upload_bytes": 12101684,
+      "same_minute_download_bytes": 1986486,
+      "combined_payload_mbps": 1.878423,
+      "max_device_connections": 46,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "healthy",
+          "duration_ms": 2965,
+          "termination": "completed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.038,
+          "local_entry_tls_cumulative_ms": 18.02,
+          "target_https_ready_cumulative_ms": 1709.79
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-10-30T03:50:44.048093+00:00",
+      "observed_los_angeles": "2026-10-29T20:50:44.048093-07:00",
+      "layer": "egress",
+      "duration_ms": 8740,
+      "same_minute_upload_bytes": 9080337,
+      "same_minute_download_bytes": 3961695,
+      "combined_payload_mbps": 1.738938,
+      "max_device_connections": 29,
+      "attempt_phases": [
+        {
+          "endpoint": 0,
+          "result": "HTTP_TIMEOUT",
+          "duration_ms": 5758,
+          "termination": "process_deadline",
+          "connect_scope": "target",
+          "metrics_source": "unknown",
+          "failure_stage": "observer_deadline"
+        },
+        {
+          "endpoint": 1,
+          "result": "healthy",
+          "duration_ms": 2730,
+          "termination": "completed",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "failure_stage": "none",
+          "body_after_first_byte_ms": 0.043,
+          "connect_including_any_preconnect_ms": 866.66,
+          "tls_after_tcp_ms": 1290.909,
+          "first_byte_after_tls_ms": 561.315
+        }
+      ]
+    }
+  ],
+  "vpn_event_types": {
+    "journal_exit": 0,
+    "counts": {
+      "Control Channel: TLS": 25
+    }
+  },
+  "current_ingress_qdisc": [
+    {
+      "kind": "fq_codel",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "limit": 10240,
+        "flows": 1024,
+        "quantum": 1514,
+        "target": 4999,
+        "interval": 99999,
+        "memory_limit": 33554432,
+        "ecn": true,
+        "drop_batch": 64
+      },
+      "bytes": 6026933505,
+      "packets": 10199891,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0,
+      "maxpacket": 17054,
+      "drop_overlimit": 0,
+      "new_flow_count": 26797,
+      "ecn_mark": 0,
+      "new_flows_len": 0,
+      "old_flows_len": 0
+    }
+  ],
+  "openvpn_transport": {
+    "proto": [
+      "tcp-client"
+    ],
+    "tun-mtu": [
+      "1400"
+    ]
+  },
+  "limits": [
+    "Load is minute-average allocated business upload plus download; not wire-rate, package utilization or per-second queue measurement.",
+    "Access and egress observations may share a round and are not statistically independent.",
+    "Current qdisc counters do not locate historical bottlenecks.",
+    "Provider 2 Mbps evidence is historical (2026-10-21), not reverified in this inspection.",
+    "First attempts killed at process deadline have missing phase timings; cannot infer their precise failing hop.",
+    "No fresh Japan internal evidence."
+  ],
+  "input_sha256": {
+    "latency-correlation-ali.json": "ab5a077ab1b37067db5c7f30b36b9894dbf7101cdff5a7f6adfbf10841a41471",
+    "latency-support-ali.json": "d6d11d1ad63c53aac4b837b1acbb5e1ec2a781ed939aa39385efd1a21c563553",
+    "latency-coverage-ali.json": "0cb049d6b6065a0c646591534e245078a909e0e1934e6f5e52ea2b1fb158d89f"
+  }
+}

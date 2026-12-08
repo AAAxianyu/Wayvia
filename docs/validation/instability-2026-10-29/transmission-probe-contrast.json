@@ -1,0 +1,1288 @@
+{
+  "window_utc": [
+    "2026-10-29T04:00:00Z",
+    "2026-10-30T04:00:00Z"
+  ],
+  "journal_read": {
+    "exit": 0,
+    "rows": 32658,
+    "cap": 40000
+  },
+  "rounds": [
+    {
+      "journal_utc": 1793247962.268072,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 10020,
+          "observed_at": "2026-10-29T04:25:44.779733+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 5757,
+              "curl_code": null,
+              "http_status": null,
+              "result": "HTTP_TIMEOUT",
+              "transport_closed_after_response": false,
+              "termination": "process_deadline",
+              "failure_stage": "observer_deadline",
+              "failure_class": "timeout",
+              "connect_scope": "local_relay",
+              "metrics_source": "unknown",
+              "response_complete": false,
+              "connect_ms": null,
+              "tls_ms": null,
+              "first_byte_ms": null,
+              "total_ms": null,
+              "relay": {
+                "connect_ms": 12.938,
+                "tls_ms": 16.983,
+                "tunnel_ready_ms": 17.068,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            },
+            {
+              "endpoint": 1,
+              "duration_ms": 4019,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.16,
+              "tls_ms": 3179.1,
+              "first_byte_ms": 4004.759,
+              "total_ms": 4004.814,
+              "relay": {
+                "connect_ms": 10.187,
+                "tls_ms": 14.021,
+                "tunnel_ready_ms": 14.129,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 532,
+          "observed_at": "2026-10-29T04:25:54.799596+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 261,
+          "observed_at": "2026-10-29T04:25:55.331958+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 5227,
+          "observed_at": "2026-10-29T04:25:55.593091+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 4973,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 1568.311,
+              "tls_ms": 3561.879,
+              "first_byte_ms": 4959.339,
+              "total_ms": 4959.385,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 1429,
+          "observed_at": "2026-10-29T04:26:00.820120+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-29T04:26:02.249062+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 2,
+          "observed_at": "2026-10-29T04:26:02.255491+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793247970.462835,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 3748,
+          "observed_at": "2026-10-29T04:26:02.504307+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 3501,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.172,
+              "tls_ms": 3283.886,
+              "first_byte_ms": 3486.153,
+              "total_ms": 3486.186,
+              "relay": {
+                "connect_ms": 13.404,
+                "tls_ms": 17.262,
+                "tunnel_ready_ms": 19.741,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 533,
+          "observed_at": "2026-10-29T04:26:06.252198+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 248,
+          "observed_at": "2026-10-29T04:26:06.784792+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 2878,
+          "observed_at": "2026-10-29T04:26:07.033276+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 2643,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 1041.652,
+              "tls_ms": 2032.433,
+              "first_byte_ms": 2631.624,
+              "total_ms": 2631.675,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 533,
+          "observed_at": "2026-10-29T04:26:09.911633+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-29T04:26:10.444810+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 2,
+          "observed_at": "2026-10-29T04:26:10.451224+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793259937.484041,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 5064,
+          "observed_at": "2026-10-29T07:45:31.232379+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 4829,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.165,
+              "tls_ms": 4586.864,
+              "first_byte_ms": 4813.178,
+              "total_ms": 4814.366,
+              "relay": {
+                "connect_ms": 13.451,
+                "tls_ms": 17.2,
+                "tunnel_ready_ms": 17.282,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 455,
+          "observed_at": "2026-10-29T07:45:36.296219+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 237,
+          "observed_at": "2026-10-29T07:45:36.751590+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 405,
+          "observed_at": "2026-10-29T07:45:36.989090+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 169,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 46.573,
+              "tls_ms": 107.626,
+              "first_byte_ms": 157.305,
+              "total_ms": 157.347,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 73,
+          "observed_at": "2026-10-29T07:45:37.394119+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-29T07:45:37.466816+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 2,
+          "observed_at": "2026-10-29T07:45:37.472685+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793270795.607672,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 5457,
+          "observed_at": "2026-10-29T10:46:28.781904+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 5036,
+              "curl_code": 35,
+              "http_status": 0,
+              "result": "HTTP_TLS_TRANSPORT_FAILED",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "tls",
+              "failure_class": "connection_closed",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": false,
+              "connect_ms": 0.166,
+              "tls_ms": null,
+              "first_byte_ms": null,
+              "total_ms": 5020.715,
+              "relay": {
+                "connect_ms": 13.782,
+                "tls_ms": 17.878,
+                "tunnel_ready_ms": 17.992,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            },
+            {
+              "endpoint": 1,
+              "duration_ms": 184,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.19,
+              "tls_ms": 111.982,
+              "first_byte_ms": 170.69,
+              "total_ms": 170.728,
+              "relay": {
+                "connect_ms": 10.413,
+                "tls_ms": 14.34,
+                "tunnel_ready_ms": 14.425,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 529,
+          "observed_at": "2026-10-29T10:46:34.238478+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 239,
+          "observed_at": "2026-10-29T10:46:34.767162+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 503,
+          "observed_at": "2026-10-29T10:46:35.005822+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 201,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 63.83,
+              "tls_ms": 134.715,
+              "first_byte_ms": 186.811,
+              "total_ms": 186.852,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 77,
+          "observed_at": "2026-10-29T10:46:35.508756+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-29T10:46:35.585208+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 4,
+          "observed_at": "2026-10-29T10:46:35.591537+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793325185.239326,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 2064,
+          "observed_at": "2026-10-30T01:52:55.783403+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 1837,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.182,
+              "tls_ms": 1161.359,
+              "first_byte_ms": 1821.562,
+              "total_ms": 1821.596,
+              "relay": {
+                "connect_ms": 15.155,
+                "tls_ms": 19.416,
+                "tunnel_ready_ms": 19.549,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 560,
+          "observed_at": "2026-10-30T01:52:57.847354+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 260,
+          "observed_at": "2026-10-30T01:52:58.407508+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 4233,
+          "observed_at": "2026-10-30T01:52:58.667630+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 3953,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 848.751,
+              "tls_ms": 2125.691,
+              "first_byte_ms": 3939.702,
+              "total_ms": 3939.74,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 2315,
+          "observed_at": "2026-10-30T01:53:02.900780+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 10,
+          "observed_at": "2026-10-30T01:53:05.216150+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 3,
+          "observed_at": "2026-10-30T01:53:05.226370+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793325260.756999,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 592,
+          "observed_at": "2026-10-30T01:54:14.797658+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 330,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.183,
+              "tls_ms": 213.014,
+              "first_byte_ms": 293.709,
+              "total_ms": 312.353,
+              "relay": {
+                "connect_ms": 16.061,
+                "tls_ms": 19.981,
+                "tunnel_ready_ms": 20.092,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 576,
+          "observed_at": "2026-10-30T01:54:15.390072+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 262,
+          "observed_at": "2026-10-30T01:54:15.966022+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 3451,
+          "observed_at": "2026-10-30T01:54:16.227662+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 3204,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 817.909,
+              "tls_ms": 2126.04,
+              "first_byte_ms": 3192.654,
+              "total_ms": 3192.689,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 1061,
+          "observed_at": "2026-10-30T01:54:19.678521+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-30T01:54:20.739438+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 2,
+          "observed_at": "2026-10-30T01:54:20.745766+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793325293.118558,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 591,
+          "observed_at": "2026-10-30T01:54:46.785821+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 349,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.196,
+              "tls_ms": 220.834,
+              "first_byte_ms": 334.442,
+              "total_ms": 334.509,
+              "relay": {
+                "connect_ms": 14.277,
+                "tls_ms": 19.705,
+                "tunnel_ready_ms": 19.793,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 688,
+          "observed_at": "2026-10-30T01:54:47.377189+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 252,
+          "observed_at": "2026-10-30T01:54:48.065044+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 3493,
+          "observed_at": "2026-10-30T01:54:48.317390+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 3229,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 941.212,
+              "tls_ms": 2030.947,
+              "first_byte_ms": 3216.825,
+              "total_ms": 3216.865,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 1290,
+          "observed_at": "2026-10-30T01:54:51.810510+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 7,
+          "observed_at": "2026-10-30T01:54:53.100366+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 2,
+          "observed_at": "2026-10-30T01:54:53.106985+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793330354.849354,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 566,
+          "observed_at": "2026-10-30T03:19:08.805759+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 312,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.156,
+              "tls_ms": 235.39,
+              "first_byte_ms": 294.74,
+              "total_ms": 294.78,
+              "relay": {
+                "connect_ms": 13.812,
+                "tls_ms": 17.821,
+                "tunnel_ready_ms": 17.904,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 556,
+          "observed_at": "2026-10-30T03:19:09.372201+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 257,
+          "observed_at": "2026-10-30T03:19:09.928239+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 4242,
+          "observed_at": "2026-10-30T03:19:10.185146+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 3968,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 759.562,
+              "tls_ms": 2949.438,
+              "first_byte_ms": 3954.277,
+              "total_ms": 3954.316,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 405,
+          "observed_at": "2026-10-30T03:19:14.427265+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-30T03:19:14.831960+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 2,
+          "observed_at": "2026-10-30T03:19:14.837978+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793330434.188697,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 3161,
+          "observed_at": "2026-10-30T03:20:28.900402+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 2920,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.172,
+              "tls_ms": 2320.952,
+              "first_byte_ms": 2904.448,
+              "total_ms": 2904.49,
+              "relay": {
+                "connect_ms": 13.324,
+                "tls_ms": 20.318,
+                "tunnel_ready_ms": 20.901,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 531,
+          "observed_at": "2026-10-30T03:20:32.060983+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 254,
+          "observed_at": "2026-10-30T03:20:32.592201+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 1237,
+          "observed_at": "2026-10-30T03:20:32.846368+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 990,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 321.298,
+              "tls_ms": 670.686,
+              "first_byte_ms": 973.383,
+              "total_ms": 973.431,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 87,
+          "observed_at": "2026-10-30T03:20:34.082977+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-30T03:20:34.170299+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 3,
+          "observed_at": "2026-10-30T03:20:34.176795+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793332118.508066,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 3212,
+          "observed_at": "2026-10-30T03:48:33.787377+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 2965,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.352,
+              "tls_ms": 1709.79,
+              "first_byte_ms": 2949.61,
+              "total_ms": 2949.648,
+              "relay": {
+                "connect_ms": 13.132,
+                "tls_ms": 18.02,
+                "tunnel_ready_ms": 19.271,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 629,
+          "observed_at": "2026-10-30T03:48:36.999519+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 256,
+          "observed_at": "2026-10-30T03:48:37.628116+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 509,
+          "observed_at": "2026-10-30T03:48:37.884143+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 272,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 56.971,
+              "tls_ms": 165.439,
+              "first_byte_ms": 261.011,
+              "total_ms": 261.046,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 95,
+          "observed_at": "2026-10-30T03:48:38.393406+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 6,
+          "observed_at": "2026-10-30T03:48:38.488896+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 2,
+          "observed_at": "2026-10-30T03:48:38.495019+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "journal_utc": 1793332253.436761,
+      "state": "ACTIVE",
+      "checks": [
+        {
+          "layer": "access",
+          "status": "healthy",
+          "duration_ms": 2432,
+          "observed_at": "2026-10-30T03:50:40.796452+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 2188,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "local_relay",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 0.181,
+              "tls_ms": 1700.492,
+              "first_byte_ms": 2173.268,
+              "total_ms": 2173.303,
+              "relay": {
+                "connect_ms": 14.213,
+                "tls_ms": 18.208,
+                "tunnel_ready_ms": 18.302,
+                "stage": "relay_forward",
+                "cleanup": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "carrier",
+          "status": "healthy",
+          "duration_ms": 578,
+          "observed_at": "2026-10-30T03:50:43.228603+00:00",
+          "error": null
+        },
+        {
+          "layer": "vpn",
+          "status": "healthy",
+          "duration_ms": 242,
+          "observed_at": "2026-10-30T03:50:43.806124+00:00",
+          "error": null
+        },
+        {
+          "layer": "egress",
+          "status": "healthy",
+          "duration_ms": 8740,
+          "observed_at": "2026-10-30T03:50:44.048093+00:00",
+          "error": null,
+          "attempts": [
+            {
+              "endpoint": 0,
+              "duration_ms": 5758,
+              "curl_code": null,
+              "http_status": null,
+              "result": "HTTP_TIMEOUT",
+              "transport_closed_after_response": false,
+              "termination": "process_deadline",
+              "failure_stage": "observer_deadline",
+              "failure_class": "timeout",
+              "connect_scope": "target",
+              "metrics_source": "unknown",
+              "response_complete": false,
+              "connect_ms": null,
+              "tls_ms": null,
+              "first_byte_ms": null,
+              "total_ms": null,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            },
+            {
+              "endpoint": 1,
+              "duration_ms": 2730,
+              "curl_code": 0,
+              "http_status": 200,
+              "result": "healthy",
+              "transport_closed_after_response": false,
+              "termination": "completed",
+              "failure_stage": "none",
+              "failure_class": "none",
+              "connect_scope": "target",
+              "metrics_source": "curl_write_out",
+              "response_complete": true,
+              "connect_ms": 866.66,
+              "tls_ms": 2157.569,
+              "first_byte_ms": 2718.884,
+              "total_ms": 2718.927,
+              "relay": {
+                "connect_ms": null,
+                "tls_ms": null,
+                "tunnel_ready_ms": null,
+                "stage": "unknown",
+                "cleanup": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "layer": "dns",
+          "status": "healthy",
+          "duration_ms": 628,
+          "observed_at": "2026-10-30T03:50:52.788218+00:00",
+          "error": null
+        },
+        {
+          "layer": "ipv6",
+          "status": "healthy",
+          "duration_ms": 7,
+          "observed_at": "2026-10-30T03:50:53.416304+00:00",
+          "error": null
+        },
+        {
+          "layer": "return",
+          "status": "healthy",
+          "duration_ms": 3,
+          "observed_at": "2026-10-30T03:50:53.423004+00:00",
+          "error": null
+        }
+      ]
+    }
+  ],
+  "limit": "Checks within a round run sequentially; carrier creates a separate connection, while access/egress/DNS use the persistent business tunnel."
+}

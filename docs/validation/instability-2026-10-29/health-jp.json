@@ -1,0 +1,434 @@
+{
+  "observed_utc": "2026-10-30T04:00:00+00:00",
+  "requested_since_utc": "2026-10-27T04:00:00+00:00",
+  "journal_exit": 0,
+  "lines": 97746,
+  "line_cap": 150000,
+  "first_journal_utc": "2026-10-27T04:00:01.322737+00:00",
+  "last_journal_utc": "2026-10-30T03:59:56.084680+00:00",
+  "structured_records": 16291,
+  "counts": {
+    "health_healthy": 16291
+  },
+  "hourly": {
+    "2026-10-27T04:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T05:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T06:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-27T07:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T08:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T09:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-27T10:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T11:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-27T12:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-27T13:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-27T14:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T15:00Z": {
+      "health_healthy": 229
+    },
+    "2026-10-27T16:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T17:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T18:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T19:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-27T20:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T21:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T22:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T23:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T00:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T01:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T02:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T03:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-28T04:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T05:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-28T06:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-28T07:00Z": {
+      "health_healthy": 230
+    },
+    "2026-10-28T08:00Z": {
+      "health_healthy": 229
+    },
+    "2026-10-28T09:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T10:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-28T11:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-28T12:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T13:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T14:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T15:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T16:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T17:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T18:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T19:00Z": {
+      "health_healthy": 228
+    },
+    "2026-10-28T20:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T21:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-28T22:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T23:00Z": {
+      "health_healthy": 228
+    },
+    "2026-10-29T00:00Z": {
+      "health_healthy": 230
+    },
+    "2026-10-29T01:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T02:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-29T03:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T04:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T05:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T06:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-29T07:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T08:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T09:00Z": {
+      "health_healthy": 229
+    },
+    "2026-10-29T10:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-29T11:00Z": {
+      "health_healthy": 228
+    },
+    "2026-10-29T12:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T13:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T14:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-29T15:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T16:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T17:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T18:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T19:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T20:00Z": {
+      "health_healthy": 229
+    },
+    "2026-10-29T21:00Z": {
+      "health_healthy": 229
+    },
+    "2026-10-29T22:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T23:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-30T00:00Z": {
+      "health_healthy": 225
+    },
+    "2026-10-30T01:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-30T02:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-30T03:00Z": {
+      "health_healthy": 226
+    }
+  },
+  "important": [],
+  "monitor_states": {
+    "ACTIVE": 16291
+  },
+  "last24h_states": {
+    "ACTIVE": 5434
+  },
+  "fallback_counts": {},
+  "last24h_timings": {
+    "access": {
+      "count": 5434,
+      "median_ms": 323.0,
+      "p95_ms": 388,
+      "max_ms": 794,
+      "over_3_seconds": 0
+    },
+    "carrier": {
+      "count": 5434,
+      "median_ms": 301.0,
+      "p95_ms": 362,
+      "max_ms": 775,
+      "over_3_seconds": 0
+    },
+    "vpn": {
+      "count": 5434,
+      "median_ms": 278.0,
+      "p95_ms": 334,
+      "max_ms": 555,
+      "over_3_seconds": 0
+    },
+    "egress": {
+      "count": 5434,
+      "median_ms": 352.0,
+      "p95_ms": 421,
+      "max_ms": 915,
+      "over_3_seconds": 0
+    },
+    "dns": {
+      "count": 5434,
+      "median_ms": 38.0,
+      "p95_ms": 45,
+      "max_ms": 956,
+      "over_3_seconds": 0
+    },
+    "ipv6": {
+      "count": 5434,
+      "median_ms": 0.0,
+      "p95_ms": 1,
+      "max_ms": 2,
+      "over_3_seconds": 0
+    },
+    "return": {
+      "count": 5434,
+      "median_ms": 4.0,
+      "p95_ms": 5,
+      "max_ms": 13,
+      "over_3_seconds": 0
+    }
+  },
+  "failed_checks": [],
+  "timings": {
+    "access": {
+      "count": 16291,
+      "median_ms": 327,
+      "p95_ms": 394,
+      "max_ms": 1226
+    },
+    "carrier": {
+      "count": 16291,
+      "median_ms": 305,
+      "p95_ms": 368,
+      "max_ms": 946
+    },
+    "vpn": {
+      "count": 16291,
+      "median_ms": 282,
+      "p95_ms": 340,
+      "max_ms": 769
+    },
+    "egress": {
+      "count": 16291,
+      "median_ms": 357,
+      "p95_ms": 429,
+      "max_ms": 1440
+    },
+    "dns": {
+      "count": 16291,
+      "median_ms": 38,
+      "p95_ms": 46,
+      "max_ms": 956
+    },
+    "ipv6": {
+      "count": 16291,
+      "median_ms": 1,
+      "p95_ms": 1,
+      "max_ms": 6
+    },
+    "return": {
+      "count": 16291,
+      "median_ms": 4,
+      "p95_ms": 5,
+      "max_ms": 27
+    }
+  },
+  "current": {
+    "role": "exit",
+    "state": "ACTIVE",
+    "error": null,
+    "monitored_at": "2026-10-30T05:24:18.827516+00:00",
+    "monitor_valid_until": "2026-10-30T05:25:48.827516+00:00",
+    "updated_at": "2026-10-30T05:24:18.827523+00:00",
+    "checks": [
+      {
+        "layer": "access",
+        "kind": "trojan_vpn",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 800,
+        "observed_at": "2026-10-30T05:24:15.457599+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "carrier",
+        "kind": "vpn_handshake",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 670,
+        "observed_at": "2026-10-30T05:24:16.257129+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "vpn",
+        "kind": "vpn_session",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 662,
+        "observed_at": "2026-10-30T05:24:16.927441+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "egress",
+        "kind": "http",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 996,
+        "observed_at": "2026-10-30T05:24:17.589160+00:00",
+        "attempts": [
+          {
+            "connect_ms": 5.042,
+            "connect_scope": "target",
+            "curl_code": 0,
+            "duration_ms": 318,
+            "endpoint": 0,
+            "failure_class": "none",
+            "failure_stage": "none",
+            "first_byte_ms": 142.187,
+            "http_status": 200,
+            "metrics_source": "curl_write_out",
+            "relay": {
+              "cleanup": "unknown",
+              "connect_ms": null,
+              "stage": "unknown",
+              "tls_ms": null,
+              "tunnel_ready_ms": null
+            },
+            "response_complete": true,
+            "result": "healthy",
+            "termination": "completed",
+            "tls_ms": 134.278,
+            "total_ms": 142.231,
+            "transport_closed_after_response": false
+          }
+        ]
+      },
+      {
+        "layer": "dns",
+        "kind": "dns",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 211,
+        "observed_at": "2026-10-30T05:24:18.585537+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "ipv6",
+        "kind": "ipv6_guard",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 3,
+        "observed_at": "2026-10-30T05:24:18.796438+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "return",
+        "kind": "route",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 28,
+        "observed_at": "2026-10-30T05:24:18.799028+00:00",
+        "attempts": null
+      }
+    ]
+  }
+}

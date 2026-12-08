@@ -1,0 +1,689 @@
+{
+  "sa28": {
+    "available": true,
+    "samples": 143,
+    "cpu_highest": [
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "11:30:00",
+          "utc": 1,
+          "interval": 599
+        },
+        "cpu": "all",
+        "user": 7.69,
+        "nice": 0.0,
+        "system": 3.41,
+        "iowait": 0.07,
+        "steal": 0.0,
+        "idle": 88.84
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "09:10:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 7.4,
+        "nice": 0.0,
+        "system": 3.0,
+        "iowait": 0.08,
+        "steal": 0.0,
+        "idle": 89.53
+      },
+      {
+        "at": {
+          "date": "2026-10-27",
+          "time": "22:50:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 6.93,
+        "nice": 0.52,
+        "system": 1.93,
+        "iowait": 0.94,
+        "steal": 0.0,
+        "idle": 89.68
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "09:00:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 7.19,
+        "nice": 0.0,
+        "system": 2.61,
+        "iowait": 0.24,
+        "steal": 0.0,
+        "idle": 89.96
+      }
+    ],
+    "memory_lowest": [
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "11:20:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 94960,
+        "avail": 585512,
+        "memused": 805448,
+        "memused-percent": 48.76,
+        "buffers": 19172,
+        "cached": 612460,
+        "commit": 2387384,
+        "commit-percent": 144.53,
+        "active": 858792,
+        "inactive": 470796,
+        "dirty": 528
+      },
+      {
+        "at": {
+          "date": "2026-10-27",
+          "time": "22:40:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 106124,
+        "avail": 585904,
+        "memused": 811164,
+        "memused-percent": 49.11,
+        "buffers": 29728,
+        "cached": 591420,
+        "commit": 2638920,
+        "commit-percent": 159.76,
+        "active": 989392,
+        "inactive": 340292,
+        "dirty": 552
+      },
+      {
+        "at": {
+          "date": "2026-10-27",
+          "time": "19:10:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 142680,
+        "avail": 587360,
+        "memused": 810824,
+        "memused-percent": 49.09,
+        "buffers": 27808,
+        "cached": 559304,
+        "commit": 2637704,
+        "commit-percent": 159.69,
+        "active": 858784,
+        "inactive": 435152,
+        "dirty": 336
+      }
+    ],
+    "outbound_highest": [
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "15:40:02",
+          "utc": 1,
+          "interval": 599
+        },
+        "iface": "eth0",
+        "rxpck": 401.04,
+        "txpck": 314.99,
+        "rxkB": 234.74,
+        "txkB": 239.08,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "11:30:00",
+          "utc": 1,
+          "interval": 599
+        },
+        "iface": "eth0",
+        "rxpck": 368.38,
+        "txpck": 297.2,
+        "rxkB": 241.81,
+        "txkB": 233.46,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "14:10:01",
+          "utc": 1,
+          "interval": 601
+        },
+        "iface": "eth0",
+        "rxpck": 384.82,
+        "txpck": 252.01,
+        "rxkB": 232.02,
+        "txkB": 222.36,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "15:20:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 395.22,
+        "txpck": 227.72,
+        "rxkB": 210.82,
+        "txkB": 219.09,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "14:40:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 377.61,
+        "txpck": 223.24,
+        "rxkB": 219.79,
+        "txkB": 217.42,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "09:10:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 340.94,
+        "txpck": 274.04,
+        "rxkB": 217.52,
+        "txkB": 214.53,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      }
+    ]
+  },
+  "sa29": {
+    "available": true,
+    "samples": 143,
+    "cpu_highest": [
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "16:10:04",
+          "utc": 1,
+          "interval": 603
+        },
+        "cpu": "all",
+        "user": 7.37,
+        "nice": 0.0,
+        "system": 2.72,
+        "iowait": 0.15,
+        "steal": 0.0,
+        "idle": 89.76
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "07:20:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 7.26,
+        "nice": 0.0,
+        "system": 2.87,
+        "iowait": 0.08,
+        "steal": 0.0,
+        "idle": 89.79
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "01:10:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 7.09,
+        "nice": 0.0,
+        "system": 2.54,
+        "iowait": 0.17,
+        "steal": 0.0,
+        "idle": 90.2
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "00:40:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 6.89,
+        "nice": 0.0,
+        "system": 2.67,
+        "iowait": 0.09,
+        "steal": 0.0,
+        "idle": 90.35
+      }
+    ],
+    "memory_lowest": [
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "08:00:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 105736,
+        "avail": 580244,
+        "memused": 808660,
+        "memused-percent": 48.96,
+        "buffers": 30384,
+        "cached": 579132,
+        "commit": 2398928,
+        "commit-percent": 145.23,
+        "active": 435992,
+        "inactive": 876872,
+        "dirty": 480
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "15:20:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 128892,
+        "avail": 583108,
+        "memused": 805280,
+        "memused-percent": 48.75,
+        "buffers": 19932,
+        "cached": 568764,
+        "commit": 2406288,
+        "commit-percent": 145.68,
+        "active": 535728,
+        "inactive": 755992,
+        "dirty": 284
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "13:20:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 111808,
+        "avail": 585260,
+        "memused": 802428,
+        "memused-percent": 48.58,
+        "buffers": 34720,
+        "cached": 572400,
+        "commit": 2398412,
+        "commit-percent": 145.2,
+        "active": 480916,
+        "inactive": 828752,
+        "dirty": 428
+      }
+    ],
+    "outbound_highest": [
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "07:20:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 417.18,
+        "txpck": 223.62,
+        "rxkB": 238.06,
+        "txkB": 227.61,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "00:50:09",
+          "utc": 1,
+          "interval": 608
+        },
+        "iface": "eth0",
+        "rxpck": 426.11,
+        "txpck": 165.44,
+        "rxkB": 212.13,
+        "txkB": 218.77,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "01:00:00",
+          "utc": 1,
+          "interval": 592
+        },
+        "iface": "eth0",
+        "rxpck": 425.89,
+        "txpck": 159.01,
+        "rxkB": 239.42,
+        "txkB": 212.63,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "01:10:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 390.4,
+        "txpck": 165.62,
+        "rxkB": 211.89,
+        "txkB": 207.05,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-28",
+          "time": "16:10:04",
+          "utc": 1,
+          "interval": 603
+        },
+        "iface": "eth0",
+        "rxpck": 377.94,
+        "txpck": 211.15,
+        "rxkB": 215.65,
+        "txkB": 206.97,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "00:40:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 364.58,
+        "txpck": 176.46,
+        "rxkB": 219.83,
+        "txkB": 186.96,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      }
+    ]
+  },
+  "sa30": {
+    "available": true,
+    "samples": 72,
+    "cpu_highest": [
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "04:00:01",
+          "utc": 1,
+          "interval": 601
+        },
+        "cpu": "all",
+        "user": 7.8,
+        "nice": 0.36,
+        "system": 3.04,
+        "iowait": 0.69,
+        "steal": 0.0,
+        "idle": 88.11
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "02:00:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 7.35,
+        "nice": 0.0,
+        "system": 2.9,
+        "iowait": 0.09,
+        "steal": 0.0,
+        "idle": 89.66
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "03:20:00",
+          "utc": 1,
+          "interval": 599
+        },
+        "cpu": "all",
+        "user": 7.0,
+        "nice": 0.0,
+        "system": 2.38,
+        "iowait": 0.08,
+        "steal": 0.0,
+        "idle": 90.55
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "01:50:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "cpu": "all",
+        "user": 6.76,
+        "nice": 0.0,
+        "system": 2.08,
+        "iowait": 0.07,
+        "steal": 0.0,
+        "idle": 91.08
+      }
+    ],
+    "memory_lowest": [
+      {
+        "at": {
+          "date": "2026-10-29",
+          "time": "22:50:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 94748,
+        "avail": 572040,
+        "memused": 817712,
+        "memused-percent": 49.5,
+        "buffers": 32296,
+        "cached": 580880,
+        "commit": 2401544,
+        "commit-percent": 145.39,
+        "active": 757860,
+        "inactive": 554472,
+        "dirty": 580
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "02:40:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "memfree": 123236,
+        "avail": 572808,
+        "memused": 816804,
+        "memused-percent": 49.45,
+        "buffers": 34312,
+        "cached": 551260,
+        "commit": 2376784,
+        "commit-percent": 143.89,
+        "active": 845424,
+        "inactive": 410692,
+        "dirty": 460
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "03:20:00",
+          "utc": 1,
+          "interval": 599
+        },
+        "memfree": 128612,
+        "avail": 576340,
+        "memused": 812244,
+        "memused-percent": 49.17,
+        "buffers": 44092,
+        "cached": 539540,
+        "commit": 2414976,
+        "commit-percent": 146.2,
+        "active": 795384,
+        "inactive": 498264,
+        "dirty": 264
+      }
+    ],
+    "outbound_highest": [
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "02:00:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 432.42,
+        "txpck": 204.49,
+        "rxkB": 263.63,
+        "txkB": 235.88,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "04:00:01",
+          "utc": 1,
+          "interval": 601
+        },
+        "iface": "eth0",
+        "rxpck": 421.8,
+        "txpck": 265.65,
+        "rxkB": 237.11,
+        "txkB": 226.37,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "03:20:00",
+          "utc": 1,
+          "interval": 599
+        },
+        "iface": "eth0",
+        "rxpck": 267.81,
+        "txpck": 139.13,
+        "rxkB": 174.74,
+        "txkB": 139.81,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "01:50:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 135.41,
+        "txpck": 89.15,
+        "rxkB": 83.94,
+        "txkB": 78.71,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "03:50:00",
+          "utc": 1,
+          "interval": 599
+        },
+        "iface": "eth0",
+        "rxpck": 136.35,
+        "txpck": 86.85,
+        "rxkB": 88.79,
+        "txkB": 62.65,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      },
+      {
+        "at": {
+          "date": "2026-10-30",
+          "time": "02:10:00",
+          "utc": 1,
+          "interval": 600
+        },
+        "iface": "eth0",
+        "rxpck": 97.81,
+        "txpck": 45.31,
+        "rxkB": 35.22,
+        "txkB": 60.4,
+        "rxcmp": 0.0,
+        "txcmp": 0.0,
+        "rxmcst": 0.0,
+        "ifutil-percent": 0.0
+      }
+    ]
+  }
+}

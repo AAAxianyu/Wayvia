@@ -1,0 +1,192 @@
+{
+  "observed_utc": "2026-10-30T04:12:19.828744+00:00",
+  "uptime_seconds": 326115.83,
+  "units": [
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-agent.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Mon 2026-10-26 18:35:03 CST"
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-api.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Mon 2026-10-26 18:35:04 CST"
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-ingress.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Thu 2026-10-29 09:03:48 CST"
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-carrier.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Thu 2026-10-29 09:03:44 CST"
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-vpn-client.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Thu 2026-10-29 09:03:47 CST"
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-bridge.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Thu 2026-10-29 09:03:47 CST"
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-usage.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Mon 2026-10-26 18:35:04 CST"
+    },
+    {
+      "Result": "success",
+      "Id": "wayvia-monitor.timer",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "ActiveEnterTimestamp": "Mon 2026-10-26 18:35:04 CST"
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-log.service",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "ActiveEnterTimestamp": ""
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "wayvia-admin.service",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "ActiveEnterTimestamp": ""
+    },
+    {
+      "Result": "success",
+      "NRestarts": "0",
+      "Id": "nginx.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Wed 2026-10-28 06:43:02 CST"
+    }
+  ],
+  "current": {
+    "state": "ACTIVE",
+    "monitored_at": "2026-10-30T04:12:08.581475+00:00",
+    "monitor_valid_until": "2026-10-30T04:13:38.581475+00:00",
+    "error": null
+  },
+  "existing_checks": [
+    {
+      "layer": "access",
+      "status": "healthy",
+      "duration_ms": 487,
+      "error": null,
+      "observed_at": "2026-10-30T04:12:06.788047+00:00"
+    },
+    {
+      "layer": "carrier",
+      "status": "healthy",
+      "duration_ms": 487,
+      "error": null,
+      "observed_at": "2026-10-30T04:12:07.275309+00:00"
+    },
+    {
+      "layer": "vpn",
+      "status": "healthy",
+      "duration_ms": 264,
+      "error": null,
+      "observed_at": "2026-10-30T04:12:07.762663+00:00"
+    },
+    {
+      "layer": "egress",
+      "status": "healthy",
+      "duration_ms": 449,
+      "error": null,
+      "observed_at": "2026-10-30T04:12:08.027069+00:00"
+    },
+    {
+      "layer": "dns",
+      "status": "healthy",
+      "duration_ms": 89,
+      "error": null,
+      "observed_at": "2026-10-30T04:12:08.475635+00:00"
+    },
+    {
+      "layer": "ipv6",
+      "status": "healthy",
+      "duration_ms": 14,
+      "error": null,
+      "observed_at": "2026-10-30T04:12:08.565103+00:00"
+    },
+    {
+      "layer": "return",
+      "status": "healthy",
+      "duration_ms": 2,
+      "error": null,
+      "observed_at": "2026-10-30T04:12:08.578890+00:00"
+    }
+  ],
+  "filesystem": "Filesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/vda3      41882943488 12990390272 26956816384  33% /\n",
+  "nginx_subscription_config_sha256": "ce9320f8bdecf2b7da18daeb268abf0acc0db78b4c4d6bb14513791604f23d04",
+  "resources_observed_utc": "2026-10-30T04:04:20.277184+00:00",
+  "resource_now": {
+    "loadavg": "0.25 0.30 0.26 3/332 2727595",
+    "memory_kib": {
+      "MemTotal": 1651804,
+      "MemAvailable": 602040,
+      "SwapTotal": 0,
+      "SwapFree": 0
+    },
+    "cpu_pressure": "some avg10=1.28 avg60=1.53 avg300=1.74 total=4307602955\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "memory_pressure": "some avg10=0.54 avg60=0.39 avg300=0.41 total=15225365\nfull avg10=0.54 avg60=0.34 avg300=0.35 total=13349563"
+  },
+  "kernel": {
+    "exit": 0,
+    "counts": {},
+    "events": []
+  },
+  "memory_events": {
+    "wayvia-agent.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "wayvia-api.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "wayvia-ingress.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "wayvia-carrier.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "wayvia-usage.service": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "device_summary": {
+    "active_devices": 2,
+    "pending_device_actions": 0,
+    "recent_management_actions_72h": 0
+  }
+}

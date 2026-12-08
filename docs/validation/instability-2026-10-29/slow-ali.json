@@ -1,0 +1,502 @@
+{
+  "window": "2026-10-29T04:00:00Z/2026-10-30T04:00:00Z",
+  "exit": 0,
+  "rows": 32658,
+  "slow_checks": [
+    {
+      "observed_at": "2026-10-29T04:25:44.779733+00:00",
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 10020,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 5757,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "local_relay",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": 12.938,
+            "tls_ms": 16.983,
+            "tunnel_ready_ms": 17.068,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        },
+        {
+          "endpoint": 1,
+          "duration_ms": 4019,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 0.16,
+          "tls_ms": 3179.1,
+          "first_byte_ms": 4004.759,
+          "total_ms": 4004.814,
+          "relay": {
+            "connect_ms": 10.187,
+            "tls_ms": 14.021,
+            "tunnel_ready_ms": 14.129,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-29T04:25:55.593091+00:00",
+      "layer": "egress",
+      "kind": "http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 5227,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 4973,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 1568.311,
+          "tls_ms": 3561.879,
+          "first_byte_ms": 4959.339,
+          "total_ms": 4959.385,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-29T04:26:02.504307+00:00",
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 3748,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 3501,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 0.172,
+          "tls_ms": 3283.886,
+          "first_byte_ms": 3486.153,
+          "total_ms": 3486.186,
+          "relay": {
+            "connect_ms": 13.404,
+            "tls_ms": 17.262,
+            "tunnel_ready_ms": 19.741,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-29T07:45:31.232379+00:00",
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 5064,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 4829,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 0.165,
+          "tls_ms": 4586.864,
+          "first_byte_ms": 4813.178,
+          "total_ms": 4814.366,
+          "relay": {
+            "connect_ms": 13.451,
+            "tls_ms": 17.2,
+            "tunnel_ready_ms": 17.282,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-29T10:46:28.781904+00:00",
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 5457,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 5036,
+          "curl_code": 35,
+          "http_status": 0,
+          "result": "HTTP_TLS_TRANSPORT_FAILED",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "tls",
+          "failure_class": "connection_closed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": false,
+          "connect_ms": 0.166,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": 5020.715,
+          "relay": {
+            "connect_ms": 13.782,
+            "tls_ms": 17.878,
+            "tunnel_ready_ms": 17.992,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        },
+        {
+          "endpoint": 1,
+          "duration_ms": 184,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 0.19,
+          "tls_ms": 111.982,
+          "first_byte_ms": 170.69,
+          "total_ms": 170.728,
+          "relay": {
+            "connect_ms": 10.413,
+            "tls_ms": 14.34,
+            "tunnel_ready_ms": 14.425,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-30T01:52:58.667630+00:00",
+      "layer": "egress",
+      "kind": "http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 4233,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 3953,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 848.751,
+          "tls_ms": 2125.691,
+          "first_byte_ms": 3939.702,
+          "total_ms": 3939.74,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-30T01:54:16.227662+00:00",
+      "layer": "egress",
+      "kind": "http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 3451,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 3204,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 817.909,
+          "tls_ms": 2126.04,
+          "first_byte_ms": 3192.654,
+          "total_ms": 3192.689,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-30T01:54:48.317390+00:00",
+      "layer": "egress",
+      "kind": "http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 3493,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 3229,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 941.212,
+          "tls_ms": 2030.947,
+          "first_byte_ms": 3216.825,
+          "total_ms": 3216.865,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-30T03:19:10.185146+00:00",
+      "layer": "egress",
+      "kind": "http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 4242,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 3968,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 759.562,
+          "tls_ms": 2949.438,
+          "first_byte_ms": 3954.277,
+          "total_ms": 3954.316,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-30T03:20:28.900402+00:00",
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 3161,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 2920,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 0.172,
+          "tls_ms": 2320.952,
+          "first_byte_ms": 2904.448,
+          "total_ms": 2904.49,
+          "relay": {
+            "connect_ms": 13.324,
+            "tls_ms": 20.318,
+            "tunnel_ready_ms": 20.901,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-30T03:48:33.787377+00:00",
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 3212,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 2965,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 0.352,
+          "tls_ms": 1709.79,
+          "first_byte_ms": 2949.61,
+          "total_ms": 2949.648,
+          "relay": {
+            "connect_ms": 13.132,
+            "tls_ms": 18.02,
+            "tunnel_ready_ms": 19.271,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-10-30T03:50:44.048093+00:00",
+      "layer": "egress",
+      "kind": "http",
+      "status": "healthy",
+      "error": null,
+      "duration_ms": 8740,
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 5758,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "target",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        },
+        {
+          "endpoint": 1,
+          "duration_ms": 2730,
+          "curl_code": 0,
+          "http_status": 200,
+          "result": "healthy",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "none",
+          "failure_class": "none",
+          "connect_scope": "target",
+          "metrics_source": "curl_write_out",
+          "response_complete": true,
+          "connect_ms": 866.66,
+          "tls_ms": 2157.569,
+          "first_byte_ms": 2718.884,
+          "total_ms": 2718.927,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    }
+  ]
+}

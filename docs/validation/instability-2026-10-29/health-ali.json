@@ -1,0 +1,1434 @@
+{
+  "observed_utc": "2026-10-30T04:00:00+00:00",
+  "requested_since_utc": "2026-10-27T04:00:00+00:00",
+  "journal_exit": 0,
+  "lines": 98049,
+  "line_cap": 150000,
+  "first_journal_utc": "2026-10-27T04:00:08.586568+00:00",
+  "last_journal_utc": "2026-10-30T03:59:58.126804+00:00",
+  "structured_records": 16399,
+  "counts": {
+    "health_healthy": 16324,
+    "protection_requested": 10,
+    "protection_applied": 10,
+    "health_degraded": 5,
+    "recovery_started": 5,
+    "service_starting": 20,
+    "service_started": 20,
+    "recovery_completed": 5
+  },
+  "hourly": {
+    "2026-10-27T04:00Z": {
+      "health_healthy": 224,
+      "protection_requested": 4,
+      "protection_applied": 4,
+      "health_degraded": 2,
+      "recovery_started": 2,
+      "service_starting": 8,
+      "service_started": 8,
+      "recovery_completed": 2
+    },
+    "2026-10-27T05:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T06:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T07:00Z": {
+      "health_healthy": 228
+    },
+    "2026-10-27T08:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T09:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T10:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T11:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T12:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T13:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T14:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T15:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T16:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T17:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T18:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T19:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-27T20:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T21:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T22:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-27T23:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T00:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T01:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T02:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T03:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T04:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T05:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T06:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T07:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T08:00Z": {
+      "health_healthy": 225,
+      "protection_requested": 2,
+      "protection_applied": 2,
+      "health_degraded": 1,
+      "recovery_started": 1,
+      "service_starting": 4,
+      "service_started": 4,
+      "recovery_completed": 1
+    },
+    "2026-10-28T09:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T10:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T11:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T12:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T13:00Z": {
+      "health_healthy": 228
+    },
+    "2026-10-28T14:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T15:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T16:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T17:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T18:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T19:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T20:00Z": {
+      "health_healthy": 226,
+      "protection_requested": 2,
+      "protection_applied": 2,
+      "health_degraded": 1,
+      "recovery_started": 1,
+      "service_starting": 4,
+      "service_started": 4,
+      "recovery_completed": 1
+    },
+    "2026-10-28T21:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-28T22:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-28T23:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T00:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T01:00Z": {
+      "health_healthy": 226,
+      "protection_requested": 2,
+      "protection_applied": 2,
+      "health_degraded": 1,
+      "recovery_started": 1,
+      "service_starting": 4,
+      "service_started": 4,
+      "recovery_completed": 1
+    },
+    "2026-10-29T02:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T03:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T04:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T05:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T06:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T07:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T08:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T09:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T10:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T11:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T12:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T13:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T14:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T15:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T16:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T17:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T18:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T19:00Z": {
+      "health_healthy": 228
+    },
+    "2026-10-29T20:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T21:00Z": {
+      "health_healthy": 226
+    },
+    "2026-10-29T22:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-29T23:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-30T00:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-30T01:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-30T02:00Z": {
+      "health_healthy": 227
+    },
+    "2026-10-30T03:00Z": {
+      "health_healthy": 227
+    }
+  },
+  "important": [
+    {
+      "observed_at": "2026-10-27T04:03:34.922961+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:34.952206+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:34.957729+00:00",
+      "kind": "health_degraded",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:36.788289+00:00",
+      "kind": "recovery_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:36.798341+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:36.814915+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:37.412903+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:41.429805+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:41.430271+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:41.837108+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:41.837666+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:42.279101+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:42.279515+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:42.745538+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:03:44.658216+00:00",
+      "kind": "recovery_completed",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:19.535418+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:19.563308+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:19.569397+00:00",
+      "kind": "health_degraded",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:19.866058+00:00",
+      "kind": "recovery_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:19.873348+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:19.887782+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:20.471427+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:24.192023+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:24.192346+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:24.586310+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:24.586641+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:25.061071+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:25.061404+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:25.487097+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-27T04:05:27.096252+00:00",
+      "kind": "recovery_completed",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:50:54.731177+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:50:54.838415+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:50:54.844114+00:00",
+      "kind": "health_degraded",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:50:55.098046+00:00",
+      "kind": "recovery_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:50:55.105385+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:50:55.122832+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:50:55.977684+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:00.713607+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:00.713943+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:01.173303+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:01.173765+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:01.589441+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:01.589864+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:02.002623+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T08:51:04.441750+00:00",
+      "kind": "recovery_completed",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:32.372279+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:32.492391+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:32.498926+00:00",
+      "kind": "health_degraded",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:34.797780+00:00",
+      "kind": "recovery_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:34.805031+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:34.819982+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:35.598765+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:40.044388+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:40.044708+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:40.460854+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:40.461208+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:40.923041+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:40.923385+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:41.428426+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-28T20:53:43.293382+00:00",
+      "kind": "recovery_completed",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:30.312691+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:30.339665+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:30.345169+00:00",
+      "kind": "health_degraded",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:42.787207+00:00",
+      "kind": "recovery_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:42.794340+00:00",
+      "kind": "protection_requested",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:42.811003+00:00",
+      "kind": "protection_applied",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:43.584619+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:46.733294+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-carrier.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:46.734048+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:47.195997+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-vpn-client.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:47.196345+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:47.655999+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-bridge.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:47.656565+00:00",
+      "kind": "service_starting",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:48.090916+00:00",
+      "kind": "service_started",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "wayvia-ingress.service",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    },
+    {
+      "observed_at": "2026-10-29T01:03:49.960963+00:00",
+      "kind": "recovery_completed",
+      "layer": "unknown",
+      "status": "unknown",
+      "error": null,
+      "unit": "unknown",
+      "generation": "6f80275960ed46238f51691722e918b5"
+    }
+  ],
+  "monitor_states": {
+    "ACTIVE": 16324,
+    "DEGRADED": 5
+  },
+  "last24h_states": {
+    "ACTIVE": 5443
+  },
+  "fallback_counts": {
+    "access": 10,
+    "egress": 4
+  },
+  "last24h_timings": {
+    "access": {
+      "count": 5443,
+      "median_ms": 427,
+      "p95_ms": 517,
+      "max_ms": 10020,
+      "over_3_seconds": 6
+    },
+    "carrier": {
+      "count": 5443,
+      "median_ms": 466,
+      "p95_ms": 545,
+      "max_ms": 1580,
+      "over_3_seconds": 0
+    },
+    "vpn": {
+      "count": 5443,
+      "median_ms": 243,
+      "p95_ms": 285,
+      "max_ms": 1081,
+      "over_3_seconds": 0
+    },
+    "egress": {
+      "count": 5443,
+      "median_ms": 420,
+      "p95_ms": 507,
+      "max_ms": 8740,
+      "over_3_seconds": 6
+    },
+    "dns": {
+      "count": 5443,
+      "median_ms": 76,
+      "p95_ms": 93,
+      "max_ms": 2315,
+      "over_3_seconds": 0
+    },
+    "ipv6": {
+      "count": 5443,
+      "median_ms": 7,
+      "p95_ms": 9,
+      "max_ms": 339,
+      "over_3_seconds": 0
+    },
+    "return": {
+      "count": 5443,
+      "median_ms": 3,
+      "p95_ms": 4,
+      "max_ms": 29,
+      "over_3_seconds": 0
+    }
+  },
+  "failed_checks": [
+    {
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "failed",
+      "observed_at": "2026-10-27T04:03:20.813711+00:00",
+      "duration_ms": 11754,
+      "error": "HTTP_TIMEOUT",
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 5759,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "local_relay",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": 13.801,
+            "tls_ms": 17.835,
+            "tunnel_ready_ms": 18.977,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        },
+        {
+          "endpoint": 1,
+          "duration_ms": 5751,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "local_relay",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": 9.776,
+            "tls_ms": 13.637,
+            "tunnel_ready_ms": 14.319,
+            "stage": "relay_forward",
+            "cleanup": "error"
+          }
+        }
+      ]
+    },
+    {
+      "layer": "egress",
+      "kind": "http",
+      "status": "failed",
+      "observed_at": "2026-10-27T04:05:01.394256+00:00",
+      "duration_ms": 11768,
+      "error": "HTTP_TIMEOUT",
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 5754,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "target",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        },
+        {
+          "endpoint": 1,
+          "duration_ms": 5751,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "target",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "layer": "access",
+      "kind": "trojan_http",
+      "status": "failed",
+      "observed_at": "2026-10-28T08:50:19.801101+00:00",
+      "duration_ms": 11013,
+      "error": "HTTP_TLS_TRANSPORT_FAILED",
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 5758,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "local_relay",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": 12.644,
+            "tls_ms": 16.603,
+            "tunnel_ready_ms": 16.7,
+            "stage": "relay_forward",
+            "cleanup": "error"
+          }
+        },
+        {
+          "endpoint": 1,
+          "duration_ms": 5023,
+          "curl_code": 35,
+          "http_status": 0,
+          "result": "HTTP_TLS_TRANSPORT_FAILED",
+          "transport_closed_after_response": false,
+          "termination": "completed",
+          "failure_stage": "tls",
+          "failure_class": "connection_closed",
+          "connect_scope": "local_relay",
+          "metrics_source": "curl_write_out",
+          "response_complete": false,
+          "connect_ms": 0.232,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": 5008.426,
+          "relay": {
+            "connect_ms": 11.861,
+            "tls_ms": 17.213,
+            "tunnel_ready_ms": 17.353,
+            "stage": "relay_forward",
+            "cleanup": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "layer": "egress",
+      "kind": "http",
+      "status": "failed",
+      "observed_at": "2026-10-28T08:50:31.583085+00:00",
+      "duration_ms": 11745,
+      "error": "HTTP_TIMEOUT",
+      "attempts": [
+        {
+          "endpoint": 0,
+          "duration_ms": 5756,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "target",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        },
+        {
+          "endpoint": 1,
+          "duration_ms": 5750,
+          "curl_code": null,
+          "http_status": null,
+          "result": "HTTP_TIMEOUT",
+          "transport_closed_after_response": false,
+          "termination": "process_deadline",
+          "failure_stage": "observer_deadline",
+          "failure_class": "timeout",
+          "connect_scope": "target",
+          "metrics_source": "unknown",
+          "response_complete": false,
+          "connect_ms": null,
+          "tls_ms": null,
+          "first_byte_ms": null,
+          "total_ms": null,
+          "relay": {
+            "connect_ms": null,
+            "tls_ms": null,
+            "tunnel_ready_ms": null,
+            "stage": "unknown",
+            "cleanup": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "layer": "dns",
+      "kind": "dns",
+      "status": "failed",
+      "observed_at": "2026-10-28T20:53:20.341630+00:00",
+      "duration_ms": 12014,
+      "error": "COMMAND_TIMEOUT",
+      "attempts": null
+    },
+    {
+      "layer": "carrier",
+      "kind": "vpn_handshake",
+      "status": "failed",
+      "observed_at": "2026-10-29T01:03:27.237875+00:00",
+      "duration_ms": 2308,
+      "error": null,
+      "attempts": null
+    }
+  ],
+  "timings": {
+    "access": {
+      "count": 16329,
+      "median_ms": 423,
+      "p95_ms": 522,
+      "max_ms": 11754
+    },
+    "carrier": {
+      "count": 16329,
+      "median_ms": 464,
+      "p95_ms": 533,
+      "max_ms": 2308
+    },
+    "vpn": {
+      "count": 16329,
+      "median_ms": 243,
+      "p95_ms": 283,
+      "max_ms": 1081
+    },
+    "egress": {
+      "count": 16329,
+      "median_ms": 416,
+      "p95_ms": 506,
+      "max_ms": 11768
+    },
+    "dns": {
+      "count": 16329,
+      "median_ms": 75,
+      "p95_ms": 89,
+      "max_ms": 12014
+    },
+    "ipv6": {
+      "count": 16329,
+      "median_ms": 7,
+      "p95_ms": 9,
+      "max_ms": 339
+    },
+    "return": {
+      "count": 16329,
+      "median_ms": 2,
+      "p95_ms": 4,
+      "max_ms": 61
+    }
+  },
+  "current": {
+    "role": "ingress",
+    "state": "ACTIVE",
+    "error": null,
+    "monitored_at": "2026-10-30T04:06:04.140075+00:00",
+    "monitor_valid_until": "2026-10-30T04:07:34.140075+00:00",
+    "updated_at": "2026-10-30T04:06:04.140082+00:00",
+    "checks": [
+      {
+        "layer": "access",
+        "kind": "trojan_http",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 770,
+        "observed_at": "2026-10-30T04:06:01.739420+00:00",
+        "attempts": [
+          {
+            "connect_ms": 0.293,
+            "connect_scope": "local_relay",
+            "curl_code": 0,
+            "duration_ms": 412,
+            "endpoint": 0,
+            "failure_class": "none",
+            "failure_stage": "none",
+            "first_byte_ms": 286.637,
+            "http_status": 200,
+            "metrics_source": "curl_write_out",
+            "relay": {
+              "cleanup": "ok",
+              "connect_ms": 125.776,
+              "stage": "relay_forward",
+              "tls_ms": 136.988,
+              "tunnel_ready_ms": 138.028
+            },
+            "response_complete": true,
+            "result": "healthy",
+            "termination": "completed",
+            "tls_ms": 212.979,
+            "total_ms": 288.52,
+            "transport_closed_after_response": false
+          }
+        ]
+      },
+      {
+        "layer": "carrier",
+        "kind": "vpn_handshake",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 680,
+        "observed_at": "2026-10-30T04:06:02.508955+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "vpn",
+        "kind": "vpn_session",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 258,
+        "observed_at": "2026-10-30T04:06:03.188831+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "egress",
+        "kind": "http",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 464,
+        "observed_at": "2026-10-30T04:06:03.446637+00:00",
+        "attempts": [
+          {
+            "connect_ms": 55.704,
+            "connect_scope": "target",
+            "curl_code": 0,
+            "duration_ms": 206,
+            "endpoint": 0,
+            "failure_class": "none",
+            "failure_stage": "none",
+            "first_byte_ms": 187.353,
+            "http_status": 200,
+            "metrics_source": "curl_write_out",
+            "relay": {
+              "cleanup": "unknown",
+              "connect_ms": null,
+              "stage": "unknown",
+              "tls_ms": null,
+              "tunnel_ready_ms": null
+            },
+            "response_complete": true,
+            "result": "healthy",
+            "termination": "completed",
+            "tls_ms": 129.497,
+            "total_ms": 188.539,
+            "transport_closed_after_response": false
+          }
+        ]
+      },
+      {
+        "layer": "dns",
+        "kind": "dns",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 200,
+        "observed_at": "2026-10-30T04:06:03.911084+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "ipv6",
+        "kind": "ipv6_guard",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 26,
+        "observed_at": "2026-10-30T04:06:04.110619+00:00",
+        "attempts": null
+      },
+      {
+        "layer": "return",
+        "kind": "route",
+        "status": "healthy",
+        "error": null,
+        "duration_ms": 4,
+        "observed_at": "2026-10-30T04:06:04.136339+00:00",
+        "attempts": null
+      }
+    ]
+  }
+}

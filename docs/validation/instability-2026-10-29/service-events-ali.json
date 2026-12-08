@@ -1,0 +1,46 @@
+{
+  "journal_exit": 0,
+  "unit": "wayvia-ingress.service",
+  "events": [
+    {
+      "observed_utc": "2026-10-27T04:03:34.930372+00:00",
+      "action": "stopping"
+    },
+    {
+      "observed_utc": "2026-10-27T04:03:42.734731+00:00",
+      "action": "started"
+    },
+    {
+      "observed_utc": "2026-10-27T04:05:19.543657+00:00",
+      "action": "stopping"
+    },
+    {
+      "observed_utc": "2026-10-27T04:05:25.474730+00:00",
+      "action": "started"
+    },
+    {
+      "observed_utc": "2026-10-28T08:50:54.743080+00:00",
+      "action": "stopping"
+    },
+    {
+      "observed_utc": "2026-10-28T08:51:01.985194+00:00",
+      "action": "started"
+    },
+    {
+      "observed_utc": "2026-10-28T20:53:32.387161+00:00",
+      "action": "stopping"
+    },
+    {
+      "observed_utc": "2026-10-28T20:53:41.417747+00:00",
+      "action": "started"
+    },
+    {
+      "observed_utc": "2026-10-29T01:03:30.321797+00:00",
+      "action": "stopping"
+    },
+    {
+      "observed_utc": "2026-10-29T01:03:48.079878+00:00",
+      "action": "started"
+    }
+  ]
+}

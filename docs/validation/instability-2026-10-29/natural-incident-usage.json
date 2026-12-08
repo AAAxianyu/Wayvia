@@ -1,0 +1,110 @@
+{
+  "observed_utc": "2026-10-30T05:58:01.123718+00:00",
+  "usage_columns": [
+    "device_id",
+    "grain",
+    "bucket",
+    "upload_bytes",
+    "download_bytes",
+    "unallocated_upload_bytes",
+    "unallocated_download_bytes",
+    "samples",
+    "covered_seconds",
+    "connections_peak",
+    "connections_last",
+    "last_used_at",
+    "first_observed_at",
+    "last_observed_at",
+    "subscription_fetches",
+    "uncertainty"
+  ],
+  "usage_minutes": [
+    {
+      "bucket": 1793339400,
+      "upload_bytes": 22534,
+      "download_bytes": 1689862,
+      "unallocated_upload_bytes": 0,
+      "unallocated_download_bytes": 0,
+      "max_device_connections": 6,
+      "at_utc": "2026-10-30T05:50:00+00:00",
+      "combined_payload_mbps": 0.22831946666666667
+    },
+    {
+      "bucket": 1793339460,
+      "upload_bytes": 13309423,
+      "download_bytes": 9170548,
+      "unallocated_upload_bytes": 0,
+      "unallocated_download_bytes": 0,
+      "max_device_connections": 14,
+      "at_utc": "2026-10-30T05:51:00+00:00",
+      "combined_payload_mbps": 2.9973294666666668
+    },
+    {
+      "bucket": 1793339520,
+      "upload_bytes": 10406677,
+      "download_bytes": 3890392,
+      "unallocated_upload_bytes": 0,
+      "unallocated_download_bytes": 0,
+      "max_device_connections": 17,
+      "at_utc": "2026-10-30T05:52:00+00:00",
+      "combined_payload_mbps": 1.9062758666666666
+    },
+    {
+      "bucket": 1793339580,
+      "upload_bytes": 7807563,
+      "download_bytes": 3685682,
+      "unallocated_upload_bytes": 0,
+      "unallocated_download_bytes": 0,
+      "max_device_connections": 13,
+      "at_utc": "2026-10-30T05:53:00+00:00",
+      "combined_payload_mbps": 1.5324326666666668
+    },
+    {
+      "bucket": 1793339640,
+      "upload_bytes": 6289590,
+      "download_bytes": 6798447,
+      "unallocated_upload_bytes": 0,
+      "unallocated_download_bytes": 0,
+      "max_device_connections": 32,
+      "at_utc": "2026-10-30T05:54:00+00:00",
+      "combined_payload_mbps": 1.7450716000000002
+    },
+    {
+      "bucket": 1793339700,
+      "upload_bytes": 8553458,
+      "download_bytes": 953467,
+      "unallocated_upload_bytes": 10488952,
+      "unallocated_download_bytes": 530983,
+      "max_device_connections": 11,
+      "at_utc": "2026-10-30T05:55:00+00:00",
+      "combined_payload_mbps": 1.26759
+    },
+    {
+      "bucket": 1793339760,
+      "upload_bytes": 12644231,
+      "download_bytes": 457920,
+      "unallocated_upload_bytes": 0,
+      "unallocated_download_bytes": 0,
+      "max_device_connections": 15,
+      "at_utc": "2026-10-30T05:56:00+00:00",
+      "combined_payload_mbps": 1.7469534666666666
+    },
+    {
+      "bucket": 1793339820,
+      "upload_bytes": 11824249,
+      "download_bytes": 184129,
+      "unallocated_upload_bytes": 0,
+      "unallocated_download_bytes": 0,
+      "max_device_connections": 17,
+      "at_utc": "2026-10-30T05:57:00+00:00",
+      "combined_payload_mbps": 1.6011170666666668
+    }
+  ],
+  "core_config_argument_matches_expected": true,
+  "limits": [
+    "Minute averages are not instantaneous link utilisation.",
+    "Combined upload/download must not be compared directly to a per-direction advertised bandwidth.",
+    "Recovery minute has unallocated bytes and a counter discontinuity; not a precise throughput measurement.",
+    "No full coverage/uncertainty audit was performed for these additional minute buckets."
+  ]
+}

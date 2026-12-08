@@ -1,0 +1,62 @@
+{
+  "ali": {
+    "checks": [
+      {
+        "roundtrip_ms": 71.564,
+        "remote_minus_local_interval_ms": [
+          211.381235,
+          282.945235
+        ]
+      },
+      {
+        "roundtrip_ms": 59.97,
+        "remote_minus_local_interval_ms": [
+          211.159346,
+          271.129346
+        ]
+      },
+      {
+        "roundtrip_ms": 69.691,
+        "remote_minus_local_interval_ms": [
+          206.170793,
+          275.861793
+        ]
+      }
+    ],
+    "timedatectl": {
+      "exit": 0,
+      "stdout": "Timezone=Asia/Shanghai\nNTPSynchronized=yes\nTimeUSec=Fri 2026-10-30 13:31:05 CST\n",
+      "stderr": ""
+    }
+  },
+  "jp": {
+    "checks": [
+      {
+        "roundtrip_ms": 1167.882,
+        "remote_minus_local_interval_ms": [
+          -208.45635,
+          959.42565
+        ]
+      },
+      {
+        "roundtrip_ms": 1993.788,
+        "remote_minus_local_interval_ms": [
+          4.822171,
+          1998.610171
+        ]
+      },
+      {
+        "roundtrip_ms": 1387.939,
+        "remote_minus_local_interval_ms": [
+          -279.27351,
+          1108.66549
+        ]
+      }
+    ],
+    "timedatectl": {
+      "exit": 0,
+      "stdout": "Timezone=Etc/UTC\nNTPSynchronized=yes\nTimeUSec=Fri 2026-10-30 05:31:11 UTC\n",
+      "stderr": ""
+    }
+  }
+}

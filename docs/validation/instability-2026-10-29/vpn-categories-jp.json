@@ -1,0 +1,19 @@
+{
+  "journal_exit": 0,
+  "lines": 134310,
+  "cap": 220000,
+  "first_utc": "2026-10-29T04:00:00.192622+00:00",
+  "last_utc": "2026-10-30T03:59:57.732477+00:00",
+  "all_event_counts": {
+    "connection_reset": 11282,
+    "client_instance_restart": 16310,
+    "no_client_certificate": 5028,
+    "tls_handshake_failed": 5028
+  },
+  "authenticated_session_event_counts": {},
+  "authenticated_events": [],
+  "unique_loopback_ports_with_no_client_certificate": 4228,
+  "unique_loopback_ports_with_reset": 7781,
+  "tls_handshake_failed_on_no_certificate_ports": 5028,
+  "caveat": "Ephemeral ports may be reused over 24 hours; port aggregate is corroborating, not unique session attribution. Authenticated prefixes and the stable business connection are classified separately."
+}

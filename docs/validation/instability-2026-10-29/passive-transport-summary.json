@@ -1,0 +1,2303 @@
+{
+  "scope": "Each host 7 passive existing-connection reads about 5 seconds apart; separate 30-second windows, not simultaneous; no generated test traffic.",
+  "hosts": {
+    "jp": {
+      "samples": [
+        {
+          "observed_utc": "2026-10-30T05:26:17.246598+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 48.085,
+            "rto": 249,
+            "bytes_sent": 419462076,
+            "bytes_retrans": 6262803,
+            "bytes_acked": 413199273,
+            "bytes_received": 1157562632,
+            "data_segs_out": 927627,
+            "data_segs_in": 1411381,
+            "rcv_ooopack": 421795,
+            "reord_seen": 19263,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 6789
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.74,
+              "rto": 205,
+              "bytes_sent": 1138355427,
+              "bytes_retrans": null,
+              "bytes_acked": 1138355428,
+              "bytes_received": 396269987,
+              "data_segs_out": 872388,
+              "data_segs_in": 900806,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            },
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 6.844,
+              "rto": 207,
+              "bytes_sent": 396269987,
+              "bytes_retrans": null,
+              "bytes_acked": 396269987,
+              "bytes_received": 1138355427,
+              "data_segs_out": 900806,
+              "data_segs_in": 872388,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1464,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 36742627566,
+              "packets": 61573751,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 0,
+              "drop_overlimit": 0,
+              "new_flow_count": 0,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 37176674493,
+            "tx_bytes": 36071418558,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 91805948,
+            "OutSegs": 99927048,
+            "RetransSegs": 97564,
+            "InErrs": 14,
+            "TCPLostRetransmit": 5391,
+            "TCPFastRetrans": 77899,
+            "TCPTimeouts": 13219,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 2,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 2351295,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:07.828220+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:06.563516+00:00",
+                "status": "healthy",
+                "duration_ms": 312,
+                "attempts": null
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:07.446633+00:00",
+                "status": "healthy",
+                "duration_ms": 340,
+                "attempts": [
+                  {
+                    "connect_ms": 4.302,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 66,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 50.978,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 43.416,
+                    "total_ms": 51.027,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:26:22.271703+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 47.119,
+            "rto": 248,
+            "bytes_sent": 419462140,
+            "bytes_retrans": 6262803,
+            "bytes_acked": 413199337,
+            "bytes_received": 1157562696,
+            "data_segs_out": 927628,
+            "data_segs_in": 1411382,
+            "rcv_ooopack": 421795,
+            "reord_seen": 19263,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 6789
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.181,
+              "rto": 205,
+              "bytes_sent": 1138355469,
+              "bytes_retrans": null,
+              "bytes_acked": 1138355470,
+              "bytes_received": 396270029,
+              "data_segs_out": 872389,
+              "data_segs_in": 900807,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            },
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 5.993,
+              "rto": 206,
+              "bytes_sent": 396270029,
+              "bytes_retrans": null,
+              "bytes_acked": 396270029,
+              "bytes_received": 1138355469,
+              "data_segs_out": 900807,
+              "data_segs_in": 872389,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1464,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 36742627696,
+              "packets": 61573752,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 0,
+              "drop_overlimit": 0,
+              "new_flow_count": 0,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 37176674689,
+            "tx_bytes": 36071418688,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 91805953,
+            "OutSegs": 99927052,
+            "RetransSegs": 97564,
+            "InErrs": 14,
+            "TCPLostRetransmit": 5391,
+            "TCPFastRetrans": 77899,
+            "TCPTimeouts": 13219,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 2,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 2351295,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:07.828220+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:06.563516+00:00",
+                "status": "healthy",
+                "duration_ms": 312,
+                "attempts": null
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:07.446633+00:00",
+                "status": "healthy",
+                "duration_ms": 340,
+                "attempts": [
+                  {
+                    "connect_ms": 4.302,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 66,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 50.978,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 43.416,
+                    "total_ms": 51.027,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:26:27.289367+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 200,
+            "rtt": 43.624,
+            "rto": 244,
+            "bytes_sent": 419471522,
+            "bytes_retrans": 6262803,
+            "bytes_acked": 413208519,
+            "bytes_received": 1157566878,
+            "data_segs_out": 927647,
+            "data_segs_in": 1411406,
+            "rcv_ooopack": 421795,
+            "reord_seen": 19263,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 6789
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.212,
+              "rto": 205,
+              "bytes_sent": 1138359123,
+              "bytes_retrans": null,
+              "bytes_acked": 1138359124,
+              "bytes_received": 396279081,
+              "data_segs_out": 872413,
+              "data_segs_in": 900831,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            },
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 1.883,
+              "rto": 202,
+              "bytes_sent": 396279081,
+              "bytes_retrans": null,
+              "bytes_acked": 396279081,
+              "bytes_received": 1138359123,
+              "data_segs_out": 900831,
+              "data_segs_in": 872413,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1464,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 36742653345,
+              "packets": 61573835,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 0,
+              "drop_overlimit": 0,
+              "new_flow_count": 0,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 37176697186,
+            "tx_bytes": 36071444073,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 91806182,
+            "OutSegs": 99927284,
+            "RetransSegs": 97564,
+            "InErrs": 14,
+            "TCPLostRetransmit": 5391,
+            "TCPFastRetrans": 77899,
+            "TCPTimeouts": 13219,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 2,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 2351296,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:23.941114+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:22.625261+00:00",
+                "status": "healthy",
+                "duration_ms": 342,
+                "attempts": null
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:23.546889+00:00",
+                "status": "healthy",
+                "duration_ms": 355,
+                "attempts": [
+                  {
+                    "connect_ms": 4.774,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 64,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 51.335,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 42.803,
+                    "total_ms": 51.374,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:26:32.311108+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 48.196,
+            "rto": 249,
+            "bytes_sent": 419471670,
+            "bytes_retrans": 6262803,
+            "bytes_acked": 413208867,
+            "bytes_received": 1157567106,
+            "data_segs_out": 927648,
+            "data_segs_in": 1411408,
+            "rcv_ooopack": 421795,
+            "reord_seen": 19263,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 6789
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.35,
+              "rto": 205,
+              "bytes_sent": 1138359307,
+              "bytes_retrans": null,
+              "bytes_acked": 1138359308,
+              "bytes_received": 396279207,
+              "data_segs_out": 872415,
+              "data_segs_in": 900832,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            },
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 6.707,
+              "rto": 207,
+              "bytes_sent": 396279207,
+              "bytes_retrans": null,
+              "bytes_acked": 396279207,
+              "bytes_received": 1138359307,
+              "data_segs_out": 900832,
+              "data_segs_in": 872415,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1464,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 36742654035,
+              "packets": 61573842,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 0,
+              "drop_overlimit": 0,
+              "new_flow_count": 0,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 37176698174,
+            "tx_bytes": 36071444763,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 91806199,
+            "OutSegs": 99927297,
+            "RetransSegs": 97564,
+            "InErrs": 14,
+            "TCPLostRetransmit": 5391,
+            "TCPFastRetrans": 77899,
+            "TCPTimeouts": 13219,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 2,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 2351296,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:23.941114+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:22.625261+00:00",
+                "status": "healthy",
+                "duration_ms": 342,
+                "attempts": null
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:23.546889+00:00",
+                "status": "healthy",
+                "duration_ms": 355,
+                "attempts": [
+                  {
+                    "connect_ms": 4.774,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 64,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 51.335,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 42.803,
+                    "total_ms": 51.374,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:26:37.330059+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 48.196,
+            "rto": 249,
+            "bytes_sent": 419471670,
+            "bytes_retrans": 6262803,
+            "bytes_acked": 413208867,
+            "bytes_received": 1157567106,
+            "data_segs_out": 927648,
+            "data_segs_in": 1411408,
+            "rcv_ooopack": 421795,
+            "reord_seen": 19263,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 6789
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.35,
+              "rto": 205,
+              "bytes_sent": 1138359307,
+              "bytes_retrans": null,
+              "bytes_acked": 1138359308,
+              "bytes_received": 396279207,
+              "data_segs_out": 872415,
+              "data_segs_in": 900832,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            },
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 6.707,
+              "rto": 207,
+              "bytes_sent": 396279207,
+              "bytes_retrans": null,
+              "bytes_acked": 396279207,
+              "bytes_received": 1138359307,
+              "data_segs_out": 900832,
+              "data_segs_in": 872415,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1464,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 36742654331,
+              "packets": 61573846,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 0,
+              "drop_overlimit": 0,
+              "new_flow_count": 0,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 37176698536,
+            "tx_bytes": 36071445059,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 91806204,
+            "OutSegs": 99927301,
+            "RetransSegs": 97567,
+            "InErrs": 14,
+            "TCPLostRetransmit": 5391,
+            "TCPFastRetrans": 77899,
+            "TCPTimeouts": 13219,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 2,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 2351296,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:23.941114+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:22.625261+00:00",
+                "status": "healthy",
+                "duration_ms": 342,
+                "attempts": null
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:23.546889+00:00",
+                "status": "healthy",
+                "duration_ms": 355,
+                "attempts": [
+                  {
+                    "connect_ms": 4.774,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 64,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 51.335,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 42.803,
+                    "total_ms": 51.374,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:26:42.351023+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 44.53,
+            "rto": 245,
+            "bytes_sent": 419476320,
+            "bytes_retrans": 6262803,
+            "bytes_acked": 413213517,
+            "bytes_received": 1157569261,
+            "data_segs_out": 927658,
+            "data_segs_in": 1411421,
+            "rcv_ooopack": 421795,
+            "reord_seen": 19263,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 6789
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 78,
+              "rtt": 3.263,
+              "rto": 204,
+              "bytes_sent": 1138361176,
+              "bytes_retrans": null,
+              "bytes_acked": 1138361099,
+              "bytes_received": 396283681,
+              "data_segs_out": 872428,
+              "data_segs_in": 900844,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            },
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 1.693,
+              "rto": 202,
+              "bytes_sent": 396283681,
+              "bytes_retrans": null,
+              "bytes_acked": 396283681,
+              "bytes_received": 1138361176,
+              "data_segs_out": 900844,
+              "data_segs_in": 872428,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1464,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 36742663679,
+              "packets": 61573892,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 0,
+              "drop_overlimit": 0,
+              "new_flow_count": 0,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 37176710745,
+            "tx_bytes": 36071454341,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 91806353,
+            "OutSegs": 99927450,
+            "RetransSegs": 97571,
+            "InErrs": 14,
+            "TCPLostRetransmit": 5391,
+            "TCPFastRetrans": 77899,
+            "TCPTimeouts": 13221,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 2,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 2351296,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:40.039723+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:38.682556+00:00",
+                "status": "healthy",
+                "duration_ms": 357,
+                "attempts": null
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:39.635251+00:00",
+                "status": "healthy",
+                "duration_ms": 351,
+                "attempts": [
+                  {
+                    "connect_ms": 4.038,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 65,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 50.3,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 43.95,
+                    "total_ms": 50.376,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:26:47.370009+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 47.878,
+            "rto": 248,
+            "bytes_sent": 419481181,
+            "bytes_retrans": 6262803,
+            "bytes_acked": 413218378,
+            "bytes_received": 1157571558,
+            "data_segs_out": 927669,
+            "data_segs_in": 1411434,
+            "rcv_ooopack": 421795,
+            "reord_seen": 19263,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 6789
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 5.011,
+              "rto": 206,
+              "bytes_sent": 1138363187,
+              "bytes_retrans": null,
+              "bytes_acked": 1138363188,
+              "bytes_received": 396288344,
+              "data_segs_out": 872441,
+              "data_segs_in": 900857,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            },
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 6.616,
+              "rto": 207,
+              "bytes_sent": 396288344,
+              "bytes_retrans": null,
+              "bytes_acked": 396288344,
+              "bytes_received": 1138363187,
+              "data_segs_out": 900857,
+              "data_segs_in": 872441,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 0
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1464,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 36742681130,
+              "packets": 61573943,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 0,
+              "drop_overlimit": 0,
+              "new_flow_count": 0,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 37176722445,
+            "tx_bytes": 36071471594,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 91806455,
+            "OutSegs": 99927552,
+            "RetransSegs": 97572,
+            "InErrs": 14,
+            "TCPLostRetransmit": 5391,
+            "TCPFastRetrans": 77899,
+            "TCPTimeouts": 13222,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 2,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 2351297,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:40.039723+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:38.682556+00:00",
+                "status": "healthy",
+                "duration_ms": 357,
+                "attempts": null
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:39.635251+00:00",
+                "status": "healthy",
+                "duration_ms": 351,
+                "attempts": [
+                  {
+                    "connect_ms": 4.038,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 65,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 50.3,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 43.95,
+                    "total_ms": 50.376,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "seconds": 30.12353337998502,
+        "rtt_ms_min": 43.624,
+        "rtt_ms_max": 48.196,
+        "send_queue_bytes_max": 200,
+        "carrier_retransmitted_bytes_delta": 0,
+        "carrier_retransmissions_delta": 0,
+        "nic_delta": {
+          "rx_bytes": 47952,
+          "tx_bytes": 53036,
+          "rx_dropped": 0,
+          "tx_dropped": 0,
+          "rx_errors": 0,
+          "tx_errors": 0
+        },
+        "host_tcp_delta": {
+          "InSegs": 507,
+          "OutSegs": 504,
+          "RetransSegs": 8,
+          "InErrs": 0,
+          "TCPLostRetransmit": 0,
+          "TCPFastRetrans": 0,
+          "TCPTimeouts": 3,
+          "TCPRcvCollapsed": 0,
+          "TCPMemoryPressures": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPBacklogDrop": 0,
+          "TCPOFOQueue": 2,
+          "TCPOFODrop": 0,
+          "TCPRcvQDrop": 0
+        }
+      }
+    },
+    "ali": {
+      "samples": [
+        {
+          "observed_utc": "2026-10-30T05:27:05.274154+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 45.924,
+            "rto": 246,
+            "bytes_sent": 1158618326,
+            "bytes_retrans": 1042438,
+            "bytes_acked": 1157575889,
+            "bytes_received": 413227972,
+            "data_segs_out": 1626525,
+            "data_segs_in": 919660,
+            "rcv_ooopack": 49991,
+            "reord_seen": 414708,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 1268
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 5.645,
+              "rto": 206,
+              "bytes_sent": 1138396609,
+              "bytes_retrans": 29601,
+              "bytes_acked": 1138367009,
+              "bytes_received": 396297576,
+              "data_segs_out": 1155056,
+              "data_segs_in": 850178,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 27
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1514,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 6042982364,
+              "packets": 10214952,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 17054,
+              "drop_overlimit": 0,
+              "new_flow_count": 26797,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 6213228278,
+            "tx_bytes": 5875579964,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 22983479,
+            "OutSegs": 25137991,
+            "RetransSegs": 79278,
+            "InErrs": 120,
+            "TCPLostRetransmit": 5240,
+            "TCPFastRetrans": 16684,
+            "TCPTimeouts": 21092,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 49,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 747439,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:59.492334+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:57.836691+00:00",
+                "status": "healthy",
+                "duration_ms": 465,
+                "attempts": [
+                  {
+                    "connect_ms": 0.168,
+                    "connect_scope": "local_relay",
+                    "curl_code": 0,
+                    "duration_ms": 195,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 175.546,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "ok",
+                      "connect_ms": 17.357,
+                      "stage": "relay_forward",
+                      "tls_ms": 21.656,
+                      "tunnel_ready_ms": 22.697
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 124.341,
+                    "total_ms": 175.582,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:59.002072+00:00",
+                "status": "healthy",
+                "duration_ms": 409,
+                "attempts": [
+                  {
+                    "connect_ms": 45.756,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 169,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 158.135,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 109.516,
+                    "total_ms": 158.168,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:27:10.293489+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 45.28,
+            "rto": 246,
+            "bytes_sent": 1158618390,
+            "bytes_retrans": 1042438,
+            "bytes_acked": 1157575953,
+            "bytes_received": 413228036,
+            "data_segs_out": 1626526,
+            "data_segs_in": 919661,
+            "rcv_ooopack": 49991,
+            "reord_seen": 414708,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 1268
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.952,
+              "rto": 205,
+              "bytes_sent": 1138396651,
+              "bytes_retrans": 29601,
+              "bytes_acked": 1138367051,
+              "bytes_received": 396297618,
+              "data_segs_out": 1155057,
+              "data_segs_in": 850179,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 27
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1514,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 6042987612,
+              "packets": 10214959,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 17054,
+              "drop_overlimit": 0,
+              "new_flow_count": 26797,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 6213228690,
+            "tx_bytes": 5875585104,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 22983564,
+            "OutSegs": 25138077,
+            "RetransSegs": 79278,
+            "InErrs": 120,
+            "TCPLostRetransmit": 5240,
+            "TCPFastRetrans": 16684,
+            "TCPTimeouts": 21092,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 49,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 747439,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:59.492334+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:57.836691+00:00",
+                "status": "healthy",
+                "duration_ms": 465,
+                "attempts": [
+                  {
+                    "connect_ms": 0.168,
+                    "connect_scope": "local_relay",
+                    "curl_code": 0,
+                    "duration_ms": 195,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 175.546,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "ok",
+                      "connect_ms": 17.357,
+                      "stage": "relay_forward",
+                      "tls_ms": 21.656,
+                      "tunnel_ready_ms": 22.697
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 124.341,
+                    "total_ms": 175.582,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:59.002072+00:00",
+                "status": "healthy",
+                "duration_ms": 409,
+                "attempts": [
+                  {
+                    "connect_ms": 45.756,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 169,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 158.135,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 109.516,
+                    "total_ms": 158.168,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:27:15.305633+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 228,
+            "rtt": 46.336,
+            "rto": 247,
+            "bytes_sent": 1158622678,
+            "bytes_retrans": 1042438,
+            "bytes_acked": 1157580013,
+            "bytes_received": 413237384,
+            "data_segs_out": 1626550,
+            "data_segs_in": 919682,
+            "rcv_ooopack": 49991,
+            "reord_seen": 414708,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 1268
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.917,
+              "rto": 205,
+              "bytes_sent": 1138400411,
+              "bytes_retrans": 29601,
+              "bytes_acked": 1138370811,
+              "bytes_received": 396306592,
+              "data_segs_out": 1155084,
+              "data_segs_in": 850198,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 27
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1514,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 6042997446,
+              "packets": 10215005,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 17054,
+              "drop_overlimit": 0,
+              "new_flow_count": 26797,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 6213249306,
+            "tx_bytes": 5875594872,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 22983807,
+            "OutSegs": 25138334,
+            "RetransSegs": 79280,
+            "InErrs": 120,
+            "TCPLostRetransmit": 5240,
+            "TCPFastRetrans": 16684,
+            "TCPTimeouts": 21092,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 49,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 747439,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:26:59.492334+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:26:57.836691+00:00",
+                "status": "healthy",
+                "duration_ms": 465,
+                "attempts": [
+                  {
+                    "connect_ms": 0.168,
+                    "connect_scope": "local_relay",
+                    "curl_code": 0,
+                    "duration_ms": 195,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 175.546,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "ok",
+                      "connect_ms": 17.357,
+                      "stage": "relay_forward",
+                      "tls_ms": 21.656,
+                      "tunnel_ready_ms": 22.697
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 124.341,
+                    "total_ms": 175.582,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:26:59.002072+00:00",
+                "status": "healthy",
+                "duration_ms": 409,
+                "attempts": [
+                  {
+                    "connect_ms": 45.756,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 169,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 158.135,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 109.516,
+                    "total_ms": 158.168,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:27:20.316015+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 46.773,
+            "rto": 247,
+            "bytes_sent": 1158622678,
+            "bytes_retrans": 1042438,
+            "bytes_acked": 1157580241,
+            "bytes_received": 413237532,
+            "data_segs_out": 1626550,
+            "data_segs_in": 919683,
+            "rcv_ooopack": 49991,
+            "reord_seen": 414708,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 1268
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.917,
+              "rto": 205,
+              "bytes_sent": 1138400411,
+              "bytes_retrans": 29601,
+              "bytes_acked": 1138370811,
+              "bytes_received": 396306718,
+              "data_segs_out": 1155084,
+              "data_segs_in": 850199,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 27
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1514,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 6042997818,
+              "packets": 10215011,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 17054,
+              "drop_overlimit": 0,
+              "new_flow_count": 26797,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 6213249784,
+            "tx_bytes": 5875595244,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 22983893,
+            "OutSegs": 25138421,
+            "RetransSegs": 79280,
+            "InErrs": 120,
+            "TCPLostRetransmit": 5240,
+            "TCPFastRetrans": 16684,
+            "TCPTimeouts": 21092,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 49,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 747439,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:27:15.369867+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:27:13.792469+00:00",
+                "status": "healthy",
+                "duration_ms": 401,
+                "attempts": [
+                  {
+                    "connect_ms": 0.184,
+                    "connect_scope": "local_relay",
+                    "curl_code": 0,
+                    "duration_ms": 173,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 157.988,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "ok",
+                      "connect_ms": 13.471,
+                      "stage": "relay_forward",
+                      "tls_ms": 17.39,
+                      "tunnel_ready_ms": 17.475
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 110.946,
+                    "total_ms": 158.421,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:27:14.877377+00:00",
+                "status": "healthy",
+                "duration_ms": 411,
+                "attempts": [
+                  {
+                    "connect_ms": 46.207,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 179,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 168.107,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 110.947,
+                    "total_ms": 168.174,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:27:25.327502+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 46.773,
+            "rto": 247,
+            "bytes_sent": 1158622678,
+            "bytes_retrans": 1042438,
+            "bytes_acked": 1157580241,
+            "bytes_received": 413237532,
+            "data_segs_out": 1626550,
+            "data_segs_in": 919683,
+            "rcv_ooopack": 49991,
+            "reord_seen": 414708,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 1268
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 4.917,
+              "rto": 205,
+              "bytes_sent": 1138400411,
+              "bytes_retrans": 29601,
+              "bytes_acked": 1138370811,
+              "bytes_received": 396306718,
+              "data_segs_out": 1155084,
+              "data_segs_in": 850199,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 27
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1514,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 6042998532,
+              "packets": 10215015,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 17054,
+              "drop_overlimit": 0,
+              "new_flow_count": 26797,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 6213250126,
+            "tx_bytes": 5875595958,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 22983978,
+            "OutSegs": 25138504,
+            "RetransSegs": 79280,
+            "InErrs": 120,
+            "TCPLostRetransmit": 5240,
+            "TCPFastRetrans": 16684,
+            "TCPTimeouts": 21092,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 49,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 747439,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:27:15.369867+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:27:13.792469+00:00",
+                "status": "healthy",
+                "duration_ms": 401,
+                "attempts": [
+                  {
+                    "connect_ms": 0.184,
+                    "connect_scope": "local_relay",
+                    "curl_code": 0,
+                    "duration_ms": 173,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 157.988,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "ok",
+                      "connect_ms": 13.471,
+                      "stage": "relay_forward",
+                      "tls_ms": 17.39,
+                      "tunnel_ready_ms": 17.475
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 110.946,
+                    "total_ms": 158.421,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:27:14.877377+00:00",
+                "status": "healthy",
+                "duration_ms": 411,
+                "attempts": [
+                  {
+                    "connect_ms": 46.207,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 179,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 168.107,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 110.947,
+                    "total_ms": 168.174,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:27:30.338672+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 50.502,
+            "rto": 251,
+            "bytes_sent": 1158624745,
+            "bytes_retrans": 1042438,
+            "bytes_acked": 1157582308,
+            "bytes_received": 413242289,
+            "data_segs_out": 1626562,
+            "data_segs_in": 919694,
+            "rcv_ooopack": 49991,
+            "reord_seen": 414708,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 1268
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 5.542,
+              "rto": 206,
+              "bytes_sent": 1138402214,
+              "bytes_retrans": 29601,
+              "bytes_acked": 1138372614,
+              "bytes_received": 396311277,
+              "data_segs_out": 1155097,
+              "data_segs_in": 850209,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 27
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1514,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 6043005263,
+              "packets": 10215048,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 17054,
+              "drop_overlimit": 0,
+              "new_flow_count": 26797,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 6213265595,
+            "tx_bytes": 5875602623,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 22984187,
+            "OutSegs": 25138716,
+            "RetransSegs": 79282,
+            "InErrs": 120,
+            "TCPLostRetransmit": 5240,
+            "TCPFastRetrans": 16684,
+            "TCPTimeouts": 21092,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 49,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 747440,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:27:15.369867+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:27:13.792469+00:00",
+                "status": "healthy",
+                "duration_ms": 401,
+                "attempts": [
+                  {
+                    "connect_ms": 0.184,
+                    "connect_scope": "local_relay",
+                    "curl_code": 0,
+                    "duration_ms": 173,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 157.988,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "ok",
+                      "connect_ms": 13.471,
+                      "stage": "relay_forward",
+                      "tls_ms": 17.39,
+                      "tunnel_ready_ms": 17.475
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 110.946,
+                    "total_ms": 158.421,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:27:14.877377+00:00",
+                "status": "healthy",
+                "duration_ms": 411,
+                "attempts": [
+                  {
+                    "connect_ms": 46.207,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 179,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 168.107,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 110.947,
+                    "total_ms": 168.174,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "observed_utc": "2026-10-30T05:27:35.352190+00:00",
+          "carrier": {
+            "receive_queue_bytes": 0,
+            "send_queue_bytes": 0,
+            "rtt": 45.995,
+            "rto": 246,
+            "bytes_sent": 1158626964,
+            "bytes_retrans": 1042438,
+            "bytes_acked": 1157584527,
+            "bytes_received": 413247150,
+            "data_segs_out": 1626575,
+            "data_segs_in": 919706,
+            "rcv_ooopack": 49992,
+            "reord_seen": 414709,
+            "currently_retransmitting": 0,
+            "total_retransmissions": 1268
+          },
+          "local_transport": [
+            {
+              "receive_queue_bytes": 0,
+              "send_queue_bytes": 0,
+              "rtt": 5.896,
+              "rto": 206,
+              "bytes_sent": 1138404147,
+              "bytes_retrans": 29601,
+              "bytes_acked": 1138374547,
+              "bytes_received": 396315918,
+              "data_segs_out": 1155111,
+              "data_segs_in": 850220,
+              "rcv_ooopack": null,
+              "reord_seen": null,
+              "currently_retransmitting": 0,
+              "total_retransmissions": 27
+            }
+          ],
+          "qdisc": [
+            {
+              "kind": "fq_codel",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {
+                "limit": 10240,
+                "flows": 1024,
+                "quantum": 1514,
+                "target": 4999,
+                "interval": 99999,
+                "memory_limit": 33554432,
+                "ecn": true,
+                "drop_batch": 64
+              },
+              "bytes": 6043009054,
+              "packets": 10215072,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0,
+              "maxpacket": 17054,
+              "drop_overlimit": 0,
+              "new_flow_count": 26797,
+              "ecn_mark": 0,
+              "new_flows_len": 0,
+              "old_flows_len": 0
+            }
+          ],
+          "nic": {
+            "rx_bytes": 6213271986,
+            "tx_bytes": 5875606414,
+            "rx_dropped": 0,
+            "tx_dropped": 0,
+            "rx_errors": 0,
+            "tx_errors": 0
+          },
+          "tcp_counters_all_host_connections": {
+            "InSegs": 22984307,
+            "OutSegs": 25138842,
+            "RetransSegs": 79282,
+            "InErrs": 120,
+            "TCPLostRetransmit": 5240,
+            "TCPFastRetrans": 16684,
+            "TCPTimeouts": 21092,
+            "TCPRcvCollapsed": 0,
+            "TCPMemoryPressures": 0,
+            "TCPSpuriousRTOs": 49,
+            "TCPBacklogDrop": 0,
+            "TCPOFOQueue": 747441,
+            "TCPOFODrop": 0,
+            "TCPRcvQDrop": 0
+          },
+          "current_monitor": {
+            "at": "2026-10-30T05:27:30.815278+00:00",
+            "state": "ACTIVE",
+            "checks": [
+              {
+                "layer": "access",
+                "observed_at": "2026-10-30T05:27:29.212994+00:00",
+                "status": "healthy",
+                "duration_ms": 418,
+                "attempts": [
+                  {
+                    "connect_ms": 0.168,
+                    "connect_scope": "local_relay",
+                    "curl_code": 0,
+                    "duration_ms": 188,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 173.08,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "ok",
+                      "connect_ms": 14.052,
+                      "stage": "relay_forward",
+                      "tls_ms": 17.891,
+                      "tunnel_ready_ms": 20.102
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 125.493,
+                    "total_ms": 173.119,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              },
+              {
+                "layer": "egress",
+                "observed_at": "2026-10-30T05:27:30.334376+00:00",
+                "status": "healthy",
+                "duration_ms": 398,
+                "attempts": [
+                  {
+                    "connect_ms": 45.053,
+                    "connect_scope": "target",
+                    "curl_code": 0,
+                    "duration_ms": 166,
+                    "endpoint": 0,
+                    "failure_class": "none",
+                    "failure_stage": "none",
+                    "first_byte_ms": 154.898,
+                    "http_status": 200,
+                    "metrics_source": "curl_write_out",
+                    "relay": {
+                      "cleanup": "unknown",
+                      "connect_ms": null,
+                      "stage": "unknown",
+                      "tls_ms": null,
+                      "tunnel_ready_ms": null
+                    },
+                    "response_complete": true,
+                    "result": "healthy",
+                    "termination": "completed",
+                    "tls_ms": 105.692,
+                    "total_ms": 154.932,
+                    "transport_closed_after_response": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "seconds": 30.078045053000096,
+        "rtt_ms_min": 45.28,
+        "rtt_ms_max": 50.502,
+        "send_queue_bytes_max": 228,
+        "carrier_retransmitted_bytes_delta": 0,
+        "carrier_retransmissions_delta": 0,
+        "nic_delta": {
+          "rx_bytes": 43708,
+          "tx_bytes": 26450,
+          "rx_dropped": 0,
+          "tx_dropped": 0,
+          "rx_errors": 0,
+          "tx_errors": 0
+        },
+        "host_tcp_delta": {
+          "InSegs": 828,
+          "OutSegs": 851,
+          "RetransSegs": 4,
+          "InErrs": 0,
+          "TCPLostRetransmit": 0,
+          "TCPFastRetrans": 0,
+          "TCPTimeouts": 0,
+          "TCPRcvCollapsed": 0,
+          "TCPMemoryPressures": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPBacklogDrop": 0,
+          "TCPOFOQueue": 2,
+          "TCPOFODrop": 0,
+          "TCPRcvQDrop": 0
+        }
+      }
+    }
+  }
+}
