@@ -1,0 +1,30 @@
+{
+  "make_check": {
+    "exit": 0,
+    "tests_passed": 659,
+    "existing_deprecation_warnings": 3
+  },
+  "custom_policy_priority_test": "included in make check",
+  "make_demo": "passed_simulated",
+  "make_test_configs": {
+    "exit": 0,
+    "status": "passed",
+    "checks": 11
+  },
+  "make_test_lab": {
+    "exit": 0,
+    "results": {
+      "executor-result": "passed",
+      "lab-result": "passed",
+      "mihomo-dns-result": "passed",
+      "preflight-conflicts-result": "passed",
+      "protocol-result": "passed",
+      "recovery-result": "passed",
+      "transaction-result": "passed",
+      "tun-ready-result": "passed"
+    }
+  },
+  "production_deployment": "passed",
+  "production_evidence": "deployment.json",
+  "iphone_device": "unverified"
+}

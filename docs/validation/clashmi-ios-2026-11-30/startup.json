@@ -1,0 +1,37 @@
+{
+  "nodes": 77,
+  "full": {
+    "yaml_bytes": 9226968,
+    "peak_rss_kib": 260596,
+    "loaded": {},
+    "tun_interface_observed": false
+  },
+  "cold": {
+    "yaml_bytes": 21815,
+    "peak_rss_kib": 48128,
+    "loaded": {
+      "domestic-ip": 7511,
+      "domestic-library-domain": 110185
+    },
+    "tun_interface_observed": false
+  },
+  "cold_https_fetches": 2,
+  "cold_linux_tun": {
+    "yaml_bytes": 21835,
+    "peak_rss_kib": 48896,
+    "loaded": {
+      "domestic-ip": 7511,
+      "domestic-library-domain": 110185
+    },
+    "tun_interface_observed": true
+  },
+  "warm_without_server": {
+    "yaml_bytes": 21815,
+    "peak_rss_kib": 45184,
+    "loaded": {
+      "domestic-ip": 7511,
+      "domestic-library-domain": 110185
+    },
+    "tun_interface_observed": false
+  }
+}

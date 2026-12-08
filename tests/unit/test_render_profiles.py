@@ -25,6 +25,29 @@ def test_safe_yaml_acceleration_and_fallback_preserve_profile(config, monkeypatc
     assert yaml.load(fallback, Loader=loader) == expected
 
 
+def test_mobile_rules_preserve_pinned_dns_and_custom_inline_sets():
+    data = example_config()
+    data["policy"]["proxy_domains"] = ["updates.baidu.com"]
+    data["rulesets"]["domestic-rules"] = {
+        "source": "private",
+        "version": "1",
+        "cidrs": ["198.51.100.0/24"],
+    }
+    cfg = WayviaConfig.model_validate(data)
+    profile = ProfileRenderer(cfg)._mihomo("test", "https://rules.example/static")
+    assert set(profile["rule-providers"]) == {"domestic-library-domain"}
+    rules = profile["rules"]
+    assert rules.index("DOMAIN-SUFFIX,updates.baidu.com,Wayvia") < rules.index(
+        "RULE-SET,domestic-library-domain,DIRECT"
+    )
+    assert "IP-CIDR,198.51.100.0/24,DIRECT" in rules
+    dns = profile["dns"]["nameserver-policy"]
+    assert list(dns).index("+.updates.baidu.com") < list(dns).index(
+        "rule-set:domestic-library-domain"
+    )
+    assert dns["+.updates.baidu.com"] == profile["dns"]["nameserver"]
+
+
 @pytest.mark.parametrize("format", ProfileRenderer.supported_formats)
 def test_complete_profile_has_only_terminal_credentials(config, format):
     device = {

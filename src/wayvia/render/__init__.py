@@ -187,7 +187,7 @@ class ProfileRenderer:
     def __init__(self, config: WayviaConfig):
         self.config = config
 
-    def render(self, device: dict, password: str, format: str) -> str:
+    def render(self, device: dict, password: str, format: str, *, rules_url=None) -> str:
         if format not in self.supported_formats:
             raise WayviaError(
                 "unsupported_format",
@@ -200,7 +200,9 @@ class ProfileRenderer:
             raise WayviaError("invalid_device", "A device identifier is required")
         if device.get("status") in {"revoked", "disabled"}:
             raise WayviaError("device_revoked", "A revoked device cannot receive a profile")
-        rendered = self._sing_box(password) if format == "sing-box" else self._mihomo(password)
+        rendered = (
+            self._sing_box(password) if format == "sing-box" else self._mihomo(password, rules_url)
+        )
         if self.config.provider and self.config.provider.routes:
             routes = self.config.provider.routes
             if format == "mihomo":
@@ -340,7 +342,7 @@ class ProfileRenderer:
             },
         }
 
-    def _mihomo(self, password: str) -> dict:
+    def _mihomo(self, password: str, rules_url=None) -> dict:
         config = self.config
         policy = PolicyCompiler(config).compile()
         host, port = split_endpoint(config.entry.endpoint)
@@ -351,6 +353,25 @@ class ProfileRenderer:
                 resolver = resolver.model_copy(update={"protocol": "tcp"})
             resolvers[tag] = _mihomo_resolver(resolver, "Wayvia" if tag == "proxy" else "DIRECT")
         nameserver_policy = {}
+        providers = {}
+        if rules_url:
+            from wayvia.client.mobile_rules import STOCK_RULES
+
+            for rule in policy["rules"]:
+                name = rule["id"]
+                asset = STOCK_RULES.get(name)
+                if asset and rule.get("digest") == asset[1] and rule["action"] == "direct":
+                    behavior, digest = asset
+                    rule["mrs_behavior"] = behavior
+                    providers[name] = {
+                        "type": "http",
+                        "behavior": behavior,
+                        "format": "mrs",
+                        "url": f"{rules_url}/{digest}.mrs",
+                        "path": f"./ruleset/wayvia-{digest}.mrs",
+                        "proxy": "DIRECT",
+                        "interval": 604800,
+                    }
         # mihomo's domain trie chooses the most specific suffix. Our policy is
         # first-match: a later child of an earlier suffix must therefore be
         # omitted, while an earlier child remains alongside a later parent.
@@ -358,6 +379,11 @@ class ProfileRenderer:
         prior_suffixes = set()
         for rule in policy["rules"]:
             if rule["action"] not in {"direct", "proxy"} or rule["id"] == "default":
+                continue
+            if rule.get("mrs_behavior") == "domain":
+                # Keep earlier campus, pinned and bootstrap DNS exceptions ahead of this set.
+                nameserver_policy["rule-set:" + rule["id"]] = [resolvers[rule["dns"]]]
+                prior_suffixes.update(rule["domains"])
                 continue
             for domain in rule.get("domains", []):
                 labels = domain.split(".")
@@ -375,6 +401,9 @@ class ProfileRenderer:
             if rule["id"] == "default":
                 continue
             outbound = {"direct": "DIRECT", "proxy": "Wayvia"}.get(rule["action"], "REJECT")
+            if "mrs_behavior" in rule:
+                rules.append(f"RULE-SET,{rule['id']},{outbound}")
+                continue
             if rule.get("exact_domains"):
                 for domain in rule["exact_domains"]:
                     rules.append(f"AND,((DOMAIN,{domain}),(DST-PORT,{rule['port']})),{outbound}")
@@ -393,6 +422,7 @@ class ProfileRenderer:
                 rules.append("NETWORK,udp,REJECT")
         rules.append("MATCH,Wayvia")
         return {
+            **({"rule-providers": providers} if providers else {}),
             "mixed-port": 7890,
             "allow-lan": False,
             "mode": "rule",

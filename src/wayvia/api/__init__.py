@@ -175,6 +175,8 @@ def create_app(
         request: Request, token: str, format: str, user_agent: str | None = Header(default=None)
     ):
         kwargs = {}
+        if request.query_params.get("client") == "clashmi":
+            kwargs["compact"] = True
         if log_sink:
             from wayvia.observability.http import identify
 

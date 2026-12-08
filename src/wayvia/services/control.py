@@ -430,7 +430,7 @@ class ControlService:
         with self.db.change_lock():
             return self._sync()
 
-    def export(self, device_id: str, format: str) -> str:
+    def export(self, device_id: str, format: str, *, rules_url=None) -> str:
         from wayvia.render import ProfileRenderer
 
         device = self.device(device_id)
@@ -441,7 +441,7 @@ class ControlService:
                 "SELECT secret_ref FROM devices WHERE id=?", (device_id,)
             ).fetchone()[0]
         return ProfileRenderer(self._published_config()).render(
-            device, self.secrets.read(ref), format
+            device, self.secrets.read(ref), format, rules_url=rules_url
         )
 
     def issue(self, device_id: str, format: str, lifetime: int = 86400 * 30) -> dict:
@@ -509,12 +509,16 @@ class ControlService:
             "client": contract(),
         }
 
-    def fetch_document(self, token, format, *, client_claim=None, identity_sink=None):
+    def fetch_document(
+        self, token, format, *, client_claim=None, identity_sink=None, compact=False
+    ):
         from wayvia.client import headers
+        from wayvia.client.mobile_rules import mobile_rules_url
         from wayvia.client.names import display_name
 
         row = self._subscription(token, format)
-        text = self.export(row["device_id"], format)
+        rules_url = mobile_rules_url(client_claim, compact) if format == "mihomo" else None
+        text = self.export(row["device_id"], format, rules_url=rules_url)
         response_headers = headers(
             self.device(row["device_id"])["name"], format, display_name(self.db, row["id"])
         )

@@ -1,0 +1,235 @@
+{
+  "date_pacific": "2026-11-30",
+  "services": [
+    "wayvia-api",
+    "wayvia-provider-subscriptions"
+  ],
+  "client_runtime": "Mihomo v1.19.32 in a fresh Linux TUN container per profile",
+  "client_request_headers": {
+    "ios": "ClashMi/1.0 platform/ios ClashMeta/1.19.32; mihomo/1.19.32",
+    "android": "ClashMetaForAndroid/2.11 (Linux; Android; HUAWEI)",
+    "desktop": "clash-verge/v2.5.8"
+  },
+  "state": {
+    "device_records": 8,
+    "subscription_records": 10,
+    "active_links_verified": 5,
+    "device_subscription_and_config_digests_match_before_after": true,
+    "dataplane_pids_unchanged": 6
+  },
+  "rules_https": {
+    "0fe9acd1afee0fa6a736c06bcefa7f417f95d464ffcddc28f73f5d2445a4fdd6.mrs": {
+      "bytes": 533085,
+      "sha256": "85bfbb70227d6e494401b1a6b8432983c08d61358f40459def36cab0ea06c399",
+      "http": 200
+    },
+    "f29078aedc38221ecbd5a38983d5ee4c8647204851c69d844a3e64d6af859889.mrs": {
+      "bytes": 34032,
+      "sha256": "9775a85ef707827ba4aa0cf8efecf40f015901e4c011019764e6c34a6354b92b",
+      "http": 200
+    }
+  },
+  "verified_primary_exit_ipv4": "206.119.182.131",
+  "profiles": {
+    "dual/computer-2/desktop": {
+      "http": 200,
+      "bytes": 9234812,
+      "nodes": 77,
+      "inline_rules": 117713,
+      "non_rule_configuration_matches_baseline": true,
+      "title_and_refresh_interval_match_baseline": true,
+      "full_document_matches_baseline": true,
+      "cold_start_loaded": {},
+      "cache_files_matched_sha256": 0,
+      "rule_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5693,
+          5693
+        ]
+      },
+      "global_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          6461,
+          6461
+        ]
+      }
+    },
+    "dual/computer-1/desktop": {
+      "http": 200,
+      "bytes": 9234812,
+      "nodes": 77,
+      "inline_rules": 117713,
+      "non_rule_configuration_matches_baseline": true,
+      "title_and_refresh_interval_match_baseline": true,
+      "full_document_matches_baseline": true,
+      "cold_start_loaded": {},
+      "cache_files_matched_sha256": 0,
+      "rule_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5686,
+          5686
+        ]
+      },
+      "global_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5842,
+          5842
+        ]
+      }
+    },
+    "dual/phone/android": {
+      "http": 200,
+      "bytes": 9234812,
+      "nodes": 77,
+      "inline_rules": 117713,
+      "non_rule_configuration_matches_baseline": true,
+      "title_and_refresh_interval_match_baseline": true,
+      "full_document_matches_baseline": true,
+      "cold_start_loaded": {},
+      "cache_files_matched_sha256": 0,
+      "rule_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5708,
+          5708
+        ]
+      },
+      "global_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5868,
+          5868
+        ]
+      }
+    },
+    "dual/phone/ios": {
+      "http": 200,
+      "bytes": 29685,
+      "nodes": 77,
+      "inline_rules": 19,
+      "non_rule_configuration_matches_baseline": true,
+      "title_and_refresh_interval_match_baseline": true,
+      "full_document_matches_baseline": false,
+      "cold_start_loaded": {
+        "domestic-ip": 7511,
+        "domestic-library-domain": 110185
+      },
+      "cache_files_matched_sha256": 2,
+      "rule_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5589,
+          5589
+        ]
+      },
+      "global_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5843,
+          5843
+        ]
+      }
+    },
+    "multi/computer-1/desktop": {
+      "http": 200,
+      "bytes": 9234845,
+      "nodes": 77,
+      "inline_rules": 117713,
+      "non_rule_configuration_matches_baseline": true,
+      "title_and_refresh_interval_match_baseline": true,
+      "full_document_matches_baseline": true,
+      "cold_start_loaded": {},
+      "cache_files_matched_sha256": 0,
+      "rule_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5640,
+          5640
+        ]
+      },
+      "global_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5633,
+          5633
+        ]
+      }
+    },
+    "multi/phone/android": {
+      "http": 200,
+      "bytes": 9234845,
+      "nodes": 77,
+      "inline_rules": 117713,
+      "non_rule_configuration_matches_baseline": true,
+      "title_and_refresh_interval_match_baseline": true,
+      "full_document_matches_baseline": true,
+      "cold_start_loaded": {},
+      "cache_files_matched_sha256": 0,
+      "rule_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5603,
+          5603
+        ]
+      },
+      "global_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          6326,
+          6326
+        ]
+      }
+    },
+    "multi/phone/ios": {
+      "http": 200,
+      "bytes": 29718,
+      "nodes": 77,
+      "inline_rules": 19,
+      "non_rule_configuration_matches_baseline": true,
+      "title_and_refresh_interval_match_baseline": true,
+      "full_document_matches_baseline": false,
+      "cold_start_loaded": {
+        "domestic-ip": 7511,
+        "domestic-library-domain": 110185
+      },
+      "cache_files_matched_sha256": 2,
+      "rule_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5479,
+          5479
+        ]
+      },
+      "global_mode": {
+        "expected_exit_matched": true,
+        "https": 200,
+        "tun_rx_tx_delta": [
+          5588,
+          5588
+        ]
+      }
+    }
+  },
+  "physical_client_test": {
+    "iPhone": "unverified",
+    "Huawei": "unverified",
+    "desktop": "unverified"
+  }
+}

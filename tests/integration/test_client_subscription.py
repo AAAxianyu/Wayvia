@@ -76,6 +76,37 @@ def test_names_and_choice_persist_across_rotation_and_no_os_branch(control):
     assert "DIRECT" not in second["proxy-groups"][0]["proxies"]
 
 
+def test_clashmi_on_ios_uses_public_rules_with_the_original_token(control, monkeypatch):
+    from wayvia.client.mobile_rules import STOCK_RULES
+
+    monkeypatch.setenv("WAYVIA_MRS_BASE_URL", "https://rules.example/wayvia-rules")
+    device = control.add("phone", "android")  # Existing mobile enrollments also work on iPhone.
+    issued = control.issue(device["id"], "mihomo")
+    client = TestClient(create_app(control, "a" * 48, subscriptions_only=True))
+    ua = {"User-Agent": "ClashMi/1.0 platform/ios ClashMeta/1.19; mihomo/1.19"}
+    resp = client.get(issued["path"], headers=ua)
+    assert resp.status_code == 200
+    compact = yaml.safe_load(resp.text)
+    assert set(compact["rule-providers"]) == set(STOCK_RULES)
+    for name, provider in compact["rule-providers"].items():
+        assert provider["url"] == f"https://rules.example/wayvia-rules/{STOCK_RULES[name][1]}.mrs"
+        assert provider["format"] == "mrs" and provider["proxy"] == "DIRECT"
+    assert len(resp.content) < 60_000
+    assert len(compact["dns"]["nameserver-policy"]) < 100
+    assert compact["rules"][-1] == "MATCH,Wayvia"
+    assert compact["rules"].index("RULE-SET,domestic-ip,DIRECT") < compact["rules"].index(
+        "IP-CIDR6,::/0,REJECT,no-resolve"
+    )
+    assert compact["dns"]["nameserver-policy"]["rule-set:domestic-library-domain"] == [
+        "223.5.5.5:53#DIRECT"
+    ]
+    assert client.get(issued["path"] + "?client=clashmi").text == resp.text
+    full = client.get(issued["path"], headers={"User-Agent": "ClashMi/1.0 platform/android"})
+    assert b"rule-providers:" not in full.content
+    control.revoke_subscription(issued["id"])
+    assert client.get(issued["path"], headers=ua).status_code == 401
+
+
 def test_info_separates_usage_subscription_expiry_and_unknown_entitlement(control):
     device = control.add("my computer", "desktop")
     issued = control.issue(device["id"], "mihomo")

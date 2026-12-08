@@ -1,4 +1,21 @@
 schema_version: 1
+clashmi_ios_2026_11_30:
+  mihomo: "1.19.32 linux arm64"
+  fixture_nodes: 77
+  compact_config_bytes: 21815
+  cold_start_rule_entries: {domain: 110185, ipcidr: 7511}
+  cold_start_peak_rss_kib: 48128
+  cold_linux_tun_peak_rss_kib: 48896
+  warm_start_with_rule_server_offline: passed
+  deployed: true
+  software_tests_passed: 659
+  production_backends: [wayvia-api, wayvia-provider-subscriptions]
+  active_links_verified: 5
+  production_ios_config_bytes: [29685, 29718]
+  unchanged_full_profiles: {android: 2, desktop: 3}
+  production_linux_tun: {profiles: 7, primary_route_https_checks: 14, result: passed}
+  physical_iphone: unverified
+  evidence: docs/validation/clashmi-ios-2026-11-30/README.md
 memory_optimization_2026_11_24:
   branch: codex/domestic-provider
   baseline_commit: b31dbed
