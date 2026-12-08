@@ -19,3 +19,4 @@ build/
 *.log
 private/
 generated/
+.DS_Store
