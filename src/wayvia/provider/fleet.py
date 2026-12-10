@@ -39,7 +39,11 @@ DEFAULTS = {
     "sing_box": "/usr/local/bin/sing-box",
     "service_user": "wayvia-provider",
     "fixed_memory": "208m",
+    "probe_timeout": 20,
+    "probe_attempts": 3,
 }
+PROBE_LIMITS = {"probe_timeout": (1, 300), "probe_attempts": (1, 10)}
+PROBE_RETRY_DELAY = 2
 
 
 class FleetError(Exception):
@@ -93,6 +97,14 @@ class Inventory:
             if not probe.startswith("https://"):
                 raise ValueError("an HTTPS exit probe is required")
             options = {k: v for k, v in raw.items() if k in DEFAULTS}
+            for key, (low, high) in PROBE_LIMITS.items():
+                value = options.get(key, DEFAULTS[key])
+                if (
+                    isinstance(value, bool)
+                    or not isinstance(value, int)
+                    or not low <= value <= high
+                ):
+                    raise ValueError(f"{key} is a whole number from {low} to {high}")
             return cls(
                 image=raw["image"],
                 network=raw["network"]["name"],
@@ -296,13 +308,36 @@ class Fleet:
         raise FleetError(f"{item.id}: official client control socket did not appear")
 
     def observe(self, pid, port):
+        timeout = self.inv.option("probe_timeout")
         result = self.host.run(
             "nsenter", "-t", str(pid), "-n", "curl", "--disable", "-4fsS",
-            "--max-time", "20", "--max-filesize", "128", "--noproxy", "",
+            "--max-time", str(timeout), "--max-filesize", "128", "--noproxy", "",
             "--proxy", f"socks5h://127.0.0.1:{int(port)}", self.inv.probe_url,
-            timeout=25,
+            timeout=timeout + 5,
         )  # fmt: skip
         return str(ipaddress.IPv4Address(result.stdout.strip()))
+
+    def verify_exit(self, item, pid, port):
+        """Return the exit IPv4 seen through this client, or raise FleetError.
+
+        A probe that times out or exits non-zero is retried a fixed number of
+        times: a tight host and official node jitter make single probes flaky.
+        A different exit is final and closes the route at once.
+        """
+        attempts = self.inv.option("probe_attempts")
+        for attempt in range(1, attempts + 1):
+            try:
+                seen = self.observe(pid, port)
+            except (subprocess.SubprocessError, OSError) as error:
+                if attempt == attempts:
+                    raise FleetError(
+                        f"exit probe failed {attempts} times ({describe(error)})"
+                    ) from None
+                self.host.sleep(PROBE_RETRY_DELAY)
+                continue
+            if seen != item.exit:
+                raise FleetError(f"exit {seen} is not the registered {item.exit}")
+            return seen
 
     def pinned(self, state, node):
         OfficialSlot.choices(state)
@@ -354,11 +389,7 @@ class Fleet:
                     state = act("mode", {"mode": "global"})
                     if not self.pinned(state, item.node):
                         raise FleetError(f"{item.id}: official selector did not pin {item.node}")
-                    seen = self.observe(pid, state["mixed_port"])
-                    if seen != item.exit:
-                        raise FleetError(
-                            f"{item.id}: exit {seen} is not the registered {item.exit}"
-                        )
+                    self.verify_exit(item, pid, state["mixed_port"])
                     self.host.run("systemctl", "start", unit)
                     self.out(f"{item.id} ready via {item.exit}")
                 except (
@@ -407,10 +438,7 @@ class Fleet:
                     raise FleetError(f"{unit} inactive")
                 note = ""
                 if probe:
-                    seen = self.observe(pid, state["mixed_port"])
-                    if seen != item.exit:
-                        raise FleetError(f"exit {seen} is not the registered {item.exit}")
-                    note = f" via {seen}"
+                    note = f" via {self.verify_exit(item, pid, state['mixed_port'])}"
                 self.out(f"{item.id}: ready{note}")
                 states[item.id] = "ready"
             except (FleetError, OSError, ValueError, KeyError, subprocess.SubprocessError) as e:

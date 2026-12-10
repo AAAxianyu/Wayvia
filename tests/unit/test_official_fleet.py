@@ -56,6 +56,7 @@ class FakeHost:
         self.clients = {}
         self.exits = {}
         self.fail = {}
+        self.sleeps = []
 
     # Docker / systemd -------------------------------------------------------
     def run(self, *args, check=True, **kwargs):
@@ -78,7 +79,12 @@ class FakeHost:
         elif args[:2] == ("systemctl", "stop"):
             self.active.discard(args[-1])
         elif args[0] == "nsenter":
+            # One answer, or a list consumed one probe at a time; an exception is raised.
             out = self.exits[args[2]]
+            if isinstance(out, list):
+                out = out.pop(0)
+            if isinstance(out, Exception):
+                raise out
         key = next((k for k in self.fail if k == args[: len(k)]), None)
         if key:
             code = 1
@@ -112,7 +118,7 @@ class FakeHost:
         Path(path).write_text(text)
 
     def sleep(self, seconds):
-        pass
+        self.sleeps.append(seconds)
 
     # Official clients -------------------------------------------------------
     def pid_of(self, control):
@@ -156,6 +162,14 @@ def setup(tmp_path):
     return inv, host, lines, Fleet(inv, host, lines.append)
 
 
+def probes(host, item):
+    return [c for c in host.calls if c[0] == "nsenter" and c[2] == str(pid(item.container))]
+
+
+def timeout():
+    return subprocess.TimeoutExpired(["nsenter"], 25)
+
+
 def test_inventory_rejects_addresses_outside_the_network(tmp_path):
     raw = raw_inventory(tmp_path)
     raw["fixed"][0]["ip"] = "172.17.0.2"
@@ -165,6 +179,26 @@ def test_inventory_rejects_addresses_outside_the_network(tmp_path):
     raw["probe_url"] = "http://api.ipify.org"
     with pytest.raises(FleetError, match="HTTPS"):
         Inventory.load(raw)
+
+
+def test_inventory_checks_the_probe_options(tmp_path):
+    for key, bad in [
+        ("probe_timeout", 0),
+        ("probe_timeout", 301),
+        ("probe_timeout", "20"),
+        ("probe_timeout", True),
+        ("probe_attempts", 0),
+        ("probe_attempts", 11),
+        ("probe_attempts", 2.5),
+    ]:
+        raw = raw_inventory(tmp_path)
+        raw[key] = bad
+        with pytest.raises(FleetError, match=key):
+            Inventory.load(raw)
+    raw = raw_inventory(tmp_path)
+    del raw["probe_timeout"], raw["probe_attempts"]
+    inv = Inventory.load(raw)
+    assert (inv.option("probe_timeout"), inv.option("probe_attempts")) == (20, 3)
 
 
 def test_boot_starts_everything_without_logging_in(setup, tmp_path):
@@ -267,6 +301,99 @@ def test_signin_closes_a_fixed_route_whose_exit_moved(setup):
     assert "wayvia-official-upstream@jp.service" not in host.active
     assert "wayvia-official-upstream@sg.service" in host.active
     assert ("systemctl", "restart", "wayvia-route-pool") not in host.calls
+
+
+def test_signin_retries_a_probe_that_timed_out(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    jp, sg = inv.fixed
+    host.exits[str(pid(jp.container))] = [timeout(), jp.exit + "\n"]
+    host.exits[str(pid(sg.container))] = sg.exit
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 0
+    assert len(probes(host, jp)) == 2 and len(probes(host, sg)) == 1
+    assert host.sleeps == [2]
+    assert "--max-time" in probes(host, jp)[0]
+    assert probes(host, jp)[0][probes(host, jp)[0].index("--max-time") + 1] == "20"
+    assert "wayvia-official-upstream@jp.service" in host.active
+    assert "jp ready via 203.0.113.10" in lines
+
+
+def test_signin_closes_a_fixed_route_when_every_probe_fails(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    jp, sg = inv.fixed
+    host.exits[str(pid(jp.container))] = [timeout(), timeout(), timeout(), jp.exit]
+    host.exits[str(pid(sg.container))] = sg.exit
+    host.fail[("nsenter", "-t", str(pid(sg.container)))] = True
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 1
+    assert len(probes(host, jp)) == 3 and len(probes(host, sg)) == 3
+    assert host.sleeps == [2, 2, 2, 2]
+    assert host.active == set()
+    assert any(line.startswith("error jp: exit probe failed 3 times") for line in lines)
+    assert any(line.startswith("error sg: exit probe failed 3 times") for line in lines)
+    assert ("systemctl", "restart", "wayvia-route-pool") not in host.calls
+
+
+def test_a_different_exit_is_never_retried(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    jp, sg = inv.fixed
+    host.exits[str(pid(jp.container))] = ["198.51.100.1", jp.exit]
+    host.exits[str(pid(sg.container))] = sg.exit
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 1
+    assert len(probes(host, jp)) == 1 and host.sleeps == []
+    assert "wayvia-official-upstream@jp.service" not in host.active
+    assert "error jp: exit 198.51.100.1 is not the registered 203.0.113.10" in lines
+
+
+def test_status_probe_shares_the_retry_and_fails_closed_on_a_moved_exit(setup):
+    inv, host, lines, fleet = setup
+    fleet.boot()
+    jp, sg = inv.fixed
+    host.exits[str(pid(jp.container))] = jp.exit
+    host.exits[str(pid(sg.container))] = sg.exit
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 0
+    host.calls.clear()
+    host.exits[str(pid(jp.container))] = [timeout(), jp.exit]
+    host.exits[str(pid(sg.container))] = ["198.51.100.1", sg.exit]
+    lines.clear()
+    assert fleet.status(probe=True) == 1
+    assert len(probes(host, jp)) == 2 and len(probes(host, sg)) == 1
+    assert host.sleeps == [2]
+    assert lines[:2] == [
+        "jp: ready via 203.0.113.10",
+        "sg: broken (exit 198.51.100.1 is not the registered 203.0.113.11)",
+    ]
+    # status stays read-only: the moved exit is reported, the unit is left alone.
+    assert not [c for c in host.calls if c[:2] == ("systemctl", "stop")]
+    assert "wayvia-official-upstream@sg.service" in host.active
+
+
+def test_probe_options_from_the_inventory_drive_curl_and_the_retry_count(tmp_path):
+    raw = raw_inventory(tmp_path)
+    raw.update(probe_timeout=7, probe_attempts=2)
+    inv = Inventory.load(raw)
+    secrets = tmp_path / "secrets"
+    secrets.mkdir()
+    for item in inv.fixed:
+        inbound = {"type": "shadowsocks", "listen": item.ip, "listen_port": 28842}
+        (secrets / f"adapter-{item.id}.json").write_text(json.dumps({"inbounds": [inbound]}))
+    host, lines = FakeHost(tmp_path), []
+    fleet = Fleet(inv, host, lines.append)
+    fleet.boot()
+    jp, sg = inv.fixed
+    host.exits[str(pid(jp.container))] = [timeout(), timeout(), jp.exit]
+    host.exits[str(pid(sg.container))] = sg.exit
+    answers = iter(["a@example.org", "pw"])
+    assert fleet.signin(prompt=lambda _: next(answers)) == 1
+    assert len(probes(host, jp)) == 2
+    call = probes(host, jp)[0]
+    assert call[call.index("--max-time") + 1] == "7"
+    assert any(line.startswith("error jp: exit probe failed 2 times") for line in lines)
 
 
 def test_status_reports_signin_needed_without_side_effects(setup):

@@ -7,5 +7,7 @@
   ],
   "slots": [1, 2],
   "probe_url": "https://api.ipify.org",
+  "probe_timeout": 20,
+  "probe_attempts": 3,
   "bindings": ["local-lines", "local-catalog-v1"]
 }
