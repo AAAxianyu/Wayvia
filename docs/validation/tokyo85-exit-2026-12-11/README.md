@@ -14,6 +14,20 @@
 | 仓库验证 | `make check` 通过，766 项测试通过，3 条警告。`make demo`、`make test-configs`（11 份真实配置）、`make test-lab` 均通过，隔离实验在一次性 Linux 环境执行。 |
 | 服务 | `wayvia-recover`、`wayvia-agent`、`wayvia-api`、`wayvia-monitor.timer`、`wayvia-certificate-renew.timer` 已启用并运行。部署后内存占用 634 MiB / 3914 MiB，磁盘 3.4 G / 50 G。 |
 
+## 2026-12-11 06:20 UTC 阿里云入口升级并写入三个承载方案
+
+用户要求把三台东京主机都放进阿里云入口对接的日本服务器列表，命名为 wayvia 主线路日本01/02/03。入口此前运行不含 ADR 017 的 0.1.0，因此先按[保留数据的滚动升级工具](../../operations.md)升级，再改配置。
+
+| 步骤 | 结果 |
+| --- | --- |
+| 准备 | 入口 `/opt/wayvia/repository` 检出 `2abff2f`（干净）。上传与 85 同一个 wheel（sha256 `adbe16e5…`），组件沿用 10-20 部署时校验过的锁定归档。85 的入口侧材料以 `-85` 后缀安装：`vpn-ca-85`、`vpn-client-85`、`vpn-tls-crypt-85` 放入 `/etc/wayvia/secrets/`，`carrier-credential-85`（40 字节）导入控制面密钥库。 |
+| 预检 | `deploy/upgrade.py --role ingress` 在受限 systemd 临时作业（MemoryHigh 640M、MemoryMax 768M、CPUQuota 100%、RuntimeMaxSec 600）中返回 `prepared`。 |
+| 升级 | `--apply` 06:20:13–06:21:16 UTC，`deployed`，schema 4，原数据保留，备份 `/var/backups/wayvia/upgrade-2abff2f14421-ingress`，内存峰值 632 MiB。升级后 `wayvia carrier` 子命令可用，入口 ACTIVE（原代次），5 条设备记录不变。 |
+| 配置 | 在原生产配置末尾追加 `carrier_profiles` 与 `carrier_profile: japan-02`，规则段逐字节不变。方案：`japan-01` = `NEW_EXIT_HOST`（Hysteria2，`-85` 材料），`japan-02` = `EXIT_HOST`（Hysteria2，即原 `carrier`/`vpn`，继续生效），`japan-03` = `OLD_EXIT_HOST`（Trojan TCP，沿用 206 时期的引用名）。三个方案都不带入口侧 `shaping`，与原配置一致。本地与入口 `validate` 均 valid，`carrier list` 显示三项且 japan-02 为 active。原配置另存为 `config-pre-profiles-20261211.yaml`。 |
+| 事务 | `plan --role ingress --baseline auto` 生成 14 项动作的新 revision `887b118992c5…`；apply 06:22:09，confirm 06:22:35，ACTIVE。七项证据健康：认证入口业务路径、VPN 服务端身份、认证 VPN 会话、出口地址、DNS、IPv6 防护、物理回程。流量路径未变，仍经 166。 |
+
+切换到 01（85）或 03（206）的方式：`wayvia-system carrier use japan-01` 重写配置后，再 `plan`、`apply`、`confirm`。切到 85 之前仍应先补测晚高峰 UDP 丢包；切到 206 受其 2 Mbit 额度限制。
+
 ## 发现
 
 - `wayvia secret import` 原样读取文件。承载凭据文件末尾带换行时，服务端密码变为 41 字节；客户端用同一文件会被 sing-box 拒绝（`http3: invalid http header field value for key "Hysteria-Auth"`），表现为握手超时或认证失败。已改为无换行的 40 字节并重做 import、render、plan、apply、confirm。密钥库只允许一次写入，替换需由 root 删除旧文件后重新导入。`docs/operations.md` 已补充说明。
@@ -22,8 +36,7 @@
 ## 范围与未覆盖
 
 - 这是软件与隔离路径验收，不是生产验收。真实 `ENTRY_HOST → NEW_EXIT_HOST` 的承载未走通：只有此前的只读测量（白天 ICMP 约 50 ms、约 10% 丢包，TCP 下行 75–88 Mbps，上行受丢包压至约 0.4 Mbps）。切主线路前应在晚高峰复测 UDP 丢包。
-- 阿里云入口当前运行的 0.1.0 不含 ADR 017 的 `carrier_profiles`。要让三个日本出口成为同一份配置里的三个承载方案，需先升级入口运行时，或沿用 166 切换时的并列配置方式手动切换。两者都未执行。
-- 入口侧材料（VPN CA、客户端证书/私钥、tls-crypt、承载凭据）已以 `-85` 后缀留在管理员私有交接目录，未安装到任何生产主机。
+- 入口已升级并持有三个承载方案（见上节），但 85 与 206 两个方案只做了配置校验，没有实际切换过去；真实 `ENTRY_HOST → NEW_EXIT_HOST` 的承载仍未走通。
 - 主机仍允许 SSH 密码登录且正在被扫描，建议只保留公钥登录；本次未改。
 
 [服务端验收快照（已脱敏）](acceptance.json)

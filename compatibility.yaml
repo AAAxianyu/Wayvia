@@ -18,9 +18,11 @@ tokyo_85_exit_2026_12_11:
   software_gates: {check: passed_766_tests_3_warnings, demo: passed, test_configs: passed_11_artifacts, test_lab: passed}
   acceptance: {transaction: ACTIVE, evidence_layers_healthy: 7, client: disposable_netns_on_exit_host, external_udp_from_dev_network: blocked_zero_packets, https_echo_verified: 3, geo_judged: JP}
   findings: [carrier_credential_file_must_not_end_with_newline, installer_resource_conflict_when_staging_under_opt_wayvia]
+  ingress_upgrade: {tool: deploy/upgrade.py, commit: 2abff2f1442110be7f0dd1d094f81b7ecaced68c, window_utc: "2026-12-11T06:20:13Z/2026-12-11T06:21:16Z", status: deployed, storage_schema: 4, data_preserved: true, memory_peak_mib: 632}
+  ingress_carrier_profiles: {japan-01: NEW_EXIT_HOST_hysteria2, japan-02: EXIT_HOST_hysteria2_active, japan-03: OLD_EXIT_HOST_trojan, labels: "wayvia 主线路日本01/02/03", revision_confirmed: 887b118992c5, evidence_layers_healthy: 7}
   production_ingress_switched: false
   ingress_to_exit_carrier_path_verified: false
-  ingress_runtime_supports_carrier_profiles: false
+  ingress_runtime_supports_carrier_profiles: true
   evidence: docs/validation/tokyo85-exit-2026-12-11/acceptance.json
 carrier_profiles_and_alert_email_2026_12_07:
   status: repository_implemented_software_gates_passed_production_pending
