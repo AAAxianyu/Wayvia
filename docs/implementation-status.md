@@ -1,5 +1,9 @@
 # Wayvia 实现与验收状态
 
+## 2026-12-11 第三个东京出口 85 已独立部署（生产入口未切换）
+
+新东京实例 `NEW_EXIT_HOST` 以 166 的配置为底部署 exit 角色，Hysteria2 承载、LE 短期 IP 证书与自动续期、七项探针 ACTIVE。开发机网络不放行 UDP，改在主机内一次性网络命名空间用新签一天期客户端证书走完承载→OpenVPN→NAT，三轮回显均返回新出口并判定 JP。发现承载凭据文件带换行会使 Hysteria2 认证失败，已更正并写入运维文档。阿里云入口仍是 0.1.0 且无 `carrier_profiles`，三出口同配置切换待升级入口或沿用并列配置；真实入口→85 承载与晚高峰 UDP 丢包未测。[部署与实测记录](validation/tokyo85-exit-2026-12-11/README.md)
+
 ## 2026-12-07 承载方案由配置选择，告警新增三类原因与邮件投递（仓库已实现，生产未部署）
 
 同一份配置里可以列出多个具名承载方案并指明生效的那个，`wayvia carrier list` / `carrier use` 读取与切换，切换仍走 plan、apply、confirm，不做自动切换。Hysteria2 新增定速（Brutal）模式，上下行速率成对声明；TCP 承载的入口侧 BBR 从外挂单元改为网络事务动作 `wayvia_carrier_route`，由 agent 从密封 manifest 自行重新推导，应用和回滚都有主人。过渡用的 `deploy/hysteria2/` 已删除。告警新增主机内存压力、官方线路需要登录、订阅即将到期三组原因（阈值默认关闭，不配即不判断），`fleet status --write-status` 写出 0600 的线路状态文件供告警器只读，并新增 `smtp` 投递渠道（465/587 加密发信，账号与授权码在 0600 私有文件里）。756 项软件测试、演示、11 项配置检查和完整隔离实验均通过；定速模式未在 166 线路上对比，按路由 BBR 未在真实内核上执行，邮件未向任何真实地址发送。[实现与门禁记录](validation/carrier-profiles-2026-12-07/README.md) · [ADR 017](adr/017-carrier-profiles-and-paced-carrier.md) · [ADR 018](adr/018-alert-causes-and-email-delivery.md)

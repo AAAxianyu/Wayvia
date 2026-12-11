@@ -1,4 +1,27 @@
 schema_version: 1
+tokyo_85_exit_2026_12_11:
+  role: exit
+  production_scope: independent_third_exit_deployed_and_confirmed_ingress_unchanged
+  architecture: amd64
+  ubuntu: "24.04.4"
+  kernel: "6.8.0-136-generic"
+  wayvia: "0.1.0"
+  installed_wheel_sha256: adbe16e5e4793ff267bdbd011d9b8af9dc45fee3882e549c940f1fc2cb502a73
+  openvpn: "2.6.19-0ubuntu0.24.04.5"
+  sing_box: "1.14.3"
+  nftables: "1.0.9-1ubuntu0.2"
+  ufw: "0.36.2-6"
+  certbot: "5.8.0"
+  uv: "0.9.7"
+  carrier: {protocol: hysteria2, tls: letsencrypt_shortlived_ip_certificate, renew_timer_hours: 4}
+  config_basis: copy_of_166_production_config_with_endpoint_server_name_expected_exit_ip_and_tls_crypt_changed
+  software_gates: {check: passed_766_tests_3_warnings, demo: passed, test_configs: passed_11_artifacts, test_lab: passed}
+  acceptance: {transaction: ACTIVE, evidence_layers_healthy: 7, client: disposable_netns_on_exit_host, external_udp_from_dev_network: blocked_zero_packets, https_echo_verified: 3, geo_judged: JP}
+  findings: [carrier_credential_file_must_not_end_with_newline, installer_resource_conflict_when_staging_under_opt_wayvia]
+  production_ingress_switched: false
+  ingress_to_exit_carrier_path_verified: false
+  ingress_runtime_supports_carrier_profiles: false
+  evidence: docs/validation/tokyo85-exit-2026-12-11/acceptance.json
 carrier_profiles_and_alert_email_2026_12_07:
   status: repository_implemented_software_gates_passed_production_pending
   branch: main

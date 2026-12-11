@@ -105,7 +105,7 @@ wayvia-system status --json
 wayvia-system doctor
 ```
 
-`incoming/carrier-password` 由管理员预先放入本机控制目录，目录 0700、文件 0600 且归 `wayvia` 所有。两台服务器分别执行自己的角色命令，服务器 TLS/VPN 私钥仍位于 root 管理的 `/etc/wayvia/secrets/`。
+`incoming/carrier-password` 由管理员预先放入本机控制目录，目录 0700、文件 0600 且归 `wayvia` 所有。文件内容原样入库，末尾不能有换行：Hysteria2 把该凭据放进 HTTP/3 头，带换行的值会被客户端拒绝；密钥库只允许一次写入，替换需由 root 删除旧文件后重新导入。两台服务器分别执行自己的角色命令，服务器 TLS/VPN 私钥仍位于 root 管理的 `/etc/wayvia/secrets/`。
 
 渲染只生成文件，不更改网络。生成物和计划包含服务器秘密，必须放在受限、已忽略的目录，不能提交到 Git。部署配置、组件路径和独立管理账号只用于专属 Wayvia 实例，不能操作已有 v2rayA 实例。域名 carrier 节点通过配置的 UDP/TCP bootstrap DNS 解析为数字地址后导入，TLS 仍校验原 SNI；当前该适配器不支持 HTTPS/TLS bootstrap，配置在执行前会明确拒绝。
 
