@@ -7,6 +7,8 @@ name = "wayvia"
 version = "0.1.0"
 description = "Wayvia control plane for split routing and VPN-over-proxy gateways"
 requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
   "pydantic==2.12.3",
   "PyYAML==6.0.3",
