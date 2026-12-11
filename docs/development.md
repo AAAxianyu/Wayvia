@@ -471,4 +471,6 @@ docs/implementation-status.md 必须维护：
 
 开发分支使用 codex/ 前缀。提交只包含项目相关文件，不覆盖他人的未提交改动。远端推送及 PR 按当前任务已有授权执行。
 
+仓库在 GitHub 公开。真实主机地址、上游商品牌与二进制名、设备持有人别名、同机业务名、开发机路径、服务器备份目录一律用占位符：`ENTRY_HOST`、`EXIT_HOST`、`OLD_EXIT_HOST`、`NODE_IP_nn`、`HOP_IP_nn`、`PROVIDER_IMAGE:PROVIDER_TAG`、`PROVIDER_BRAND`、`上游商`、`U1`/`U2`、`cohost-a`/`cohost-b`、`<repo>`/`<home>`、`/root/<backup>`。占位符到真实值的映射只存在管理员本机的 `private/hosts.yaml`（gitignore）。`tests/unit/test_public_tree_is_redacted.py` 检查跟踪文件里没有公网主机地址、家目录路径和服务器备份路径；本机若有 `private/redaction-denylist.txt`，还会按字面量检查。2026-12-10 做过一次前向脱敏，git 历史没有重写。
+
 配套指令见 [Wayvia 开发 Goal 指令](development-goal.md)。

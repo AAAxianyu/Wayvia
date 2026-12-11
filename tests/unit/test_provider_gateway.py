@@ -109,7 +109,7 @@ def test_multi_route_client_and_gateway_use_matching_private_credentials(config)
     data = config.model_dump()
     route = {
         "id": "tokyo",
-        "label": "一云梯东京",
+        "label": "上游商东京",
         "node": "Private Tokyo",
         "expected_exit_ip": "192.0.2.42",
     }
@@ -125,7 +125,7 @@ def test_multi_route_client_and_gateway_use_matching_private_credentials(config)
     ]
     names = [n["name"] for n in profile["proxies"]]
     assert (
-        names == profile["proxy-groups"][0]["proxies"] == ["Wayvia · 主线路", "Wayvia · 一云梯东京"]
+        names == profile["proxy-groups"][0]["proxies"] == ["Wayvia · 主线路", "Wayvia · 上游商东京"]
     )
     assert inspect(profile, profile)["status"] == "compatible"
     server = core_config(

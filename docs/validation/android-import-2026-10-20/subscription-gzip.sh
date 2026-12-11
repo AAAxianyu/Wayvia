@@ -3,7 +3,7 @@ umask 077
 python3.12 - <<'REMOTE'
 from pathlib import Path
 import os,subprocess,json
-p=Path('/etc/nginx/conf.d/wayvia-https.conf');original=p.read_text();backup=Path('/root/wayvia-deploy-20261020/wayvia-https.pre-gzip.conf')
+p=Path('/etc/nginx/conf.d/wayvia-https.conf');original=p.read_text();backup=Path('/root/<backup>/wayvia-https.pre-gzip.conf')
 if not backup.exists():backup.write_text(original);backup.chmod(0o600)
 if 'gzip_types application/yaml application/json;' not in original:
  anchor='        proxy_buffering off;'
@@ -14,6 +14,6 @@ if 'gzip_types application/yaml application/json;' not in original:
  if check.returncode:
   p.write_text(original);p.chmod(0o644);raise RuntimeError(check.stderr)
  subprocess.run(['systemctl','reload','nginx'],check=True)
-subprocess.run(['sha256sum','--check','/root/wayvia-deploy-20261020/nginx-pre-wayvia.sha256'],check=True)
+subprocess.run(['sha256sum','--check','/root/<backup>/nginx-pre-wayvia.sha256'],check=True)
 print(json.dumps({'subscription_gzip_enabled':True,'scope':'Wayvia subscriptions location only','nginx_reload':'success','existing_vhosts':'hashes_unchanged'}))
 REMOTE

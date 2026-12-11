@@ -150,5 +150,5 @@ Dockerfile.systemd:3
    5 |     ENV PYTHONPATH=/workspace/src
 --------------------
 ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update && apt-get install -y --no-install-recommends systemd=255.4-1ubuntu8.17 systemd-sysv=255.4-1ubuntu8.17 && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
-RECOVERY LAB FAILED: Command '['docker', 'build', '-t', 'wayvia-merge-systemd:20261015', '-f', '/Users/dev2/.codex/worktrees/qokik-main-integration/Wayvia/deploy/lab/Dockerfile.systemd', '/Users/dev2/.codex/worktrees/qokik-main-integration/Wayvia']' returned non-zero exit status 1.
+RECOVERY LAB FAILED: Command '['docker', 'build', '-t', 'wayvia-merge-systemd:20261015', '-f', '<repo>/deploy/lab/Dockerfile.systemd', '<repo>']' returned non-zero exit status 1.
 make: *** [test-lab] Error 4

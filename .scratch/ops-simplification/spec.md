@@ -11,6 +11,7 @@ Branch: main
 
 - 内存问题靠减少 Wayvia 自身占用解决。不调优先级抢占同机业务，不升级服务器，不加 swap。
 - 以收束为主线，不再新增独立程序。第一版里的 `ops status` 远程汇总工具、内存保护 slice 已删除。
+- 2026-12-10 补充：给 Wayvia 自己的单元设 `MemoryHigh`/`MemoryMax` 和正的 `OOMScoreAdjust` 是自限，不是抢占，允许做；目的是 OOM 时先死的是 Wayvia 而不是同机业务。
 - 承载层的 Hysteria2 改造已经完成并在生产运行，第一版把它写成"待决定"是错的，见 1.1。
 
 产品范围以[私人使用产品范围](../product-scope/spec.md)为准，不引入面板式后台、计费或自助注册。
@@ -22,7 +23,7 @@ Branch: main
 第一版只看了本工作区的 `codex/domestic-provider` 分支。实际情况：
 
 - 分支 `166`（工作区 `Wayvia-166`，已推送）在本分支之上多 6 个提交，包含 ADR 015（共享带宽出口 166）和 ADR 016（Hysteria2 承载）。
-- 生产已于 2026-12-02 切换：日本出口为东京 `165.154.231.166`，承载为 Hysteria2 可靠流加 OpenVPN TCP，阿里云侧由 sing-box 直接运行承载，v2rayA 已不在路径上。数据报模式保留在代码里但未采用。
+- 生产已于 2026-12-02 切换：日本出口为东京 `EXIT_HOST`，承载为 Hysteria2 可靠流加 OpenVPN TCP，阿里云侧由 sing-box 直接运行承载，v2rayA 已不在路径上。数据报模式保留在代码里但未采用。
 - 12-07 只读核查确认：阿里云上 `wayvia-carrier` 运行的是 `sing-box run -c /etc/wayvia/carrier.json`，外挂的 `wayvia-hy2-shim` 和 `wayvia-carrier-bbr-route` 已停用。
 
 所以承载层没有待办。[udp-carrier 调研](../udp-carrier/research.md)第 6 节的决定已被 ADR 016 取代，建议在该文件加一行指向 ADR 016。
@@ -48,11 +49,11 @@ Branch: main
 | 官方客户端 | 4 个容器内进程：38、37、37、31 | 143 | 143 |
 | 容器运行时 | dockerd 46、containerd 28 | 74 | 74 |
 | **Wayvia 合计** | | | **约 708** |
-| 同机其他业务 | zhunsheng 100、jobhunt 22 | 122 | |
+| 同机其他业务 | cohost-a 100、jobhunt 22 | 122 | |
 
 两点说明：
 
-- Docker 上现在只有 Wayvia 的 4 个容器在运行，miaoban 和 sub2api 的容器都已停止数周。所以 dockerd 和 containerd 的 74 MiB 目前实际只为 Wayvia 服务。
+- Docker 上现在只有 Wayvia 的 4 个容器在运行，cohost-b 和 sub2api 的容器都已停止数周。所以 dockerd 和 containerd 的 74 MiB 目前实际只为 Wayvia 服务。
 - Wayvia 占了可见内存的四成多。其中 Python 控制面 381 MiB 最大，7 个进程各自加载一遍解释器和依赖。
 
 ### 1.3 分散在哪里
@@ -64,7 +65,7 @@ Branch: main
 | 进程 | 入口主机上 7 个 Python 进程、6 个 sing-box、1 个 mihomo、OpenVPN |
 | 容器 | 4 个官方客户端容器，分两种管法：固定的 `trial-a/b` 用手工脚本，按需的 `slot-1/2` 用 `official-slot.sh` 和线路池。另有 3 个已退出的 slot 容器 |
 | systemd 单元 | 入口主机上 37 个 `wayvia*` 单元文件，含已停用的外挂单元 |
-| 脚本 | 服务器上有仓库外脚本：`/opt/wayvia-provider/releases/yyt-*.py`、`/root/wayvia-full-catalog-20261124/` 下的 `reattach.py`、`signin-fixed.py`、`recovery-overlay.py` |
+| 脚本 | 服务器上有仓库外脚本：`/opt/wayvia-provider/releases/yyt-*.py`、`/root/<backup>/` 下的 `reattach.py`、`signin-fixed.py`、`recovery-overlay.py` |
 | 订阅服务 | 两个订阅 API 进程，分别监听 8787 和 8788 |
 
 ## 2 目标形态
@@ -186,7 +187,7 @@ wayvia-control    非特权，一个 Python 进程：订阅 API、统计、上�
 
 - 4 个实例用同一份规格、同一个命名规则，全部由 `fleet` 管理。清单里只区分"固定节点"和"可切换"。删除 3 个已退出的 slot 容器和 `official-slot.sh`、`yyt-*` 脚本。
 - **实验**：官方客户端是一个根文件系统压缩包里的单个程序。尝试用 systemd 单元直接运行它（独立根目录、独立网络命名空间、只读、去除全部能力、内存上限），不经过 Docker。成立的话：
-  - dockerd 和 containerd 可以不再为 Wayvia 常驻。是否停用 Docker 服务本身由用户决定，因为主机上还留有 miaoban 和 sub2api 的已停止容器。
+  - dockerd 和 containerd 可以不再为 Wayvia 常驻。是否停用 Docker 服务本身由用户决定，因为主机上还留有 cohost-b 和 sub2api 的已停止容器。
   - 网络命名空间由 Wayvia 自己创建和命名，路径固定，不再需要每次开机去读 Docker 的路径。
 - 实验内容：该程序在非 Docker 环境能否启动、登录、建立线路；隔离强度是否不低于现在的容器参数；内存是否相当。实验只在一次性虚拟机或容器里做。
 

@@ -4,7 +4,7 @@
   "paths": {
     "peer": [
       {
-        "dst": "8.136.0.78",
+        "dst": "ENTRY_HOST",
         "gateway": "10.1.251.1",
         "dev": "ens17",
         "prefsrc": "10.1.251.2",

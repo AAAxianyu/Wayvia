@@ -134,7 +134,7 @@
     "phone": {
       "download_status": 200,
       "info_status": 200,
-      "title": "LTY",
+      "title": "U1",
       "tls_verified": true,
       "bytes": 9207741,
       "sha256": "0fc4e8e1efaf30790bc9ae97bdb396db8fb10e950e62e87d450145c7de2b8e8e",
@@ -144,7 +144,7 @@
     "desktop": {
       "download_status": 200,
       "info_status": 200,
-      "title": "Wayvia \u00b7 JXY",
+      "title": "Wayvia \u00b7 U2",
       "tls_verified": true,
       "bytes": 9207741,
       "sha256": "624a8e2b427603c87eab638d74017f18292658e2ecba955d09f0748d35288074",

@@ -26,31 +26,31 @@
 
 同一 117709 项规则的隔离测量中，订阅路径峰值 RSS 从 240.9 降到 104.3 MiB，统计循环 PSS 从 78.3 降到 36.3 MiB。生产在同样下载五份原订阅后，MemAvailable 从 371.5 升到 550.2 MiB，API、单机订阅、统计三进程合计 PSS 从 404.4 降到 232.9 MiB。线上值是采样，不代表长期容量上限。
 
-两套库全部 9 条订阅及设备、密钥、发布配置摘要保留；五份原订阅解析内容完全一致，仍有 77 条线路。云外真实 Linux TUN 全局复测主线、一云梯日本、新加坡、香港、美国和土耳其六条，出口均匹配。657 项软件测试、演示、11 项真实配置和完整隔离网络实验通过。未重测实体 Windows/手机全部线路，未扩大两个按需槽位。[优化、部署和验收记录](validation/memory-optimization-2026-11-24/README.md)
+两套库全部 9 条订阅及设备、密钥、发布配置摘要保留；五份原订阅解析内容完全一致，仍有 77 条线路。云外真实 Linux TUN 全局复测主线、上游商日本、新加坡、香港、美国和土耳其六条，出口均匹配。657 项软件测试、演示、11 项真实配置和完整隔离网络实验通过。未重测实体 Windows/手机全部线路，未扩大两个按需槽位。[优化、部署和验收记录](validation/memory-optimization-2026-11-24/README.md)
 
-## 2026-11-23 一云梯全目录
+## 2026-11-23 上游商全目录
 
 入口失联的后续排查取得了 journald 内存压力日志，以及阿里云系统盘吞吐和 IOPS 达到规格上限的报警。主要判断为内存与磁盘资源压力导致严重卡顿，触发进程和是否执行过 OOM 杀进程仍未确定。[故障时序与证据](validation/official-catalog-2026-11-23/incident.md)
 
 内存归因进一步确认 Wayvia 各服务合计约 677 MiB PSS、四个官方客户端约 143 MiB，kdump 另预留 256 MiB。多个 Python 服务各自加载相同的 117709 项规则；隔离订阅生成测得约 231 MiB RSS 峰值，详细数值及测量范围见[内存核查](validation/official-catalog-2026-11-23/incident.md#后续内存归因)。
 
-五个已有 Mihomo 链接原址返回 77 条线路。杭州入口重启后已恢复 Wayvia 和一云梯，两个固定商用出口和两个按需槽位运行正常。此前在云外 TUN 全局模式下验证 54 条，本次用原订阅在云外 Linux 客户端和 LTY 的 Windows 电脑上分别补测 23 条，两端的公网 IPv4 均与所选节点的登记出口一致。原手机订阅另行复测三条固定线路通过。LTY 电脑已切回新加坡 01，TUN 和全局模式保持开启。[上线记录](validation/official-catalog-2026-11-23/README.md) · [重启后逐线结果](validation/official-catalog-2026-11-23/reboot-tun.json)
+五个已有 Mihomo 链接原址返回 77 条线路。杭州入口重启后已恢复 Wayvia 和上游商，两个固定商用出口和两个按需槽位运行正常。此前在云外 TUN 全局模式下验证 54 条，本次用原订阅在云外 Linux 客户端和 U1 的 Windows 电脑上分别补测 23 条，两端的公网 IPv4 均与所选节点的登记出口一致。原手机订阅另行复测三条固定线路通过。U1 电脑已切回新加坡 01，TUN 和全局模式保持开启。[上线记录](validation/official-catalog-2026-11-23/README.md) · [重启后逐线结果](validation/official-catalog-2026-11-23/reboot-tun.json)
 
-## 2026-11-23 LTY 电脑全局模式实测
+## 2026-11-23 U1 电脑全局模式实测
 
-五个多线路订阅均已绑定 GLOBAL 到 Wayvia。LTY 的运行模式已从规则改为全局，重载后保留 TUN 和新加坡节点。Windows Chrome 中的国内外 IPv4 回显及官方一云梯直接测试都返回 103.54.154.11，Google 页面之间仍可出现地区差异。AI Studio 的欢迎页及登录入口已验证。[Windows 实测和验收范围](validation/windows-global-2026-11-23/README.md)
+五个多线路订阅均已绑定 GLOBAL 到 Wayvia。U1 的运行模式已从规则改为全局，重载后保留 TUN 和新加坡节点。Windows Chrome 中的国内外 IPv4 回显及官方上游商直接测试都返回 NODE_IP_06，Google 页面之间仍可出现地区差异。AI Studio 的欢迎页及登录入口已验证。[Windows 实测和验收范围](validation/windows-global-2026-11-23/README.md)
 
 ## 2026-11-23 原订阅原址升级多线路
 
-LTY 手机、LTY 电脑和 JXY 已通过原 Mihomo 订阅取得三条线路。实测三个账户共九次切线都获得预期出口，规则模式下开着 TUN 可直连刷新旧链接。全局、直连和设备凭据隔离通过实测。七条原订阅的设备归属、token 摘要、格式、期限和撤销状态已逐项比对。实体手机及校园网现场未参与本次验证。[三份旧订阅的公网记录](validation/provider-selector-2026-11-23/legacy-subscriptions.json)
+U1 手机、U1 电脑和 U2 已通过原 Mihomo 订阅取得三条线路。实测三个账户共九次切线都获得预期出口，规则模式下开着 TUN 可直连刷新旧链接。全局、直连和设备凭据隔离通过实测。七条原订阅的设备归属、token 摘要、格式、期限和撤销状态已逐项比对。实体手机及校园网现场未参与本次验证。[三份旧订阅的公网记录](validation/provider-selector-2026-11-23/legacy-subscriptions.json)
 
-## 2026-11-23 一云梯公网线路已接入
+## 2026-11-23 上游商公网线路已接入
 
-阿里云的独立网关已上线，手机与电脑各有独立的 HTTPS 订阅。云外真实 Linux TUN 分别验证了原 Wayvia 日本、一云梯日本 01、一云梯新加坡 01 的出口，以及规则、全局和直连模式。厂商客户端重启后需要人工登录，实体设备与校园网留待现场验收。[公网验证](validation/provider-selector-2026-11-23/live-client.json)
+阿里云的独立网关已上线，手机与电脑各有独立的 HTTPS 订阅。云外真实 Linux TUN 分别验证了原 Wayvia 日本、上游商日本 01、上游商新加坡 01 的出口，以及规则、全局和直连模式。厂商客户端重启后需要人工登录，实体设备与校园网留待现场验收。[公网验证](validation/provider-selector-2026-11-23/live-client.json)
 
 ## 2026-11-23 阿里云第三方网关预安装
 
-国内单机分支已实现按设备和线路签发凭据，通过同一国内端口选出口。多线路 wheel 已离线安装到阿里云独立目录，原双机服务运行正常。隔离实验验证了订阅发布、两条线路的出口与撤销，另用真实 TUN 验证三个模拟出口及全局、规则和直连。真实一云梯订阅尚待确认，生产多节点订阅未发布。见[安装与选线记录](validation/provider-selector-2026-11-23/README.md)。
+国内单机分支已实现按设备和线路签发凭据，通过同一国内端口选出口。多线路 wheel 已离线安装到阿里云独立目录，原双机服务运行正常。隔离实验验证了订阅发布、两条线路的出口与撤销，另用真实 TUN 验证三个模拟出口及全局、规则和直连。真实上游商订阅尚待确认，生产多节点订阅未发布。见[安装与选线记录](validation/provider-selector-2026-11-23/README.md)。
 
 ## 2026-11-22 国内单机第三方出口分支
 
@@ -58,7 +58,7 @@ LTY 手机、LTY 电脑和 JXY 已通过原 Mihomo 订阅取得三条线路。�
 
 ## 2026-11-03 合并到 main 并部署 8047ffd
 
-按用户要求，`main` 快进到 `8047ffd` 并推送，本地与远端只保留 `main`。两台服务器按 exit → ingress 用 `deploy/upgrade.py` 保留数据升级：日本 02:14:48–02:15:42 UTC、阿里云 02:16:34–02:17:21 UTC，均 deployed/ACTIVE、schema 4、原数据保留并有备份。阿里云 monitor 七层健康，设备与订阅记录与 10-26 一致，同机 miaoban 业务未受影响。ADR 014 的判定、退避和日志降噪随软件生效。02:22 UTC 用户确认后在日本出口启用整形（总 1800、承载 1600、隧道 1450 kbit），确认后 tun0 公平队列由 monitor 自愈恢复；出口重启期间入口只记 1 次 `health_congested`、未降级。出口配置 revision 因此与入口不同，下次 `config publish` 前需在入口配置加入同样的 `shaping` 段并重新应用。固定代理域名、journald 上限、日志平台未启用。详见[部署记录](validation/deployment-8047ffd-2026-11-03/README.md)。
+按用户要求，`main` 快进到 `8047ffd` 并推送，本地与远端只保留 `main`。两台服务器按 exit → ingress 用 `deploy/upgrade.py` 保留数据升级：日本 02:14:48–02:15:42 UTC、阿里云 02:16:34–02:17:21 UTC，均 deployed/ACTIVE、schema 4、原数据保留并有备份。阿里云 monitor 七层健康，设备与订阅记录与 10-26 一致，同机 cohost-b 业务未受影响。ADR 014 的判定、退避和日志降噪随软件生效。02:22 UTC 用户确认后在日本出口启用整形（总 1800、承载 1600、隧道 1450 kbit），确认后 tun0 公平队列由 monitor 自愈恢复；出口重启期间入口只记 1 次 `health_congested`、未降级。出口配置 revision 因此与入口不同，下次 `config publish` 前需在入口配置加入同样的 `shaping` 段并重新应用。固定代理域名、journald 上限、日志平台未启用。详见[部署记录](validation/deployment-8047ffd-2026-11-03/README.md)。
 
 ## 2026-11-02 共享出站拥塞隔离实验与隧道公平队列
 
@@ -90,7 +90,7 @@ LTY 手机、LTY 电脑和 JXY 已通过原 Mihomo 订阅取得三条线路。�
 
 用户授权先验证再部署。使用实际 Nginx 配置的候选、合成证书和合成订阅，在禁外网一次性 Linux 容器用 Nginx 1.24.0 验证正常下载、信息页、无效令牌限速、伪造转发头、两请求并发上限、429 与恢复，配置正文约 9.2 MB。按每来源平均 5 次/分钟、突发 5 次、全站两并发部署于已授权入口；超限返回 429，不改现有代理连接、路由或防火墙。
 
-原 Nginx 配置保存在 root-only 备份；线上 `nginx -t` 和重载通过，手机与 JXY 订阅下载和信息页均为 200、TLS 验证开启，内容与部署前一致，相关服务仍 active。`make check` 544 项通过（3 项原有警告），`make demo` 通过，`make test-configs` 11 项通过；完整 `make test-lab` 按既有故障测试暂缓，未运行。未对生产发起超限或故障实验。真实客户端 GUI 和实际并发内存上限仍未验收；详见[验证记录](validation/subscription-limits-2026-10-27/README.md)。
+原 Nginx 配置保存在 root-only 备份；线上 `nginx -t` 和重载通过，手机与 U2 订阅下载和信息页均为 200、TLS 验证开启，内容与部署前一致，相关服务仍 active。`make check` 544 项通过（3 项原有警告），`make demo` 通过，`make test-configs` 11 项通过；完整 `make test-lab` 按既有故障测试暂缓，未运行。未对生产发起超限或故障实验。真实客户端 GUI 和实际并发内存上限仍未验收；详见[验证记录](validation/subscription-limits-2026-10-27/README.md)。
 
 ## 2026-10-26 私人使用产品定位调整
 
@@ -100,17 +100,17 @@ LTY 手机、LTY 电脑和 JXY 已通过原 Mihomo 订阅取得三条线路。�
 
 ## 2026-10-26 保留原数据的最新版生产升级
 
-已按用户新授权推送当前开发分支，并在日本出口、阿里云入口先后从远程拉取代码并部署 `1fea59a`。两端 ACTIVE，安装 wheel 文件一致；数据库从 2/3 迁移到 4，原设备/订阅/撤销、URL/密码/期限、LTY 名称、发布配置、静态密钥和累计统计保留，两个角色各有维护前完整备份。中间 schema 3 API 专用覆盖已退出使用，现为完整新版运行时。
+已按用户新授权推送当前开发分支，并在日本出口、阿里云入口先后从远程拉取代码并部署 `1fea59a`。两端 ACTIVE，安装 wheel 文件一致；数据库从 2/3 迁移到 4，原设备/订阅/撤销、URL/密码/期限、U1 名称、发布配置、静态密钥和累计统计保留，两个角色各有维护前完整备份。中间 schema 3 API 专用覆盖已退出使用，现为完整新版运行时。
 
-make check 537 项、demo 和 11 项真实组件检查通过，既有 GitHub push CI 的 amd64/arm64 隔离 Linux 门禁也通过；原手机/JXY HTTPS 与信息页均 200，正文与已通过原生 parser 的文件相同。API 512 MiB、升级作业 768 MiB 上限生效。正常升级就绪不替代 M6、手机 GUI/接管或长期稳定性；故障实验、新实网采样/测速、独立观察/告警任务与旧 heartbeat 均保持暂缓。详见[完整部署记录](validation/runtime-upgrade-2026-10-26/README.md)。以下为各阶段历史记录。
+make check 537 项、demo 和 11 项真实组件检查通过，既有 GitHub push CI 的 amd64/arm64 隔离 Linux 门禁也通过；原手机/U2 HTTPS 与信息页均 200，正文与已通过原生 parser 的文件相同。API 512 MiB、升级作业 768 MiB 上限生效。正常升级就绪不替代 M6、手机 GUI/接管或长期稳定性；故障实验、新实网采样/测速、独立观察/告警任务与旧 heartbeat 均保持暂缓。详见[完整部署记录](validation/runtime-upgrade-2026-10-26/README.md)。以下为各阶段历史记录。
 
-## 2026-10-26 LTY 原订阅更新与重启后排障
+## 2026-10-26 U1 原订阅更新与重启后排障
 
-原手机订阅已更新为 LTY，JXY 电脑订阅随同获得新的稳定节点名和手动延迟配置；原 URL、账号和凭据保留。仅切换 API 专用 release，线上 schema 仍为 3，其他网络服务、配置和原安装代码的前后校验通过。HTTP 下载与信息页正常，HTTPS 证书校验开启、公开管理路由 404；两份实际下载配置通过禁外网 Mihomo 1.19.32 parser。名称独立于设备和网络 revision，参见 [ADR 012](adr/012-subscription-title-and-api-overlay.md)。
+原手机订阅已更新为 U1，U2 电脑订阅随同获得新的稳定节点名和手动延迟配置；原 URL、账号和凭据保留。仅切换 API 专用 release，线上 schema 仍为 3，其他网络服务、配置和原安装代码的前后校验通过。HTTP 下载与信息页正常，HTTPS 证书校验开启、公开管理路由 404；两份实际下载配置通过禁外网 Mihomo 1.19.32 parser。名称独立于设备和网络 revision，参见 [ADR 012](adr/012-subscription-title-and-api-overlay.md)。
 
 用户手动重启后恢复访问。上一 boot 确认全局 OOM 杀掉本次 root SSH 会话的 Python，结合运行时段与占用，指向不适合在生产机运行的完整软件回归；后续仅在本地/隔离环境回归，保留原始证据。首次 API 切换发现代码目录父级权限问题并回退；已增加服务账号有界加载检查、私有 umask 的权限回归和 StartLimit 回退恢复。第二次状态保护检查拒绝后自动回退，未找到持续差异；第三次前后保护检查通过。API 现有 MemoryHigh 384 MiB / MemoryMax 512 MiB，真实下载后峰值约 250 MiB、无 OOM/重启。
 
-最终 make check 530 项通过（3 项既有警告），make demo 通过，make test-configs 11 项通过，schema 3 合成回归通过，实际下载配置另有两项原生检查。完整 test-lab、实网测速/采样与故障实验继续暂缓，用户手动排障重启不记为完整重启验收。真实手机 GUI/权限与接管未代验。见[验证与事故记录](validation/subscription-lty-2026-10-26/README.md)。
+最终 make check 530 项通过（3 项既有警告），make demo 通过，make test-configs 11 项通过，schema 3 合成回归通过，实际下载配置另有两项原生检查。完整 test-lab、实网测速/采样与故障实验继续暂缓，用户手动排障重启不记为完整重启验收。真实手机 GUI/权限与接管未代验。见[验证与事故记录](validation/subscription-u1-2026-10-26/README.md)。
 
 ## 2026-10-26 America/Los_Angeles Clash Verge Rev 统一适配
 
@@ -122,7 +122,7 @@ make check 537 项、demo 和 11 项真实组件检查通过，既有 GitHub pus
 
 最终 `make check` 524 项通过（3 项既有弃用警告），`make demo` 通过，`make test-configs` 11 项真实配置/接口检查通过，包括无外网 disposable 容器中的 TLS Trojan、payload/活动链和正常配置/缓存检查；关闭 TUN，不改宿主网络。离线 ASGI/MockTransport 例子通过。完整 `make test-lab` 按用户继续暂缓故障/恢复测试的要求未执行，退出码 null。见[验证](validation/clash-verge-2026-10-25/README.md)、[ADR 011](adr/011-unified-clash-verge-client.md)与[统一使用说明](clash-verge.md)。
 
-本次只完成仓库开发与软件验证，没有生产部署、实网测速/采样、桌面接管、故障/服务器重启验收或真实通知，旧观察/heartbeat 未恢复。国内直连、VPN-over-proxy、服务器秘密、fail-closed 和恢复决策保持既有约束，JXY 根因无新结论。以下为历史记录。
+本次只完成仓库开发与软件验证，没有生产部署、实网测速/采样、桌面接管、故障/服务器重启验收或真实通知，旧观察/heartbeat 未恢复。国内直连、VPN-over-proxy、服务器秘密、fail-closed 和恢复决策保持既有约束，U2 根因无新结论。以下为历史记录。
 
 ## 2026-10-25 America/Los_Angeles 设备历史统计与独立观测告警
 
@@ -134,7 +134,7 @@ make check 537 项、demo 和 11 项真实组件检查通过，既有 GitHub pus
 
 最终 `make check` 492 项通过（3 项既有弃用警告）、`make demo` simulated 通过、`make test-configs` 10 项真实组件配置通过；离线合成例子验证源库只读、缺测分钟、降级去重与恢复队列。完整 `make test-lab` 继续按用户要求暂缓，退出码 null。见[验证记录](validation/usage-alerts-2026-10-25/README.md)、[ADR 010](adr/010-device-history-and-observation-alerts.md)与[操作说明](usage-history-and-alerts.md)。
 
-国内直连、VPN-over-proxy、服务器承载秘密、fail-closed、健康阈值和恢复动作未改。软件完成不等于生产启用或实际通知送达；生产部署、实网采样、故障/维护/重启验收继续暂缓，旧观察及 heartbeat 未重开。12 仍为恢复决策表，JXY 最初超时根因未定。以下为历史记录。
+国内直连、VPN-over-proxy、服务器承载秘密、fail-closed、健康阈值和恢复动作未改。软件完成不等于生产启用或实际通知送达；生产部署、实网采样、故障/维护/重启验收继续暂缓，旧观察及 heartbeat 未重开。12 仍为恢复决策表，U2 最初超时根因未定。以下为历史记录。
 
 ## 2026-10-25 America/Los_Angeles 持续双端诊断与故障证据
 
@@ -144,7 +144,7 @@ make check 537 项、demo 和 11 项真实组件检查通过，既有 GitHub pus
 
 `make check` 456 项通过（3 项既有警告）、`make demo` simulated 通过、`make test-configs` 10 项真实配置通过；离线合成双端例子在滚动清理后保持两端窗口完整并通过导出校验，未执行 sampler 或网络请求。完整 `make test-lab` 按用户暂缓故障/恢复测试的指令未执行，退出码 null。详见[验证记录](validation/rolling-incidents-2026-10-25/README.md)、[ADR 009](adr/009-rolling-diagnostics-and-incident-export.md)与[操作说明](diagnostic-evidence.md)。
 
-软件完成不代表生产已启用。生产部署、实网采样及真实故障/维护/重启验收继续暂缓；对端文件传输须未来在指定主机明确配置。17 的分钟历史、18 的产品告警仍待处理，JXY 最初超时根因未定。以下为历史记录。
+软件完成不代表生产已启用。生产部署、实网采样及真实故障/维护/重启验收继续暂缓；对端文件传输须未来在指定主机明确配置。17 的分钟历史、18 的产品告警仍待处理，U2 最初超时根因未定。以下为历史记录。
 
 ## 2026-10-25 America/Los_Angeles 证据字段、请求阶段与观察器生命周期
 
@@ -154,19 +154,19 @@ make check 537 项、demo 和 11 项真实组件检查通过，既有 GitHub pus
 
 `make check` 421 项通过（3 项既有弃用警告），`make demo` simulated 通过，`make test-configs` 10 项真实配置通过；后者包含一次性无外部网络容器的 namespace/guard 预检，OpenVPN 配置启动不等于隧道已建立。真实 curl 8.5.0 的禁止协议 write-out 离线冒烟通过，无网络请求。完整 `make test-lab` 按用户要求未执行：它包含暂缓的故障/恢复场景，不记通过，也不伪造环境缺失退出。见[命令、版本与证据](validation/probe-observer-evidence-2026-10-25/README.md)。
 
-待办 12 仅交付[恢复决策表](recovery-decision-table.md)，保护/整链恢复策略未修改；15/13 的 done 仅表示软件范围完成。公共字段基础不等于 16 的完整事件关联和导出。下一项是 14 持续双端诊断与 16 时间线；恢复范围修改仍需专门安全验收。生产部署、实网采样、真实维护/故障/重启测试继续暂缓，JXY 最初超时根因未定。以下条目为历史记录。
+待办 12 仅交付[恢复决策表](recovery-decision-table.md)，保护/整链恢复策略未修改；15/13 的 done 仅表示软件范围完成。公共字段基础不等于 16 的完整事件关联和导出。下一项是 14 持续双端诊断与 16 时间线；恢复范围修改仍需专门安全验收。生产部署、实网采样、真实维护/故障/重启测试继续暂缓，U2 最初超时根因未定。以下条目为历史记录。
 
 ## 2026-10-25 America/Los_Angeles 功能缺口登记与排查停止
 
-用户要求停止根因排查，记录 TODO。已终止两端本轮临时诊断进程，未停止生产服务，未修改网络或健康配置；旧观察和 heartbeat 保持结束/暂停。已采集的部分数据保留为[停止记录](validation/incident-2026-10-26-0830-cst/followup-stopped.json)，不作为完整窗口或根因定案证据。JXY 经用户确认不是此前提供 SSH 的 Windows 电脑，未访问旧终端。
+用户要求停止根因排查，记录 TODO。已终止两端本轮临时诊断进程，未停止生产服务，未修改网络或健康配置；旧观察和 heartbeat 保持结束/暂停。已采集的部分数据保留为[停止记录](validation/incident-2026-10-26-0830-cst/followup-stopped.json)，不作为完整窗口或根因定案证据。U2 经用户确认不是此前提供 SSH 的 Windows 电脑，未访问旧终端。
 
 [功能缺口 TODO](../.scratch/wayvia-deployment-followup/TODO.md)列出请求分阶段诊断、持续双端观测、按失败层恢复、观察器生命周期、故障时间线/导出、设备历史流量及告警完整性，分别跟踪于 12–18。仅文档登记，功能尚未实现；源码、生产阈值和路由未变，故障/重启测试仍暂缓。
 
-## 2026-10-26 北京时间 08:30 JXY 反复断连只读排查
+## 2026-10-26 北京时间 08:30 U2 反复断连只读排查
 
 UTC 00:10–00:50 两端各 150 轮生产日志显示：入口三次 egress 主/备用均 HTTP_TIMEOUT，随后停止入口并全量重建承载、VPN、桥接和入口；保护区间 11.543/13.610/10.349 秒，入口 stop→start 6.802/5.862/5.754 秒。与用户确认的反复断开后自行恢复吻合，恢复策略打断既有会话的影响已证实；以上区间不等于精确终端断流时间。
 
-日本同期 150 轮全 ACTIVE、出口 HTTP/DNS 正常，入口新建承载握手正常，JXY 账号有效且无同窗撤销。异常缩小到入口经既有承载/VPN 的业务路径；十分钟资源平均值没有持续耗尽证据，但无法证明或排除秒级排队/重传、具体线路和主机问题。最初超时根因仍未定，待办 01/12 保持 open。没有代码或生产变更、未联系平台、未重开已结束的观察与 heartbeat，故障/重启测试继续暂缓。见[本次报告与脱敏证据](validation/incident-2026-10-26-0830-cst/README.md)。
+日本同期 150 轮全 ACTIVE、出口 HTTP/DNS 正常，入口新建承载握手正常，U2 账号有效且无同窗撤销。异常缩小到入口经既有承载/VPN 的业务路径；十分钟资源平均值没有持续耗尽证据，但无法证明或排除秒级排队/重传、具体线路和主机问题。最初超时根因仍未定，待办 01/12 保持 open。没有代码或生产变更、未联系平台、未重开已结束的观察与 heartbeat，故障/重启测试继续暂缓。见[本次报告与脱敏证据](validation/incident-2026-10-26-0830-cst/README.md)。
 
 ## 2026-10-22 UTC 正常观察收尾
 

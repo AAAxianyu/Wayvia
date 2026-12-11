@@ -1,1 +1,1 @@
-{"status": "deployed", "utc": "2026-11-24T08:05:03Z", "services": ["wayvia-provider", "wayvia-provider-subscriptions", "wayvia-api", "wayvia-usage"], "files": 10, "backup": "/root/wayvia-memory-20261124/backup"}
+{"status": "deployed", "utc": "2026-11-24T08:05:03Z", "services": ["wayvia-provider", "wayvia-provider-subscriptions", "wayvia-api", "wayvia-usage"], "files": 10, "backup": "/root/<backup>/backup"}

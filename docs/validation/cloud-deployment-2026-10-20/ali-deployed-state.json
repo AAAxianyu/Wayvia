@@ -183,7 +183,7 @@
   },
   "nginx_existing_hashes": {
     "exit": 0,
-    "stdout": "/etc/nginx/sites-available/default: OK\n/etc/nginx/sites-available/miaoban-https: OK\n/etc/nginx/sites-available/miaoban-http: OK\n/etc/nginx/sites-available/about-me-20261012: OK",
+    "stdout": "/etc/nginx/sites-available/default: OK\n/etc/nginx/sites-available/cohost-b-https: OK\n/etc/nginx/sites-available/cohost-b-http: OK\n/etc/nginx/sites-available/about-me-20261012: OK",
     "stderr": ""
   },
   "public_admin_status": {

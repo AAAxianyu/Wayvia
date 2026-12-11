@@ -4,9 +4,11 @@ set -eu
 case "${1-}" in 1|2|3|4|5) slot=$1 ;; *) exit 2 ;; esac
 name=wayvia-official-slot-$slot
 state=/run/wayvia-official-clients/$slot
-brand=apex_ua_net_1ytc_d67e46e6eb3e
-work=/tmp/apex-ua-net-1ytc-d67e46e6eb3e
-image=wayvia/yiyunti-mixed-trial:7.3.1-45d1b026
+# The image, vendor binary name and working directory come from the inventory via
+# `fleet boot`; this script never embeds them.
+brand=${WAYVIA_OFFICIAL_BRAND:?}
+work=${WAYVIA_OFFICIAL_WORK:?}
+image=${WAYVIA_OFFICIAL_IMAGE:?}
 test "$(stat -f -c %T /run)" = tmpfs
 install -d -m 0700 /run/wayvia-official-clients "$state"
 install -d -m 0755 /run/wayvia-route-relays

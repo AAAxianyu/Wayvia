@@ -4,7 +4,7 @@
   "paths": {
     "peer": [
       {
-        "dst": "206.119.182.131",
+        "dst": "OLD_EXIT_HOST",
         "gateway": "172.30.207.253",
         "dev": "eth0",
         "prefsrc": "172.30.196.51",

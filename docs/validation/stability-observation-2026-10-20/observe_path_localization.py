@@ -85,7 +85,7 @@ def main():
     routes = json.loads(raw)
     assert code == 0 and len(routes) == 1
     gateway, device = routes[0]["gateway"], routes[0]["dev"]
-    peer = "206.119.182.131" if host == "ali" else "8.136.0.78"
+    peer = "OLD_EXIT_HOST" if host == "ali" else "ENTRY_HOST"
     own_port = 8443 if host == "ali" else 443
     peer_port = 443 if host == "ali" else 8443
     targets = [

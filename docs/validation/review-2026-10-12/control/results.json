@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-10-13T03:16:00.809372+00:00",
-  "repository": "/Users/dev2/Documents/project/Wayvia",
+  "repository": "<repo>",
   "scope": "Read-only product-source audit with disposable local metadata; no product source modifications, no host network changes, no ICT access",
   "all_expected_reproductions_observed": true,
   "cases": {

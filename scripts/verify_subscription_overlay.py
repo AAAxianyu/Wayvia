@@ -43,7 +43,7 @@ def main():
             dataplane=SimulatedDataplane(),
         )
         phone = service.add("phone-primary", "android")
-        desktop = service.add("JXY", "desktop")
+        desktop = service.add("U2", "desktop")
         phone_link = service.issue(phone["id"], "mihomo")
         desktop_link = service.issue(desktop["id"], "mihomo")
         before = service.export(phone["id"], "mihomo")
@@ -58,7 +58,7 @@ def main():
 
         service.dataplane.sync = forbidden
         service.dataplane.block = forbidden
-        set_display_name(service.db, phone_link["id"], "LTY")
+        set_display_name(service.db, phone_link["id"], "U1")
         with service.db.connect() as connection:
             assert devices == [
                 tuple(r) for r in connection.execute("SELECT * FROM devices ORDER BY id")
@@ -72,11 +72,11 @@ def main():
             base_url="https://sub.example",
         )
         info = phone_link["path"].rsplit("/", 1)[0] + "/info"
-        assert client.get(info).json()["title"] == "LTY"
+        assert client.get(info).json()["title"] == "U1"
         assert service.subscriptions()[0]["fetch_count"] == 0
         response = client.get(phone_link["path"])
         assert response.status_code == 200
-        assert 'filename="LTY.yaml"' in response.headers["content-disposition"]
+        assert 'filename="U1.yaml"' in response.headers["content-disposition"]
         assert response.headers["profile-web-page-url"] == "https://sub.example:9443" + info
         assert response.headers["profile-update-interval"] == "24"
         assert response.headers["referrer-policy"] == "no-referrer"
@@ -86,7 +86,7 @@ def main():
         assert profile["proxy-groups"][0]["proxies"] == [NODE]
         assert profile["proxy-groups"][0]["interval"] == 0
         assert profile["proxy-groups"][0]["empty-fallback"] == "REJECT"
-        assert "JXY" in client.get(desktop_link["path"]).headers["content-disposition"]
+        assert "U2" in client.get(desktop_link["path"]).headers["content-disposition"]
         assert client.get("/api/v1/devices").status_code == 401
         assert (
             client.get(
@@ -118,7 +118,7 @@ def main():
                 "schema": 3,
                 "external_requests": 0,
                 "dataplane_calls_after_setup": 0,
-                "name": "LTY",
+                "name": "U1",
             }
         )
     )

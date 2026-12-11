@@ -24,7 +24,7 @@
 
 配置门禁使用明确 disposable、`--network none` Linux 容器；附带 namespace/guard 前置预检，未执行完整链路故障/恢复实验。OpenVPN 配置启动结果 `tunnel_established=false` 不改写成真实建隧道验收。缺失实验环境本应记实际非零；本次配置环境可用，而完整故障实验是用户明确暂缓。
 
-uv 使用已有 `/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv`，通过 make 的 `UV=` 指定。归档日志只规范行尾空白/末尾空行，不改变退出结果。最终文档完成后另做打包，见 [final-build.log](final-build.log)。
+uv 使用已有 `<repo>/.cache/progress-check-tools/bin/uv`，通过 make 的 `UV=` 指定。归档日志只规范行尾空白/末尾空行，不改变退出结果。最终文档完成后另做打包，见 [final-build.log](final-build.log)。
 
 ## 有意义的验证
 
@@ -38,4 +38,4 @@ uv 使用已有 `/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tool
 
 [usage.json](example-private/usage.json)、[降级](example-private/opened-alert.json)、[恢复](example-private/recovered-alert.json) 都标注 simulated；source/reference 与指标是夹具，不含真实设备身份、主机地址或秘密。生成时是 0600/0700，Git 不保留这些模式，重新生成可检查实际权限。生成器拒绝覆盖旧目录。
 
-设计见 [ADR 010](../../adr/010-device-history-and-observation-alerts.md)，命令/告警处理见[操作说明](../../usage-history-and-alerts.md)。SQLite 与轮转上限、源只读、通知语义和鉴权属于软件结论。实际采集开销、历史数据规模、双端时钟精度、独立调度/真实通知可靠性及生产故障行为均未验收；JXY 的最初超时根因没有新结论。软件完成不表示新能力已在生产启用。
+设计见 [ADR 010](../../adr/010-device-history-and-observation-alerts.md)，命令/告警处理见[操作说明](../../usage-history-and-alerts.md)。SQLite 与轮转上限、源只读、通知语义和鉴权属于软件结论。实际采集开销、历史数据规模、双端时钟精度、独立调度/真实通知可靠性及生产故障行为均未验收；U2 的最初超时根因没有新结论。软件完成不表示新能力已在生产启用。

@@ -70,7 +70,7 @@
       },
       {
         "pid": 3580,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610.scope",
         "pss_kib": 38836,
         "rss_kib": 44100,
@@ -88,7 +88,7 @@
       },
       {
         "pid": 4011,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f.scope",
         "pss_kib": 33977,
         "rss_kib": 39676,
@@ -106,7 +106,7 @@
       },
       {
         "pid": 4221,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f.scope",
         "pss_kib": 33340,
         "rss_kib": 38868,
@@ -115,7 +115,7 @@
       },
       {
         "pid": 3234,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d.scope",
         "pss_kib": 32013,
         "rss_kib": 37496,
@@ -1854,7 +1854,7 @@
         "memory_swap_limit_bytes": 117440512
       },
       {
-        "name": "wayvia-yiyunti-trial-b",
+        "name": "wayvia-official-fixed-b",
         "id": "dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610",
         "running": true,
         "oom_killed": false,
@@ -1862,7 +1862,7 @@
         "memory_swap_limit_bytes": 218103808
       },
       {
-        "name": "wayvia-yiyunti-trial-a",
+        "name": "wayvia-official-fixed-a",
         "id": "8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d",
         "running": true,
         "oom_killed": false,
@@ -1942,7 +1942,7 @@
       },
       {
         "pid": 3580,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610.scope",
         "pss_kib": 48866,
         "rss_kib": 54212,
@@ -1960,7 +1960,7 @@
       },
       {
         "pid": 3234,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d.scope",
         "pss_kib": 40159,
         "rss_kib": 45432,
@@ -1987,7 +1987,7 @@
       },
       {
         "pid": 4011,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-920ddc9df55f57a257dd030457c01e0b6ec9d12fa3a4a4e2df88854f76635f8f.scope",
         "pss_kib": 33960,
         "rss_kib": 39676,
@@ -1996,7 +1996,7 @@
       },
       {
         "pid": 4221,
-        "name": "apex_ua_net_1yt",
+        "name": "PROVIDER_BRAN",
         "cgroup": "/system.slice/docker-8a0e940d77bd32e6945cf396f544898fd641f9a5bd4e0bf80dc6b7ee0dbc0a1f.scope",
         "pss_kib": 33337,
         "rss_kib": 38868,
@@ -3726,7 +3726,7 @@
         "memory_swap_limit_bytes": 117440512
       },
       {
-        "name": "wayvia-yiyunti-trial-b",
+        "name": "wayvia-official-fixed-b",
         "id": "dcfa5de5645716907fba4cb87cdf0a584724abea8caef38c2ad99f0772cd2610",
         "running": true,
         "oom_killed": false,
@@ -3734,7 +3734,7 @@
         "memory_swap_limit_bytes": 218103808
       },
       {
-        "name": "wayvia-yiyunti-trial-a",
+        "name": "wayvia-official-fixed-a",
         "id": "8753d6cc38a64357c9dab048987a7531fd18a3e59b655d127ed050792e1bb22d",
         "running": true,
         "oom_killed": false,

@@ -22,7 +22,7 @@
     "interval 3 ingress service stop/start present",
     "interval 3 request timeout precedes protection",
     "aggregate durations agree",
-    "JXY active without window mutations or revoked subscriptions",
+    "U2 active without window mutations or revoked subscriptions",
     "evidence contains no raw secret/plan/response fields or subscription URLs",
     "incident README evidence links resolve",
     "compatibility entry agrees with evidence",

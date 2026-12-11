@@ -1,6 +1,6 @@
 {
   "observed_utc": "2026-12-02T06:39:01.724731+00:00",
-  "server": "165.154.231.166",
+  "server": "EXIT_HOST",
   "role": "exit",
   "state": "ACTIVE",
   "revision": "0f97fc0b91774a2ec3c7a5e4c98f869b4c950bee5fe0dc5690b05ac24f52cf47",
@@ -99,7 +99,7 @@
   },
   "default_route_preserved": true,
   "ssh_rule_preserved": true,
-  "carrier_allowed_source": "8.136.0.78/32",
+  "carrier_allowed_source": "ENTRY_HOST/32",
   "vpn_listen": "127.0.0.1:1194/tcp",
   "nat_source": "10.77.0.0/24",
   "nat_interface": "eth0",
@@ -140,7 +140,7 @@
         "2026-12-02T06:38:51Z"
       ]
     },
-    "expected_ipv4": "165.154.231.166"
+    "expected_ipv4": "EXIT_HOST"
   },
   "software": {
     "make_check_passed_tests": 659,

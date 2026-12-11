@@ -40,4 +40,4 @@
 
 [result.json](example-private/result.json)、[诊断](example-private/diagnostics.json)、[测量](example-private/measurement.json) 均标为 simulated。报告不包含随机 token、配置正文或设备密码。生成时目录/文件为 0700/0600；Git 不保留这些模式，重新生成可检查权限。`uv run --locked python scripts/demo_client.py --output NEW_PRIVATE_DIRECTORY` 拒绝覆盖旧目录。
 
-[使用说明和平台矩阵](../../clash-verge.md)、[ADR 011](../../adr/011-unified-clash-verge-client.md)及[逐项任务](../../../.scratch/clash-verge-adaptation/spec.md)给出实现、命令和验收边界。统一订阅的软件范围完成；Windows/macOS/Linux 的 GUI 导入、TUN 授权/IDE/终端接管、休眠/切网、真实测速、生产部署、故障与服务器重启验收继续暂缓，不记为已通过。旧观察和 heartbeat 未恢复，健康/恢复决策没有改变，JXY 原始超时根因没有新结论。
+[使用说明和平台矩阵](../../clash-verge.md)、[ADR 011](../../adr/011-unified-clash-verge-client.md)及[逐项任务](../../../.scratch/clash-verge-adaptation/spec.md)给出实现、命令和验收边界。统一订阅的软件范围完成；Windows/macOS/Linux 的 GUI 导入、TUN 授权/IDE/终端接管、休眠/切网、真实测速、生产部署、故障与服务器重启验收继续暂缓，不记为已通过。旧观察和 heartbeat 未恢复，健康/恢复决策没有改变，U2 原始超时根因没有新结论。

@@ -6,7 +6,7 @@
   "network_configuration_changed": false,
   "heartbeat": "existing wayvia-24 remains paused; no new automation",
   "root_cause_status": "initial_timeout_unresolved",
-  "client_identity": "user confirms JXY is a different computer from the previously authorized Windows SSH host; that host was not contacted",
+  "client_identity": "user confirms U2 is a different computer from the previously authorized Windows SSH host; that host was not contacted",
   "samples": {
     "ali": {
       "evidence": "followup-stopped-samples-ali.jsonl",

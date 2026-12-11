@@ -32,7 +32,7 @@ make test-configs UV=/path/to/uv
 uv run python scripts/admin_demo.py --directory .cache/admin-demo
 ```
 
-演示只使用合成 JXY/LTY 和保留测试地址，监听 `127.0.0.1:18790`；终端打印 60 秒登录码。过期后可用 `wayvia admin login-code .cache/admin-demo/admin` 生成新码。不要将演示服务公开。
+演示只使用合成 U2/U1 和保留测试地址，监听 `127.0.0.1:18790`；终端打印 60 秒登录码。过期后可用 `wayvia admin login-code .cache/admin-demo/admin` 生成新码。不要将演示服务公开。
 
 专项容器验证命令见[本次验收](validation/logging-admin-2026-10-27/README.md)。Linux 依赖从 `uv.lock` 导出，使用哈希校验安装到独立缓存，不复用开发机 ABI。完整 `make test-lab` 包含故障实验，当前仍暂缓；环境缺失应报告失败，不宣称跳过即通过。
 
@@ -86,7 +86,7 @@ collector 配置可增加 `peer`：
 ## 日常操作与排障
 
 - 日志策略启停：平台“日志设置”，或以 observer 执行 `wayvia logs policy /var/lib/wayvia-observer --enabled` / `--no-enabled`。这是持久意图；停止新采集仍可查保留期内旧记录，不停止代理。
-- 查 JXY：设备与订阅 → JXY → 连接目标/流量历史/订阅记录。共享凭据不是物理设备标识，连接明细不代表正文。
+- 查 U2：设备与订阅 → U2 → 连接目标/流量历史/订阅记录。共享凭据不是物理设备标识，连接明细不代表正文。
 - 查限流：订阅请求 → 时间范围/来源/HTTP 429/速率或并发。认证前未知归属正常，不从来源 IP 推定某个人。
 - 查故障：总览先区分新鲜链路证据与观测状态，再用同时间范围查看服务器事件、设备连接和原证据。告警“已知晓”不代表业务恢复。
 - 导出：共享包每次换新代号；内部明细需确认。只会展示新签发链接，历史 hash-only token 不被恢复或拼造。

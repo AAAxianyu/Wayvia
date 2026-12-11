@@ -28,7 +28,7 @@ def control(tmp_path):
 
 
 def test_import_name_homepage_and_download_metadata_are_safe(control):
-    device = control.add("JXY / 电脑\r\nInjected: secret", "desktop")
+    device = control.add("U2 / 电脑\r\nInjected: secret", "desktop")
     issued = control.issue(device["id"], "mihomo")
     client = TestClient(
         create_app(control, "a" * 48, subscriptions_only=True), base_url="https://sub.example"
@@ -200,7 +200,7 @@ def test_exact_subscription_name_preserves_devices_credentials_and_other_links(
     from wayvia.client.names import set_display_name
 
     phone = control.add("phone-primary", "android")
-    desktop = control.add("JXY", "desktop")
+    desktop = control.add("U2", "desktop")
     phone_link = control.issue(phone["id"], "mihomo")
     desktop_link = control.issue(desktop["id"], "mihomo")
     before = control.export(phone["id"], "mihomo")
@@ -213,8 +213,8 @@ def test_exact_subscription_name_preserves_devices_credentials_and_other_links(
 
     monkeypatch.setattr(control.dataplane, "sync", forbidden)
     monkeypatch.setattr(control.dataplane, "block", forbidden)
-    result = set_display_name(control.db, phone_link["id"], "LTY")
-    assert result["display_name"] == "LTY"
+    result = set_display_name(control.db, phone_link["id"], "U1")
+    assert result["display_name"] == "U1"
     with control.db.connect() as conn:
         assert devices == [tuple(r) for r in conn.execute("SELECT * FROM devices ORDER BY id")]
         assert links == [tuple(r) for r in conn.execute("SELECT * FROM subscriptions ORDER BY id")]
@@ -223,10 +223,10 @@ def test_exact_subscription_name_preserves_devices_credentials_and_other_links(
     response = client.get(phone_link["path"])
     assert response.status_code == 200
     assert response.headers["content-disposition"] == (
-        "attachment; filename=\"LTY.yaml\"; filename*=UTF-8''LTY.yaml"
+        "attachment; filename=\"U1.yaml\"; filename*=UTF-8''U1.yaml"
     )
-    assert client.get(phone_link["path"].rsplit("/", 1)[0] + "/info").json()["title"] == "LTY"
-    assert "JXY" in unquote(client.get(desktop_link["path"]).headers["content-disposition"])
+    assert client.get(phone_link["path"].rsplit("/", 1)[0] + "/info").json()["title"] == "U1"
+    assert "U2" in unquote(client.get(desktop_link["path"]).headers["content-disposition"])
 
 
 def test_subscription_name_validation_and_cli(control):
@@ -238,7 +238,7 @@ def test_subscription_name_validation_and_cli(control):
         with pytest.raises(WayviaError, match="visible"):
             set_display_name(control.db, issued["id"], name)
     with pytest.raises(WayviaError, match="does not exist"):
-        set_display_name(control.db, "missing", "LTY")
+        set_display_name(control.db, "missing", "U1")
     (control.root / "config.yaml").write_text(
         yaml.safe_dump(control.config.model_dump(mode="json"))
     )
@@ -254,11 +254,11 @@ def test_subscription_name_validation_and_cli(control):
             "subscription",
             "name",
             issued["id"],
-            "LTY",
+            "U1",
         ],
     )
     assert result.exit_code == 0, result.stdout
-    assert display_name(control.db, issued["id"]) == "LTY"
+    assert display_name(control.db, issued["id"]) == "U1"
 
 
 def test_legacy_adapter_routes_do_not_bypass_auth_or_expose_administration(control):
@@ -266,7 +266,7 @@ def test_legacy_adapter_routes_do_not_bypass_auth_or_expose_administration(contr
     from wayvia.client.names import set_display_name
 
     issued = control.issue(control.add("phone", "android")["id"], "mihomo")
-    set_display_name(control.db, issued["id"], "LTY")
+    set_display_name(control.db, issued["id"], "U1")
     client = TestClient(
         create_legacy_app(
             control, "a" * 48, subscriptions_only=True, public_origin="https://sub.example:9443"
@@ -274,7 +274,7 @@ def test_legacy_adapter_routes_do_not_bypass_auth_or_expose_administration(contr
         base_url="https://sub.example",
     )
     info = issued["path"].rsplit("/", 1)[0] + "/info"
-    assert client.get(info).json()["title"] == "LTY"
+    assert client.get(info).json()["title"] == "U1"
     assert control.subscriptions()[0]["fetch_count"] == 0
     response = client.get(issued["path"])
     assert response.status_code == 200

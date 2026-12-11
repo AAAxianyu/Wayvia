@@ -50,6 +50,7 @@ class FakeHost:
     def __init__(self, tmp_path):
         self.tmp = tmp_path
         self.calls = []
+        self.envs = []
         self.containers = {}
         self.networks = {}
         self.active = set()
@@ -61,6 +62,7 @@ class FakeHost:
     # Docker / systemd -------------------------------------------------------
     def run(self, *args, check=True, **kwargs):
         self.calls.append(args)
+        self.envs.append(kwargs.get("env"))
         code, out = 0, ""
         if args[:3] == ("docker", "network", "create"):
             self.networks[args[-1]] = args[args.index("--subnet") + 1]
@@ -181,6 +183,48 @@ def test_inventory_rejects_addresses_outside_the_network(tmp_path):
         Inventory.load(raw)
 
 
+def test_inventory_requires_the_vendor_client_facts(tmp_path):
+    # The binary name and work directory are deployment facts, not source constants.
+    raw = raw_inventory(tmp_path)
+    inv = Inventory.load(raw)
+    assert (inv.brand, inv.work) == ("official-client", "/tmp/official-client")
+    for client in [
+        None,
+        {"brand": "official-client"},
+        {"brand": "../bin", "work": "/tmp/x"},
+        {"brand": "official-client", "work": "relative"},
+        {"brand": "official-client", "work": "/tmp/../etc"},
+    ]:
+        raw = raw_inventory(tmp_path)
+        if client is None:
+            del raw["client"]
+        else:
+            raw["client"] = client
+        with pytest.raises(FleetError, match="invalid official inventory"):
+            Inventory.load(raw)
+
+
+def test_boot_hands_the_slot_script_only_inventory_facts(setup):
+    inv, host, lines, fleet = setup
+    assert fleet.boot() == 0
+    envs = [
+        env
+        for call, env in zip(host.calls, host.envs, strict=True)
+        if call[:2] == ("sh", inv.option("slot_script"))
+    ]
+    assert len(envs) == 2
+    assert all(
+        env
+        == {
+            "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+            "WAYVIA_OFFICIAL_IMAGE": inv.image,
+            "WAYVIA_OFFICIAL_BRAND": inv.brand,
+            "WAYVIA_OFFICIAL_WORK": inv.work,
+        }
+        for env in envs
+    )
+
+
 def test_inventory_checks_the_probe_options(tmp_path):
     for key, bad in [
         ("probe_timeout", 0),
@@ -206,12 +250,12 @@ def test_boot_starts_everything_without_logging_in(setup, tmp_path):
     assert fleet.boot() == 0
     assert host.networks == {"wayvia-official": "10.89.64.0/24"}
     assert {n: (c["ip"], c["running"]) for n, c in host.containers.items()} == {
-        "wayvia-yiyunti-trial-a": ("10.89.64.11", True),
-        "wayvia-yiyunti-trial-b": ("10.89.64.12", True),
+        "wayvia-official-fixed-a": ("10.89.64.11", True),
+        "wayvia-official-fixed-b": ("10.89.64.12", True),
     }
     dropin = tmp_path / "run/wayvia-official-upstream@jp.service.d/netns.conf"
     assert dropin.read_text() == (
-        "[Service]\nNetworkNamespacePath=/run/docker/netns/wayvia-yiyunti-trial-a\n"
+        "[Service]\nNetworkNamespacePath=/run/docker/netns/wayvia-official-fixed-a\n"
     )
     assert ("sh", inv.option("slot_script"), "1") in host.calls
     assert ("sh", inv.option("slot_script"), "2") in host.calls
@@ -229,7 +273,7 @@ def test_second_boot_restarts_only_when_the_namespace_changed(setup):
     host.calls.clear()
     assert fleet.boot() == 0
     assert not [c for c in host.calls if c[:2] == ("systemctl", "restart")]
-    host.containers["wayvia-yiyunti-trial-b"]["ns"] = "fresh"
+    host.containers["wayvia-official-fixed-b"]["ns"] = "fresh"
     host.calls.clear()
     fleet.boot()
     assert [c for c in host.calls if c[:2] == ("systemctl", "restart")] == [
@@ -239,21 +283,21 @@ def test_second_boot_restarts_only_when_the_namespace_changed(setup):
 
 def test_boot_recreates_a_stopped_misplaced_client_but_never_a_running_one(setup):
     inv, host, lines, fleet = setup
-    host.containers["wayvia-yiyunti-trial-a"] = {
+    host.containers["wayvia-official-fixed-a"] = {
         "net": "bridge", "ip": "172.17.0.3", "running": False, "ns": "old"
     }  # fmt: skip
     assert fleet.boot() == 0
-    assert host.containers["wayvia-yiyunti-trial-a"]["ip"] == "10.89.64.11"
+    assert host.containers["wayvia-official-fixed-a"]["ip"] == "10.89.64.11"
 
-    host.containers["wayvia-yiyunti-trial-b"] = {
+    host.containers["wayvia-official-fixed-b"] = {
         "net": "bridge", "ip": "172.17.0.2", "running": True, "ns": "live"
     }  # fmt: skip
     assert fleet.boot() == 1
-    assert host.containers["wayvia-yiyunti-trial-b"]["ip"] == "172.17.0.2"
+    assert host.containers["wayvia-official-fixed-b"]["ip"] == "172.17.0.2"
     assert "wayvia-official-upstream@sg.service" not in host.active
     assert any("--recreate" in line for line in lines)
     assert fleet.boot(recreate=True) == 0
-    assert host.containers["wayvia-yiyunti-trial-b"]["ip"] == "10.89.64.12"
+    assert host.containers["wayvia-official-fixed-b"]["ip"] == "10.89.64.12"
 
 
 def test_boot_keeps_other_clients_going_and_refuses_unmigrated_bindings(setup, tmp_path):
@@ -271,7 +315,7 @@ def test_boot_keeps_other_clients_going_and_refuses_unmigrated_bindings(setup, t
 def test_boot_rejects_a_namespace_outside_docker(setup):
     inv, host, lines, fleet = setup
     fleet.boot()
-    host.containers["wayvia-yiyunti-trial-a"]["ns"] = "../../../proc/1/ns/net"
+    host.containers["wayvia-official-fixed-a"]["ns"] = "../../../proc/1/ns/net"
     assert fleet.boot() == 1
     assert "wayvia-official-upstream@jp.service" not in host.active
 
@@ -455,7 +499,7 @@ def test_status_writes_an_owner_private_file_for_the_alert_evaluator(setup, tmp_
     ]
     # Route names and their state only: no credentials, container names or exits.
     text = path.read_text()
-    for secret in ("10.89.64", "wayvia-yiyunti", "example.org", str(inv.option("secrets"))):
+    for secret in ("10.89.64", "wayvia-official-fixed", "example.org", str(inv.option("secrets"))):
         assert secret not in text
 
 

@@ -61,9 +61,9 @@ def main():
                     ):
                         raise RuntimeError("Subscription metadata differs from expected")
                     disposition = headers.get("content-disposition", "")
-                    if label == "phone" and 'filename="LTY.yaml"' not in disposition:
+                    if label == "phone" and 'filename="U1.yaml"' not in disposition:
                         raise RuntimeError("Phone subscription title differs from expected")
-                    if label == "desktop" and "JXY" not in disposition:
+                    if label == "desktop" and "U2" not in disposition:
                         raise RuntimeError("Desktop subscription title differs from expected")
                 info = client.get(homepage)
                 if info.status_code != 200:
@@ -71,7 +71,7 @@ def main():
                 data = info.json()
                 if data["download_link_expires_at"] != record["expires_at"]:
                     raise RuntimeError("Subscription expiry differs from expected")
-                if label == "phone" and data["title"] != "LTY":
+                if label == "phone" and data["title"] != "U1":
                     raise RuntimeError("Phone info title differs from expected")
                 results[label] = {
                     "download_status": 200,

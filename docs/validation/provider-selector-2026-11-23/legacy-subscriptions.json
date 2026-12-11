@@ -23,22 +23,22 @@
   },
   "different_device_credentials": true,
   "devices": {
-    "original-jxy": {
+    "original-u2": {
       "status": "passed",
       "rule_routes": [
         {
           "line": "Wayvia · 主线路",
-          "ip": "206.119.182.131",
+          "ip": "OLD_EXIT_HOST",
           "region": "JP"
         },
         {
-          "line": "Wayvia · 一云梯日本 01",
-          "ip": "154.64.226.176",
+          "line": "Wayvia · 上游商日本 01",
+          "ip": "NODE_IP_21",
           "region": "JP"
         },
         {
-          "line": "Wayvia · 一云梯新加坡 01",
-          "ip": "103.54.154.11",
+          "line": "Wayvia · 上游商新加坡 01",
+          "ip": "NODE_IP_06",
           "region": "SG"
         }
       ],
@@ -47,22 +47,22 @@
       "global": true,
       "direct": true
     },
-    "original-lty-computer": {
+    "original-u1-computer": {
       "status": "passed",
       "rule_routes": [
         {
           "line": "Wayvia · 主线路",
-          "ip": "206.119.182.131",
+          "ip": "OLD_EXIT_HOST",
           "region": "JP"
         },
         {
-          "line": "Wayvia · 一云梯日本 01",
-          "ip": "154.64.226.176",
+          "line": "Wayvia · 上游商日本 01",
+          "ip": "NODE_IP_21",
           "region": "JP"
         },
         {
-          "line": "Wayvia · 一云梯新加坡 01",
-          "ip": "103.54.154.11",
+          "line": "Wayvia · 上游商新加坡 01",
+          "ip": "NODE_IP_06",
           "region": "SG"
         }
       ],
@@ -71,22 +71,22 @@
       "global": true,
       "direct": true
     },
-    "original-lty-phone": {
+    "original-u1-phone": {
       "status": "passed",
       "rule_routes": [
         {
           "line": "Wayvia · 主线路",
-          "ip": "206.119.182.131",
+          "ip": "OLD_EXIT_HOST",
           "region": "JP"
         },
         {
-          "line": "Wayvia · 一云梯日本 01",
-          "ip": "154.64.226.176",
+          "line": "Wayvia · 上游商日本 01",
+          "ip": "NODE_IP_21",
           "region": "JP"
         },
         {
-          "line": "Wayvia · 一云梯新加坡 01",
-          "ip": "103.54.154.11",
+          "line": "Wayvia · 上游商新加坡 01",
+          "ip": "NODE_IP_06",
           "region": "SG"
         }
       ],

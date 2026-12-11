@@ -1,4 +1,4 @@
-/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv run --locked python scripts/test_configs.py
+<repo>/.cache/progress-check-tools/bin/uv run --locked python scripts/test_configs.py
 sing-box 1.14.3: SHA256 verified
 mihomo 1.19.32: SHA256 verified
 v2raya 2.5.10: SHA256 verified

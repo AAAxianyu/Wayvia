@@ -26,7 +26,7 @@
 - 日本：agent、API、exit、vpn-server、monitor.timer 均 active；monitor 已输出紧凑摘要，60 秒内只写 1 条健康事件（心跳逻辑生效）；`ens17` 仍为默认 `fq_codel`，**整形未启用**。
 - 阿里云：agent、API、ingress、bridge、carrier、vpn-client、usage、monitor.timer、Nginx 均 active；monitor 七层全部 healthy（access 0.44 s、carrier 0.44 s、vpn 0.26 s、egress 0.44 s、dns 0.08 s），即设备 → 阿里云 → 日本 → 外网整条受保护路径可用。
 - 数据：3 个设备记录（2 个 active）、5 个订阅记录，与 10-26 记录一致；分钟流量历史继续写入。
-- 同机其他业务（miaoban API/worker/PostgreSQL）保持运行，未受影响。
+- 同机其他业务（cohost-b API/worker/PostgreSQL）保持运行，未受影响。
 
 ## 本次生效与未生效
 

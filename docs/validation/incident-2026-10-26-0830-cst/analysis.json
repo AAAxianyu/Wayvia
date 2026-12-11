@@ -1,6 +1,6 @@
 {
   "incident_date_beijing": "2026-10-26",
-  "reported_device": "JXY desktop",
+  "reported_device": "U2 desktop",
   "user_report": "repeated disconnections then automatic recovery",
   "read_only": true,
   "window_utc": [
@@ -147,7 +147,7 @@
     "5s bilateral carrier TCP/ICMP/resource traces were not running after finite observation ended on Oct22",
     "Japan historical resource series unavailable",
     "Ali sysstat averages span 600 seconds; cannot prove short-lived bandwidth saturation or lack of peaks",
-    "No JXY client log retained in this investigation"
+    "No U2 client log retained in this investigation"
   ],
   "automation": "wayvia-24 stays PAUSED; no restart or extension",
   "mutations": "none on servers; no fault injection, no reboot, no phone or supplier contact"

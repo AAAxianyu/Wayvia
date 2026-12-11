@@ -100,7 +100,7 @@ memory_optimization_2026_11_24:
   isolated_full_rules: 117709
   isolated_profile_peak_rss_mib: {before: 240.9, after: 104.3}
   isolated_usage_loop_pss_mib: {before: 78.3, after: 36.3}
-  production_host: "8.136.0.78"
+  production_host: "ENTRY_HOST"
   production_mem_available_mib: {before: 371.5, after: 550.2}
   production_three_python_services_pss_mib: {before: 404.4, after: 232.9}
   unchanged_subscription_records: 9
@@ -360,7 +360,7 @@ subscription_lty_update:
   branch: codex/probe-observer-evidence
   base_commit: dcee617
   status: subscription_API_updated_HTTPS_and_native_core_verified_mobile_GUI_pending
-  title: LTY
+  title: U1
   title_storage: existing_settings_table_independent_of_device_credentials
   production_storage_migration: 3
   development_storage_migration: 4
@@ -383,7 +383,7 @@ subscription_lty_update:
     schema3_overlay_software: passed_with_original_installed_source_local_no_external_requests
     test_lab: not_run_deferred_by_user_exit_code_null
   mobile_GUI_acceptance: not_run
-  evidence: docs/validation/subscription-lty-2026-10-26/README.md
+  evidence: docs/validation/subscription-u1-2026-10-26/README.md
 unified_clash_verge_client:
   started_date: '2026-10-25'
   validation_date: '2026-10-26'

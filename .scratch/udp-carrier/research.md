@@ -4,7 +4,7 @@
 
 ## 1. 起因与证据
 
-11-18 00:42–01:10 阿里云入口连续 9 次 DEGRADED（`carrier/vpn_server_identity` 失败），LTY 电脑断连。同期只读核查：
+11-18 00:42–01:10 阿里云入口连续 9 次 DEGRADED（`carrier/vpn_server_identity` 失败），U1 电脑断连。同期只读核查：
 
 | 项目 | 观测 |
 |---|---|
@@ -87,7 +87,7 @@ monitor 把秒级停顿判为失败 → 停入口 → 整链重建 → 所有人
 1. **跨境 UDP 被限速或丢弃**：国内运营商对出境 UDP/QUIC 可能限速，阿里云到日本这条线的情况未知。这是最大的不确定性，需要先实测。
 2. QUIC 数据报 MTU 偏小，OpenVPN 包需要缩小或分片，影响吞吐，需要调参。
 3. 探针要重写，监控判定逻辑要重新做实验。
-4. 阿里云宿主与 miaoban 生产 Docker 共用，替换 v2rayA 时只动 Wayvia 自己的单元。
+4. 阿里云宿主与 cohost-b 生产 Docker 共用，替换 v2rayA 时只动 Wayvia 自己的单元。
 
 ### C. 其他方案（不推荐）
 

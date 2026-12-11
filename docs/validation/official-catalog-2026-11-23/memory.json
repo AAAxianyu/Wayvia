@@ -144,7 +144,7 @@
       }
     },
     {
-      "service": "/system.slice/docker-wayvia-yiyunti-trial-b.scope",
+      "service": "/system.slice/docker-wayvia-official-fixed-b.scope",
       "pss_kib": 48370,
       "cgroup_current_bytes": 65617920,
       "cgroup_peak_bytes": 98504704,
@@ -340,7 +340,7 @@
       }
     },
     {
-      "service": "/system.slice/docker-wayvia-yiyunti-trial-a.scope",
+      "service": "/system.slice/docker-wayvia-official-fixed-a.scope",
       "pss_kib": 31766,
       "cgroup_current_bytes": 36028416,
       "cgroup_peak_bytes": 114257920,
@@ -1477,14 +1477,14 @@
       "memory_swap_limit_bytes": 117440512
     },
     {
-      "name": "wayvia-yiyunti-trial-b",
+      "name": "wayvia-official-fixed-b",
       "running": true,
       "oom_killed": false,
       "memory_limit_bytes": 218103808,
       "memory_swap_limit_bytes": 218103808
     },
     {
-      "name": "wayvia-yiyunti-trial-a",
+      "name": "wayvia-official-fixed-a",
       "running": true,
       "oom_killed": false,
       "memory_limit_bytes": 218103808,

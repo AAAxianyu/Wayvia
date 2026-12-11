@@ -10,7 +10,7 @@ manifest_path = pathlib.Path("/var/lib/wayvia/install-manifest.json")
 old_hash = "2d76abb1ccd6c9eff7302995d0f55bfe67a8c6c2b5b48643c9ccac3becba502f"
 new_hash = "6289bb94661a4e008eac3f85488bce71e0d7e95811918ac3f9e83142f4f09b31"
 wheel = root / "wayvia-0.1.0-py3-none-any.whl"
-incoming = pathlib.Path("/root/wayvia-followup-20261020/wayvia-0.1.0-py3-none-any.whl")
+incoming = pathlib.Path("/root/<backup>/wayvia-0.1.0-py3-none-any.whl")
 changed = {"wayvia/agent/http_probe.py", "wayvia/render/__init__.py"}
 role = sys.argv[1]
 assert role in {"ingress", "exit"}
@@ -110,7 +110,7 @@ if mode == "prepare":
     report["preflight"] = "all_source_package_manifest_and_dataplane_checks_passed"
     print(json.dumps(report, indent=2))
     sys.exit(0)
-backup = pathlib.Path("/root/wayvia-followup-20261020/backup")
+backup = pathlib.Path("/root/<backup>/backup")
 backup.mkdir(mode=0o700, exist_ok=False)
 previous = {p: p.read_bytes() for p in changes}
 for p, data in previous.items():

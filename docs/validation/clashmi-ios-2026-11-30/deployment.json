@@ -29,7 +29,7 @@
       "http": 200
     }
   },
-  "verified_primary_exit_ipv4": "206.119.182.131",
+  "verified_primary_exit_ipv4": "OLD_EXIT_HOST",
   "profiles": {
     "dual/computer-2/desktop": {
       "http": 200,

@@ -1,6 +1,6 @@
 # 阿里云内存优化与部署验收
 
-2026-11-24（美国太平洋时间）。用户要求优化入口服务器的内存占用。工作分支为 `codex/domestic-provider`，开发基线为 `b31dbed`。补丁于 08:05:03 UTC（00:05:03 PST）部署到 `8.136.0.78`，分别保留 `/opt/wayvia` 双机主版本和 `/opt/wayvia-provider` 多线路版本的代码差异。
+2026-11-24（美国太平洋时间）。用户要求优化入口服务器的内存占用。工作分支为 `codex/domestic-provider`，开发基线为 `b31dbed`。补丁于 08:05:03 UTC（00:05:03 PST）部署到 `ENTRY_HOST`，分别保留 `/opt/wayvia` 双机主版本和 `/opt/wayvia-provider` 多线路版本的代码差异。
 
 ## 实现
 
@@ -48,21 +48,21 @@
 
 三个主要 Python 服务合计减少约 171.5 MiB。网关内核重启后的堆占用较高，其增长也包含在上表与总计中。服务的运行历史和实时流量不同，线上采样不能替代受控基准，也不保证后续无内存压力。此次样本中相关服务 cgroup 的 `oom`/`oom_kill` 均为 0；不据此推翻之前故障的内存压力诊断。
 
-详见 [production-memory.json](production-memory.json)、[deployment.json](deployment.json)、[manifest.json](manifest.json)。备份保存在服务器 `/root/wayvia-memory-20261124/backup`，按同目录 manifest 顺序保存为 `0`–`9`；回退时将其恢复到对应 destination 并重启上述四个服务。最终线上文件摘要与 manifest 一致，统计状态为 `ok`、最近观测距检查 2.92 秒，monitor timer 运行正常：[final-health.json](final-health.json)。
+详见 [production-memory.json](production-memory.json)、[deployment.json](deployment.json)、[manifest.json](manifest.json)。备份保存在服务器 `/root/<backup>/backup`，按同目录 manifest 顺序保存为 `0`–`9`；回退时将其恢复到对应 destination 并重启上述四个服务。最终线上文件摘要与 manifest 一致，统计状态为 `ok`、最近观测距检查 2.92 秒，monitor timer 运行正常：[final-health.json](final-health.json)。
 
 ## 订阅与实际出口验收
 
 两套数据库共 7+2 条订阅的设备归属、token 摘要、格式、有效期和撤销标记，以及设备状态/凭据版本、配置、发布记录和秘密文件整体摘要均未变化：[state-preserved.json](state-preserved.json)。五个已有 Mihomo HTTPS 链接仍为 HTTP 200；逐份解析对象的完整摘要在部署前后相等，每份均为 77 个独立节点和 117713 条规则，GLOBAL 继续只引用 Wayvia：[subscriptions.json](subscriptions.json)。用户无需重导或更换订阅链接。
 
-云外一次性 Linux 客户端重新下载原 LTY 电脑订阅，Mihomo 1.19.32 实际开启 TUN 和 global，使用无显式代理的 HTTPS 新连接检查出口；每次确认选中名称、出口 IPv4 和 TUN 字节增量：
+云外一次性 Linux 客户端重新下载原 U1 电脑订阅，Mihomo 1.19.32 实际开启 TUN 和 global，使用无显式代理的 HTTPS 新连接检查出口；每次确认选中名称、出口 IPv4 和 TUN 字节增量：
 
 | 选择 | 实测出口 |
 | --- | --- |
-| Wayvia 主线路 | 206.119.182.131 |
-| 一云梯日本 01 | 154.64.226.176 |
-| 一云梯新加坡 01 | 103.54.154.11 |
-| 一云梯香港 01 | 155.117.84.11 |
-| 一云梯美国 03 | 209.137.178.243 |
-| 一云梯土耳其 02 | 2.59.181.36 |
+| Wayvia 主线路 | OLD_EXIT_HOST |
+| 上游商日本 01 | NODE_IP_21 |
+| 上游商新加坡 01 | NODE_IP_06 |
+| 上游商香港 01 | NODE_IP_31 |
+| 上游商美国 03 | NODE_IP_68 |
+| 上游商土耳其 02 | NODE_IP_01 |
 
-六次均与该节点的登记出口相等：[tun.json](tun.json)。此次不是 77 条全部重新测试，也没有改动或重新测试 LTY 实体电脑和手机。此前完整线路及 Windows 23 条验收记录仍在[上一轮记录](../official-catalog-2026-11-23/README.md)。两个固定官方客户端和两个按需槽位保持，74 个按需选项不等于同时容纳 74 个活动出口。长期稳定性、校园网络现场和网站账户地区判断未作新增验收。
+六次均与该节点的登记出口相等：[tun.json](tun.json)。此次不是 77 条全部重新测试，也没有改动或重新测试 U1 实体电脑和手机。此前完整线路及 Windows 23 条验收记录仍在[上一轮记录](../official-catalog-2026-11-23/README.md)。两个固定官方客户端和两个按需槽位保持，74 个按需选项不等于同时容纳 74 个活动出口。长期稳定性、校园网络现场和网站账户地区判断未作新增验收。

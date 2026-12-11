@@ -1,13 +1,38 @@
 {
-  "image": "wayvia/yiyunti-mixed-trial:7.3.1-45d1b026",
-  "network": {"name": "wayvia-official", "subnet": "10.89.64.0/24"},
+  "image": "registry.example/official-client:TAG",
+  "client": {
+    "brand": "official-client",
+    "work": "/tmp/official-client"
+  },
+  "network": {
+    "name": "wayvia-official",
+    "subnet": "10.89.64.0/24"
+  },
   "fixed": [
-    {"id": "jp", "container": "wayvia-yiyunti-trial-a", "ip": "10.89.64.11", "node": "日本 01", "exit": "203.0.113.10"},
-    {"id": "sg", "container": "wayvia-yiyunti-trial-b", "ip": "10.89.64.12", "node": "新加坡 01", "exit": "203.0.113.11"}
+    {
+      "id": "jp",
+      "container": "wayvia-official-fixed-a",
+      "ip": "10.89.64.11",
+      "node": "日本 01",
+      "exit": "203.0.113.10"
+    },
+    {
+      "id": "sg",
+      "container": "wayvia-official-fixed-b",
+      "ip": "10.89.64.12",
+      "node": "新加坡 01",
+      "exit": "203.0.113.11"
+    }
   ],
-  "slots": [1, 2],
+  "slots": [
+    1,
+    2
+  ],
   "probe_url": "https://api.ipify.org",
   "probe_timeout": 20,
   "probe_attempts": 3,
-  "bindings": ["local-lines", "local-catalog-v1"]
+  "bindings": [
+    "local-lines",
+    "local-catalog-v1"
+  ]
 }

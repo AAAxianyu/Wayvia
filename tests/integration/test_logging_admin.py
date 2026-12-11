@@ -25,7 +25,7 @@ def setup(tmp_path):
         mode="test",
         dataplane=SimulatedDataplane(),
     )
-    device = control.add("JXY", "android")
+    device = control.add("U2", "android")
     sub = control.issue(device["id"], "mihomo")
     state = AdminState(tmp_path / "admin", create=True)
     logs = LogStore(tmp_path / "logs", create=True)
@@ -137,7 +137,7 @@ def test_admin_device_queries_actions_and_safe_export(setup):
         download_bytes=200,
     )
     logs.ingest([item])
-    assert client.get("/admin/api/devices").json()["devices"][0]["name"] == "JXY"
+    assert client.get("/admin/api/devices").json()["devices"][0]["name"] == "U2"
     response = client.post(
         f"/admin/api/devices/{device['id']}/connections", json={}, headers=headers
     )

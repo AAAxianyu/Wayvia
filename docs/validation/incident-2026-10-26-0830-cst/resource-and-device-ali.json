@@ -415,9 +415,9 @@
     "selection_scope": "00:00 through 01:00 in sadf timestamp timezone; inspect utc field",
     "redaction": "Only physical eth0 and Wayvia interface retained; unrelated host interfaces omitted."
   },
-  "JXY": [
+  "U2": [
     {
-      "name": "JXY",
+      "name": "U2",
       "platform": "desktop",
       "status": "active",
       "desired_action": null,

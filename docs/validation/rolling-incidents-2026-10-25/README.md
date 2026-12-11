@@ -16,7 +16,7 @@
 
 归档日志仅规范化行尾空白及末尾空行，退出状态与内容保留。
 
-版本与源文件摘要见 [summary.json](summary.json)。本机 Python 3.12.12、uv 0.9.7、Ruff 0.14.2、pytest 8.4.2。uv 使用已有 `/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv`，make 命令通过 `UV=` 指定。配置环境是明确 disposable、无外部网络的 Linux 容器，真实核心版本保持锁定。
+版本与源文件摘要见 [summary.json](summary.json)。本机 Python 3.12.12、uv 0.9.7、Ruff 0.14.2、pytest 8.4.2。uv 使用已有 `<repo>/.cache/progress-check-tools/bin/uv`，make 命令通过 `UV=` 指定。配置环境是明确 disposable、无外部网络的 Linux 容器，真实核心版本保持锁定。
 
 配置命令附带原有容器 namespace/guard 前置预检；未运行完整链路故障/恢复实验。OpenVPN 配置结果 `tunnel_established=false` 不改写为隧道验收通过。生产实际版本未读取或修改。
 
@@ -33,4 +33,4 @@
 
 公共字段与实现取舍见 [ADR 009](../../adr/009-rolling-diagnostics-and-incident-export.md)，命令见[操作说明](../../diagnostic-evidence.md)。导出校验和不是远端签名认证；实际组件版本字段区分已安装二进制与未知的运行进程版本。
 
-软件通过、配置/隔离路径通过、实网接受度是三个独立结论。本次没有证明常态资源开销、真实维护恢复、双端时钟精度、管理文件通道的实际可靠性或 JXY 最初超时根因。新能力没有启用；后续生产输入/部署与自然事件验收仍需另行安排。
+软件通过、配置/隔离路径通过、实网接受度是三个独立结论。本次没有证明常态资源开销、真实维护恢复、双端时钟精度、管理文件通道的实际可靠性或 U2 最初超时根因。新能力没有启用；后续生产输入/部署与自然事件验收仍需另行安排。

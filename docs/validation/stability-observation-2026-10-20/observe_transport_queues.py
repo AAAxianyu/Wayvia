@@ -14,7 +14,7 @@ def now():
 
 
 def snapshot(host):
-    peer = "206.119.182.131" if host == "ali" else "8.136.0.78"
+    peer = "OLD_EXIT_HOST" if host == "ali" else "ENTRY_HOST"
     result = subprocess.run(
         ["ss", "-Htinmp"], capture_output=True, text=True, timeout=3
     )

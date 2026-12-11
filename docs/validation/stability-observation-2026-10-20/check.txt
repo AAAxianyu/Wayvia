@@ -1,11 +1,11 @@
-/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv run --locked ruff format --check src tests scripts deploy
+<repo>/.cache/progress-check-tools/bin/uv run --locked ruff format --check src tests scripts deploy
 73 files already formatted
-/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv run --locked ruff check src tests scripts deploy
+<repo>/.cache/progress-check-tools/bin/uv run --locked ruff check src tests scripts deploy
 All checks passed!
-/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv run --locked pytest
+<repo>/.cache/progress-check-tools/bin/uv run --locked pytest
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.12, pytest-8.4.2, pluggy-1.6.0
-rootdir: /Users/dev2/.codex/worktrees/wayvia-deployment-review/Wayvia
+rootdir: <repo>
 configfile: pyproject.toml
 testpaths: tests/unit, tests/contract, tests/integration
 plugins: anyio-4.15.1, cov-7.0.0
@@ -38,25 +38,25 @@ tests/integration/test_transaction_lab.py ...................            [100%]
 
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/typer/__init__.py:24
-  /Users/dev2/.codex/worktrees/wayvia-deployment-review/Wayvia/.venv/lib/python3.12/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+  <repo>/.venv/lib/python3.12/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
     from click.utils import get_binary_stream as get_binary_stream
 
 .venv/lib/python3.12/site-packages/typer/__init__.py:25
-  /Users/dev2/.codex/worktrees/wayvia-deployment-review/Wayvia/.venv/lib/python3.12/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+  <repo>/.venv/lib/python3.12/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
     from click.utils import get_text_stream as get_text_stream
 
 .venv/lib/python3.12/site-packages/starlette/testclient.py:51
-  /Users/dev2/.codex/worktrees/wayvia-deployment-review/Wayvia/.venv/lib/python3.12/site-packages/starlette/testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  <repo>/.venv/lib/python3.12/site-packages/starlette/testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ================== 369 passed, 3 warnings in 72.14s (0:01:12) ==================
-/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv build
+<repo>/.cache/progress-check-tools/bin/uv build
 Building source distribution...
 Building wheel from source distribution...
 Successfully built dist/wayvia-0.1.0.tar.gz
 Successfully built dist/wayvia-0.1.0-py3-none-any.whl
-/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv run --locked wayvia --help
+<repo>/.cache/progress-check-tools/bin/uv run --locked wayvia --help
 
  Usage: wayvia [OPTIONS] [COMMAND] [ARGS]...
 

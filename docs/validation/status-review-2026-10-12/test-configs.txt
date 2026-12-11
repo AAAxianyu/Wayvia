@@ -1,8 +1,8 @@
 /tmp/wayvia-bootstrap/bin/uv run --locked python scripts/test_configs.py
-Using CPython 3.12.12 interpreter at: /Users/dev2/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/bin/python3.12
+Using CPython 3.12.12 interpreter at: <home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/bin/python3.12
 Creating virtual environment at: .venv
-   Building wayvia @ file:///Users/dev2/Documents/project/Wayvia/.cache/status-review-m2dongsl
-      Built wayvia @ file:///Users/dev2/Documents/project/Wayvia/.cache/status-review-m2dongsl
+   Building wayvia @ file://<repo>/.cache/status-review-m2dongsl
+      Built wayvia @ file://<repo>/.cache/status-review-m2dongsl
 Installed 36 packages in 82ms
 sing-box 1.14.3: SHA256 verified
 mihomo 1.19.32: SHA256 verified

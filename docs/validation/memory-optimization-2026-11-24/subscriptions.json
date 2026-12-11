@@ -1,7 +1,7 @@
 {
   "before": [
     {
-      "subscription": "original-lty-phone",
+      "subscription": "original-u1-phone",
       "status": 200,
       "routes": 77,
       "rules": 117713,
@@ -9,7 +9,7 @@
       "elapsed_seconds": 11.836
     },
     {
-      "subscription": "original-lty-computer",
+      "subscription": "original-u1-computer",
       "status": 200,
       "routes": 77,
       "rules": 117713,
@@ -17,7 +17,7 @@
       "elapsed_seconds": 9.962
     },
     {
-      "subscription": "original-jxy",
+      "subscription": "original-u2",
       "status": 200,
       "routes": 77,
       "rules": 117713,
@@ -43,7 +43,7 @@
   ],
   "after": [
     {
-      "subscription": "original-lty-phone",
+      "subscription": "original-u1-phone",
       "status": 200,
       "routes": 77,
       "rules": 117713,
@@ -51,7 +51,7 @@
       "elapsed_seconds": 13.85
     },
     {
-      "subscription": "original-lty-computer",
+      "subscription": "original-u1-computer",
       "status": 200,
       "routes": 77,
       "rules": 117713,
@@ -59,7 +59,7 @@
       "elapsed_seconds": 11.01
     },
     {
-      "subscription": "original-jxy",
+      "subscription": "original-u2",
       "status": 200,
       "routes": 77,
       "rules": 117713,

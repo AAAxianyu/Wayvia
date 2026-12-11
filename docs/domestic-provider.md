@@ -85,12 +85,12 @@ provider:
   probe_url: https://echo.example.org/ip
   routes:
     - id: jp-tokyo
-      label: 一云梯东京
+      label: 上游商东京
       subscription_ref: provider-url
       node: Japan Tokyo 01
       expected_exit_ip: 203.0.113.20
     - id: sg
-      label: 一云梯新加坡
+      label: 上游商新加坡
       subscription_ref: provider-url
       node: Singapore 01
       expected_exit_ip: 203.0.113.30
@@ -151,7 +151,7 @@ wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example
   "devices": ["<旧设备 ID>"],
   "port": 9443,
   "path": "/wayvia-provider-connect",
-  "routes": {"jp": "一云梯日本 01", "sg": "一云梯新加坡 01"}
+  "routes": {"jp": "上游商日本 01", "sg": "上游商新加坡 01"}
 }
 ```
 
@@ -159,7 +159,7 @@ wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example
 
 凭据服务以原 API 的用户身份只读查询设备，向仅供本机网关使用的 Unix socket 返回已选线路的派生口令。设备轮换或撤销后，网关在下一轮凭据检查时替换或移除该设备的线路。凭据服务连接失败时，网关移除旧设备的附加线路授权。原订阅撤销仍由旧 API 在每次下载时判定。
 
-### 通过一云梯官方客户端选择全部线路
+### 通过上游商官方客户端选择全部线路
 
 旧版固定客户端各自承载日本 01 和新加坡 01。新增线路共用一个仅监听回环的 SOCKS5 服务。网关用各线路独立的本机凭据连接服务，再由服务向官方客户端发起连接。每个活跃客户端在同一时间只承载一个选中的出口，同一出口可以复用。首次选线时核对官方 GLOBAL 选项，并在该客户端内发起受信任的 HTTPS 出口探测。选项不匹配、出口 IPv4 变化、登录失效均会阻断该连接。所有客户端均忙时，新的不同选线最多等候 12 秒。
 
@@ -179,7 +179,7 @@ wv subscription issue DEVICE_ID --format mihomo --base-url https://entry.example
 - 某一项失败时，其余项继续，开机服务以非零退出，错误写入 journal。适配器监听地址与清单不符时不启动，提示执行 `migrate`。
 - 开机服务不登录。客户端登录前，官方线路的连接全部失败，不会改走其他路径。
 
-清单位于 `/etc/wayvia-official.json`，由 root 所有、权限 0600，格式见 `deploy/provider/official-inventory.example.json`。登记出口 IPv4、官方节点名、固定地址和按需槽位都写在这里，凭据不写入。
+清单位于 `/etc/wayvia-official.json`，由 root 所有、权限 0600，格式见 `deploy/provider/official-inventory.example.json`。登记出口 IPv4、官方节点名、固定地址和按需槽位都写在这里，凭据不写入。镜像名（`image`）、客户端二进制名和容器内工作目录（`client.brand`、`client.work`）也是清单字段：源码和 `official-slot.sh` 不再内置任何上游商标识，`fleet boot` 通过环境变量把它们交给槽位脚本。升级到含此改动的版本前，先给生产清单补上 `client` 字段，否则 `fleet` 以 `invalid official inventory` 拒绝启动。
 
 开机后以 root 执行：
 
@@ -202,7 +202,7 @@ install -m 0600 /secure/wayvia-official.json /etc/wayvia-official.json
 systemctl daemon-reload
 systemctl disable --now wayvia-upstream-jp wayvia-upstream-sg
 fleet boot --recreate                         # 在新网络上重建固定客户端；适配器尚未迁移时报错属正常
-fleet migrate --backup-dir /root/wayvia-official-migrate-$(date +%Y%m%d%H%M%S)
+fleet migrate --backup-dir /root/<backup>$(date +%Y%m%d%H%M%S)
 fleet boot
 systemctl enable wayvia-official
 systemctl restart wayvia-provider             # 网关重新读取本地线路文件

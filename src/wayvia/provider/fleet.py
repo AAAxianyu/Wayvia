@@ -15,6 +15,7 @@ import getpass
 import ipaddress
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -26,8 +27,8 @@ from pathlib import Path
 
 from wayvia.provider.official import OfficialSlot, operate
 
-BRAND = "apex_ua_net_1ytc_d67e46e6eb3e"
-WORK = "/tmp/apex-ua-net-1ytc-d67e46e6eb3e"
+# The vendor binary name and its working directory are deployment facts that live in
+# the inventory (`client.brand`, `client.work`), never in the public source tree.
 NETNS_DIRS = (Path("/run/docker/netns"), Path("/var/run/docker/netns"))
 UNIT = "wayvia-official-upstream@{}.service"
 DEFAULTS = {
@@ -62,6 +63,8 @@ class Fixed:
 @dataclass
 class Inventory:
     image: str
+    brand: str
+    work: str
     network: str
     subnet: str
     fixed: list[Fixed]
@@ -80,6 +83,12 @@ class Inventory:
             fixed = [Fixed(**item) for item in raw["fixed"]]
             slots = [int(n) for n in raw.get("slots", [])]
             probe = raw["probe_url"]
+            client = raw["client"]
+            brand, work = client["brand"], client["work"]
+            if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}", brand):
+                raise ValueError("client.brand is a plain binary name")
+            if not re.fullmatch(r"/[A-Za-z0-9_./-]{1,200}", work) or ".." in work:
+                raise ValueError("client.work is an absolute path inside the container")
             ids = [f.id for f in fixed]
             if len(set(ids)) != len(ids) or len({f.container for f in fixed}) != len(fixed):
                 raise ValueError("duplicate fixed client")
@@ -107,6 +116,8 @@ class Inventory:
                     raise ValueError(f"{key} is a whole number from {low} to {high}")
             return cls(
                 image=raw["image"],
+                brand=brand,
+                work=work,
                 network=raw["network"]["name"],
                 subnet=str(net),
                 fixed=fixed,
@@ -204,9 +215,10 @@ class Fleet:
             "--memory-swap", self.inv.option("fixed_memory"),
             "--cpus", "0.4", "--ulimit", "core=0:0",
             "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,size=48m,mode=1777",
-            "--tmpfs", f"/etc/{BRAND}:rw,nosuid,nodev,noexec,size=1m,mode=0700",
+            "--tmpfs", f"/etc/{self.inv.brand}:rw,nosuid,nodev,noexec,size=1m,mode=0700",
             self.inv.image, "/bin/sh", "-ec",
-            f"umask 077; mkdir -p {WORK}; exec /usr/bin/{BRAND} -apex-openwrt -d {WORK}",
+            f"umask 077; mkdir -p {self.inv.work}; "
+            f"exec /usr/bin/{self.inv.brand} -apex-openwrt -d {self.inv.work}",
         )  # fmt: skip
 
     def ensure_container(self, item, recreate):
@@ -269,7 +281,15 @@ class Fleet:
                     self.stop_unit(UNIT.format(item.id))
         for number in self.inv.slots:
             try:
-                self.host.run("sh", self.inv.option("slot_script"), str(number))
+                self.host.run(
+                    "sh", self.inv.option("slot_script"), str(number),
+                    env={
+                        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+                        "WAYVIA_OFFICIAL_IMAGE": self.inv.image,
+                        "WAYVIA_OFFICIAL_BRAND": self.inv.brand,
+                        "WAYVIA_OFFICIAL_WORK": self.inv.work,
+                    },
+                )  # fmt: skip
             except (subprocess.CalledProcessError, OSError) as error:
                 errors.append(f"slot {number}: {describe(error)}")
         if units:
@@ -297,7 +317,7 @@ class Fleet:
         if not info or not info["State"]["Running"] or not info["State"]["Pid"]:
             raise FleetError(f"{item.container} is not running; run boot first")
         pid = info["State"]["Pid"]
-        return pid, f"/proc/{pid}/root{WORK}/control.sock"
+        return pid, f"/proc/{pid}/root{self.inv.work}/control.sock"
 
     def wait_control(self, item):
         for _ in range(40):

@@ -33,7 +33,7 @@ def main():
     )
     devices = control.devices()
     if not devices:
-        for name, platform in [("JXY", "android"), ("LTY", "ios")]:
+        for name, platform in [("U2", "android"), ("U1", "ios")]:
             device = control.add(name, platform)
             control.issue(device["id"], "mihomo")
         devices = control.devices()

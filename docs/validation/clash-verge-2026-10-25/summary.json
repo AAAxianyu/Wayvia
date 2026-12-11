@@ -8,19 +8,19 @@
   "scope": "unified_subscription_and_client_software_not_GUI_or_production_acceptance",
   "gates": {
     "check": {
-      "command": "make check UV=/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv",
+      "command": "make check UV=<repo>/.cache/progress-check-tools/bin/uv",
       "started_at": "2026-10-26T07:13:40.422944+00:00",
       "finished_at": "2026-10-26T07:16:15.002302+00:00",
       "exit_code": 0
     },
     "demo": {
-      "command": "make demo UV=/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv",
+      "command": "make demo UV=<repo>/.cache/progress-check-tools/bin/uv",
       "started_at": "2026-10-26T07:00:57.157262+00:00",
       "finished_at": "2026-10-26T07:00:58.657790+00:00",
       "exit_code": 0
     },
     "test-configs": {
-      "command": "make test-configs UV=/Users/dev2/Documents/project/Wayvia/.cache/progress-check-tools/bin/uv",
+      "command": "make test-configs UV=<repo>/.cache/progress-check-tools/bin/uv",
       "started_at": "2026-10-26T07:00:57.157254+00:00",
       "finished_at": "2026-10-26T07:02:03.947507+00:00",
       "exit_code": 0

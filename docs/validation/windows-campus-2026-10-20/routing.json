@@ -235,7 +235,7 @@
     "physical_global_v6_count": 0,
     "known_test_socket_groups": [
       {
-        "destination": "8.136.0.78, 8443",
+        "destination": "ENTRY_HOST, 8443",
         "count": 44
       }
     ],
@@ -261,7 +261,7 @@
       "2026-10-21 11:47:53 INFO - [mihomo]: time=\"2026-10-21T11:47:53.590075900+08:00\" level=info msg=\"[TCP] 127.0.0.1:63029 --> www.google.com:443 match Match using Wayvia[Wayvia-entry]\"",
       "2026-10-21 11:47:59 INFO - [mihomo]: time=\"2026-10-21T11:47:59.735283900+08:00\" level=info msg=\"[TCP] 127.0.0.1:51189 --> 1.1.1.1:443 match Match using Wayvia[Wayvia-entry]\"",
       "2026-10-21 11:49:11 INFO - [mihomo]: time=\"2026-10-21T11:49:11.565886800+08:00\" level=info msg=\"[TCP] 127.0.0.1:49258 --> www.baidu.com:443 match DomainSuffix(baidu.com) using DIRECT\"",
-      "2026-10-21 11:49:17 INFO - [mihomo]: time=\"2026-10-21T11:49:17.016828600+08:00\" level=warning msg=\"[TCP] dial Wayvia (match Match/) 127.0.0.1:49266 --> www.google.com:443 error: 8.136.0.78:8443 connect error: context deadline exceeded\"",
+      "2026-10-21 11:49:17 INFO - [mihomo]: time=\"2026-10-21T11:49:17.016828600+08:00\" level=warning msg=\"[TCP] dial Wayvia (match Match/) 127.0.0.1:49266 --> www.google.com:443 error: ENTRY_HOST:8443 connect error: context deadline exceeded\"",
       "2026-10-21 11:49:19 INFO - [mihomo]: time=\"2026-10-21T11:49:19.244836100+08:00\" level=info msg=\"[TCP] 127.0.0.1:49277 --> 1.1.1.1:443 match Match using Wayvia[Wayvia-entry]\"",
       "2026-10-21 11:49:44 INFO - [mihomo]: time=\"2026-10-21T11:49:44.839744000+08:00\" level=info msg=\"[TCP] 127.0.0.1:49284 --> www.baidu.com:443 match DomainSuffix(baidu.com) using DIRECT\"",
       "2026-10-21 11:49:52 INFO - [mihomo]: time=\"2026-10-21T11:49:52.125537600+08:00\" level=info msg=\"[TCP] 127.0.0.1:53314 --> www.google.com:443 match Match using Wayvia[Wayvia-entry]\"",

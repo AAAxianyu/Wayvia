@@ -1,5 +1,5 @@
 /tmp/wayvia-bootstrap/bin/uv run --locked ruff format --check src tests scripts deploy
-Using CPython 3.12.12 interpreter at: /Users/dev2/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/bin/python3.12
+Using CPython 3.12.12 interpreter at: <home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/bin/python3.12
 Creating virtual environment at: .venv
 
 thread 'main2' panicked at /Users/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/system-configuration-0.6.1/src/dynamic_store.rs:154:1:
