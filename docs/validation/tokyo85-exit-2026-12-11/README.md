@@ -28,6 +28,18 @@
 
 切换到 01（85）或 03（206）的方式：`wayvia-system carrier use japan-01` 重写配置后，再 `plan`、`apply`、`confirm`。切到 85 之前仍应先补测晚高峰 UDP 丢包；切到 206 受其 2 Mbit 额度限制。
 
+## 2026-12-11 08:12 UTC 主线路切到 japan-01（85）
+
+用户确认切换。切换前同一时刻从入口实测（100 包 ICMP）：到 `NEW_EXIT_HOST` 丢包 5%、平均 62 ms；到现役 `EXIT_HOST` 丢包 20%、平均 270 ms。测量时间为北京时间 16:11，不是晚高峰；入口没有 iperf3，未测 UDP 吞吐。
+
+| 步骤 | 结果 |
+| --- | --- |
+| 准备 | `probes.json` 的 access 与 egress `expected` 改为 `NEW_EXIT_HOST`（原文件存为 `probes-pre-switch-20261211.json`，配置存为 `config-pre-switch-20261211.yaml`）。`NEW_EXIT_HOST` 的 root 密码已轮换，密码登录暂未关闭。 |
+| 切换 | `carrier use japan-01` → `validate` valid → `plan --role ingress --baseline auto` → apply 08:12:56（七项证据在 apply 阶段即健康）→ confirm 08:13:17，ACTIVE，revision `d63d7b03e41c…`。入口中断约 20 秒。 |
+| 核对 | 入口的认证业务路径与出口身份探针均匹配 `NEW_EXIT_HOST`；`NEW_EXIT_HOST` 上 OpenVPN 有 1 个已认证对端，exit 事务保持 ACTIVE。 |
+
+回退：`carrier use japan-02`，恢复 `probes-pre-switch-20261211.json` 为 `probes.json`，再 plan、apply、confirm。166 与 206 的 exit 角色继续运行。
+
 ## 发现
 
 - `wayvia secret import` 原样读取文件。承载凭据文件末尾带换行时，服务端密码变为 41 字节；客户端用同一文件会被 sing-box 拒绝（`http3: invalid http header field value for key "Hysteria-Auth"`），表现为握手超时或认证失败。已改为无换行的 40 字节并重做 import、render、plan、apply、confirm。密钥库只允许一次写入，替换需由 root 删除旧文件后重新导入。`docs/operations.md` 已补充说明。
@@ -35,8 +47,8 @@
 
 ## 范围与未覆盖
 
-- 这是软件与隔离路径验收，不是生产验收。真实 `ENTRY_HOST → NEW_EXIT_HOST` 的承载未走通：只有此前的只读测量（白天 ICMP 约 50 ms、约 10% 丢包，TCP 下行 75–88 Mbps，上行受丢包压至约 0.4 Mbps）。切主线路前应在晚高峰复测 UDP 丢包。
-- 入口已升级并持有三个承载方案（见上节），但 85 与 206 两个方案只做了配置校验，没有实际切换过去；真实 `ENTRY_HOST → NEW_EXIT_HOST` 的承载仍未走通。
+- 前两节是软件与隔离路径验收；08:12 UTC 的切换使 `ENTRY_HOST → NEW_EXIT_HOST` 成为生产路径，证据为入口七项探针，尚无真实设备与 24 小时观察。
+- 206 方案只做了配置校验，没有实际切换过去。切到 85 的实测只有白天一次 ICMP 对比，晚高峰表现待观察。
 - 主机仍允许 SSH 密码登录且正在被扫描，建议只保留公钥登录；本次未改。
 
 [服务端验收快照（已脱敏）](acceptance.json)

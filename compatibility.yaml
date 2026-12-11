@@ -1,7 +1,7 @@
 schema_version: 1
 tokyo_85_exit_2026_12_11:
   role: exit
-  production_scope: independent_third_exit_deployed_and_confirmed_ingress_unchanged
+  production_scope: third_exit_deployed_then_made_the_active_main_line
   architecture: amd64
   ubuntu: "24.04.4"
   kernel: "6.8.0-136-generic"
@@ -20,8 +20,9 @@ tokyo_85_exit_2026_12_11:
   findings: [carrier_credential_file_must_not_end_with_newline, installer_resource_conflict_when_staging_under_opt_wayvia]
   ingress_upgrade: {tool: deploy/upgrade.py, commit: 2abff2f1442110be7f0dd1d094f81b7ecaced68c, window_utc: "2026-12-11T06:20:13Z/2026-12-11T06:21:16Z", status: deployed, storage_schema: 4, data_preserved: true, memory_peak_mib: 632}
   ingress_carrier_profiles: {japan-01: NEW_EXIT_HOST_hysteria2, japan-02: EXIT_HOST_hysteria2_active, japan-03: OLD_EXIT_HOST_trojan, labels: "wayvia 主线路日本01/02/03", revision_confirmed: 887b118992c5, evidence_layers_healthy: 7}
-  production_ingress_switched: false
-  ingress_to_exit_carrier_path_verified: false
+  production_switch: {to_profile: japan-01, utc: "2026-12-11T08:12:56Z/2026-12-11T08:13:17Z", revision_confirmed: d63d7b03e41c, evidence_layers_healthy: 7, pre_switch_icmp_loss: {new_exit: 5%, previous_exit: 20%}, measured_at_peak: false, udp_throughput_measured: false}
+  production_ingress_switched: true
+  ingress_to_exit_carrier_path_verified: true
   ingress_runtime_supports_carrier_profiles: true
   evidence: docs/validation/tokyo85-exit-2026-12-11/acceptance.json
 carrier_profiles_and_alert_email_2026_12_07:
